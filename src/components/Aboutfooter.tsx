@@ -5,20 +5,20 @@ const Aboutfooter = () => {
   const items = [
     {
       name: "Language",
-      answer: portfolioConfig.about.personalInfo.language,
+      answer: portfolioConfig.about.personalInfo?.language,
       icon: <Languages className="h-11 w-11" />,
     },
     {
       name: "Nationality",
-      answer: portfolioConfig.about.personalInfo.nationality,
+      answer: portfolioConfig.about.personalInfo?.nationality,
       icon: <Globe2 className="h-8 w-8" />,
     },
     {
       name: "Gender",
-      answer: portfolioConfig.about.personalInfo.gender,
+      answer: portfolioConfig.about.personalInfo?.gender,
       icon: <Dna className="h-8 w-8" />,
     },
-  ];
+  ].filter(item => item.answer);
 
   return (
     <>

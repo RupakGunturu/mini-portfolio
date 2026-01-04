@@ -1,20 +1,20 @@
 export const portfolioConfig = {
   // Basic Information
-  name: "Md Taqui Imam",
-  title: "Software Engineer",
+  name: "RUPAK GUNTURU",
+  title: "Developer",
   description: "I am a Passionate Software Developer",
-  location: "Ramgarh cantt, Jharkhand, India",
+  location: "Gudivada, Andhra Pradesh, India",
 
   // Contact Information
-  email: "taquiimam@example.com", // Replace with actual email if available
+  email: "guntururupak18@gmail.com", // Replace with actual email if available
 
   // Social Media Links
   socialLinks: {
-    facebook: "https://www.facebook.com/shahina.khatun.1044",
-    twitter: "https://twitter.com/Taquiimam14",
-    linkedin: "https://www.linkedin.com/in/taqui-imam",
-    external: "https://tinyurl.com/MdTaquiImam",
-    github: "https://github.com/taqui-786", // Assuming this is the GitHub link
+    //facebook: "https://www.facebook.com/shahina.khatun.1044",
+    //twitter: "https://twitter.com/Taquiimam14",
+    linkedin: "https://www.linkedin.com/in/rupak-gunturu-52568a2b9",
+    //external: "https://tinyurl.com/MdTaquiImam",
+    github: "https://github.com/RupakGunturu", // Assuming this is the GitHub link
   },
 
   // SEO Information
@@ -62,16 +62,16 @@ export const portfolioConfig = {
 
   // About Information
   about: {
-    bio: "I am a Full Stack Web Developer from Ramgarh cantt, Jharkhand, India. I'm passionate about crafting web projects and contributing to open-source communities. I specialize in modern JavaScript frameworks and responsive CSS design, focusing on creating pixel-perfect, user-friendly interfaces. With strong attention to detail and efficient delivery, I build seamless web experiences that combine functionality with elegant design.",
+    bio: "I'm a Full Stack Web Developer with expertise in the MERN stack, crafting modern, responsive, and performance-driven web applications. From intuitive frontend interfaces to robust backend systems, I focus on delivering clean code, optimized performance, and scalable solutions that enhance user experience and business growth.",
     hobbies: [
       "Coding",
       "Playing Games",
       "Watching Anime",
-      "Tech Blog Writing",
+      "Content Writing",
       "Creating Cool Projects",
     ],
     personalInfo: {
-      language: "English UK",
+      language: "English",
       nationality: "India",
       gender: "Male",
     },
@@ -81,11 +81,10 @@ export const portfolioConfig = {
   skills: {
     roles: [
       "Freelancer",
-      "Blogger",
       "Gamer",
       "Creator",
       "Student",
-      "Contributer",
+      "UI & UX Designer",
     ],
     // Technical Skills
     programmingLanguages: [
@@ -183,12 +182,12 @@ export const portfolioConfig = {
   // Education Information
   education: [
     {
-      degree: "Bachelor of Computer Application",
-      institution: "Ranchi University Jharkhand",
-      location: "Doranda College Ranchi",
-      period: "July 2023 - 2026",
+      degree: "Bachelor of Technology",
+      institution: "Sagi Rama Krishnam Raju College",
+      location: "Bhimavaram",
+      period: "July 2023 - 2027",
       description:
-        "I am currently Studying Bachelor of Computer Application form Doranda College Ranchi a Goverment College of Ranchi. The program has provided me with a well-rounded education, covering both theoretical foundations and practical applications of computer science.",
+        "I am currently Studying Bachelor of Technology form Sagi Rama Krishnam Raju College in Andhra Pradesh. The program has provided me with a well-rounded education, covering both theoretical foundations and practical applications of computer science.",
     },
   ],
 

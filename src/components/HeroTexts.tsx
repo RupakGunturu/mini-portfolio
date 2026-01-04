@@ -9,13 +9,13 @@ const HeroTexts = () => {
   const lastName = nameParts.length > 2 ? nameParts[2] : nameParts[1];
 
   return (
-    <>
-      <h3 className="font-poppins text-2xl max-sm:text-xl">My Name is</h3>
+    <div className="relative z-10">
+      <h3 className="font-poppins text-2xl ml-2 max-sm:text-xl">Myself</h3>
       <h1 className="font-rubik text-8xl name_underline text-primary max-sm:text-6xl ">
         {firstName} {middleName} <br /> {lastName} .
       </h1>
       <TextRotator />
-    </>
+    </div>
   );
 };
 export default HeroTexts;

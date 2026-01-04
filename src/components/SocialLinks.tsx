@@ -12,52 +12,55 @@ import FramerWrapper from "./animation/FramerWrapper";
 import { portfolioConfig } from "@/config/portfolio.config";
 
 const SocialLinks = () => {
+  const socialLinks = portfolioConfig.socialLinks as any;
   const links = [
     {
       name: "Facebook",
-      link: portfolioConfig.socialLinks.facebook,
+      link: socialLinks.facebook,
       icon: <Facebook />,
     },
     {
       name: "Twitter",
-      link: portfolioConfig.socialLinks.twitter,
+      link: socialLinks.twitter,
       icon: <Twitter />,
     },
     {
       name: "Linkedin",
-      link: portfolioConfig.socialLinks.linkedin,
+      link: socialLinks.linkedin,
       icon: <Linkedin />,
     },
     {
       name: "External",
-      link: portfolioConfig.socialLinks.external,
+      link: socialLinks.external,
       icon: <ExternalLink />,
     },
     {
       name: "Github",
-      link: portfolioConfig.socialLinks.github,
+      link: socialLinks.github,
       icon: <Github />,
     },
   ];
   return (
     <>
-      {links.map((itm, indx) => {
-        const timing = 0.55 + indx * 0.125;
+      {links
+        .filter((itm) => itm.link)
+        .map((itm, indx) => {
+          const timing = 0.55 + indx * 0.125;
 
-        return (
-          <FramerWrapper key={indx} delay={timing} y={50}>
-            <Link
-              target="blank"
-              href={itm.link}
-              className={cn(
-                buttonVariants({ variant: "outline", size: "icon" })
-              )}
-            >
-              {itm.icon}
-            </Link>
-          </FramerWrapper>
-        );
-      })}
+          return (
+            <FramerWrapper key={indx} delay={timing} y={50}>
+              <Link
+                target="blank"
+                href={itm.link as string}
+                className={cn(
+                  buttonVariants({ variant: "outline", size: "icon" })
+                )}
+              >
+                {itm.icon}
+              </Link>
+            </FramerWrapper>
+          );
+        })}
     </>
   );
 };
