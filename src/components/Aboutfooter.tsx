@@ -1,4 +1,4 @@
-import { Circle, Dna, Globe2, Languages } from "lucide-react";
+import { Circle, Globe2, Languages } from "lucide-react";
 import { portfolioConfig } from "@/config/portfolio.config";
 
 const Aboutfooter = () => {
@@ -13,18 +13,13 @@ const Aboutfooter = () => {
       answer: portfolioConfig.about.personalInfo?.nationality,
       icon: <Globe2 className="h-8 w-8" />,
     },
-    {
-      name: "Gender",
-      answer: portfolioConfig.about.personalInfo?.gender,
-      icon: <Dna className="h-8 w-8" />,
-    },
   ].filter(item => item.answer);
 
   return (
     <>
       {items.map((val, indx) => {
         return (
-          <div className="p-1 w-fit relative" key={indx}>
+          <div className="p-1 w-fit relative pr-12" key={indx}>
             <h1 className="gap-2 text-3xl font-poppins text-primary font-semibold relative flex icon_underline max-sm:text-2xl">
               {val.icon}
               {val.name}

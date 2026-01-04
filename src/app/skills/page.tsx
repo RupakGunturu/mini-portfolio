@@ -13,14 +13,11 @@ const skillPage = () => {
         <LightbulbIcon className="w-4 h-4" />
         My Skills
       </Badge>
-      <div className="flex flex-col gap-3">
-        <Heading>My Technical Experience/Skills.</Heading>
+      <div className="flex flex-col gap-6">
+        <Heading>Hands-On Technical Experience.</Heading>
         <FramerWrapper y={0} x={200}>
           <p className="font-poppins text-xl w-full text-primary max-sm:text-lg">
-            Currently i am a fresher and i have a solid understand of HTML5,
-            CSS3, JS, TS and React, including responsive design principles. I
-            specialize in building web applications and sites using Javascript,
-            Typescript, React, Nextjs & Node.
+            Currently developing web projects using JavaScript, TypeScript, React, and Next.js, I focus on writing clean code and applying responsive design principles. I am continuously improving my skills through hands-on projects and real-world practice.
           </p>
         </FramerWrapper>
         <FramerWrapper y={100} delay={0.3} className="block w-full">

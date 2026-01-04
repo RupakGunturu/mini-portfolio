@@ -10,15 +10,16 @@ const page = () => {
 
   return (
     // ABOUT PAGE
-    <div className="h-full w-full relative flex flex-col items-start gap-5 overflow-hidden">
+    <div className="h-full w-full relative flex flex-col items-start gap-8 overflow-hidden -mt-5">
       <Badge variant="secondary" className="gap-1.5 py-1 ">
         <User2 className="h-4 w-4" />
         About me
       </Badge>
       <div className="flex flex-col gap-5">
         <Heading>
-          {portfolioConfig.title} And Web <br /> Developer, Based In{" "}
-          {portfolioConfig.about.personalInfo.nationality}.
+          <span className="leading-relaxed block tracking-wide">
+            A Journey Through Code & <br /> Creativity
+          </span>
         </Heading>
 
         <FramerWrapper y={0} x={100}>
@@ -28,18 +29,18 @@ const page = () => {
         </FramerWrapper>
       </div>
       <FramerWrapper
-        className="w-full flex flex-row justify-between max-lg:flex-col "
+        className="w-full flex flex-row justify-between max-lg:flex-col gap-10"
         y={100}
         delay={0.3}
       >
         <Aboutfooter />
       </FramerWrapper>
-      <FramerWrapper className="block" y={100} delay={0.31}>
+      <FramerWrapper className="block pt-10" y={100} delay={0.31}>
         <h1 className="gap-2 text-3xl font-poppins text-primary font-semibold flex icon_underline relative max-sm:text-2xl">
           {" "}
           <Heart className="h-8 w-8" /> Hobbies
         </h1>
-        <div className="w-full h-fit p-2 flex flex-row justify-between gap-7 max-lg:flex-col">
+        <div className="w-full h-fit p-2 flex flex-row justify-start gap-12 max-lg:flex-col">
           {items.map((val, indx) => {
             return (
               <div

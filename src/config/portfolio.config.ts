@@ -2,7 +2,7 @@ export const portfolioConfig = {
   // Basic Information
   name: "RUPAK GUNTURU",
   title: "Developer",
-  description: "I am a Passionate Software Developer",
+  description: "I am a Passionate Web Developer",
   location: "Gudivada, Andhra Pradesh, India",
 
   // Contact Information
@@ -73,7 +73,6 @@ export const portfolioConfig = {
     personalInfo: {
       language: "English",
       nationality: "India",
-      gender: "Male",
     },
   },
 
