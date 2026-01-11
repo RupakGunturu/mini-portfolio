@@ -74,13 +74,20 @@ export default function RootLayout({
           </div>
         </main>
         <ToastContainer
-          position="bottom-right"
+          position="top-center"
           autoClose={3000}
           hideProgressBar={false}
           closeOnClick
           pauseOnHover
           draggable
           theme="light"
+          style={{ top: '1rem', width: 'auto', maxWidth: '90vw' }}
+          toastStyle={{
+            minHeight: '50px',
+            fontSize: '14px',
+            padding: '12px',
+            borderRadius: '8px',
+          }}
         />
       </body>
     </html>

@@ -15,17 +15,17 @@ export default function ToastHandler() {
 
         if (success === "true") {
             hasShownToast.current = true;
-            toast.success("✅ Your message has been sent successfully! I'll get back to you soon.", {
-                position: "bottom-right",
-                autoClose: 4000,
+            toast.success("✅ Message sent successfully!", {
+                position: "top-center",
+                autoClose: 3000,
             });
             // Clean up URL
             window.history.replaceState({}, '', '/');
         } else if (success === "false") {
             hasShownToast.current = true;
-            toast.error("❌ Oops! Something went wrong. Please try again later.", {
-                position: "bottom-right",
-                autoClose: 4000,
+            toast.error("❌ Something went wrong!", {
+                position: "top-center",
+                autoClose: 3000,
             });
             // Clean up URL
             window.history.replaceState({}, '', '/');

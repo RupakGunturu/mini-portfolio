@@ -80,21 +80,30 @@ const Navbar = () => {
   const pathname = usePathname()
 
   useEffect(() => {
+    let ticking = false;
+
     const handleScroll = () => {
-      const currentScrollY = window.scrollY;
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const currentScrollY = window.scrollY;
 
-      if (currentScrollY > lastScrollY.current && currentScrollY > 100) {
-        // Scrolling down
-        setShow(false);
-      } else {
-        // Scrolling up
-        setShow(true);
+          if (currentScrollY > lastScrollY.current && currentScrollY > 50) {
+            // Scrolling down
+            setShow(false);
+          } else if (currentScrollY < lastScrollY.current) {
+            // Scrolling up
+            setShow(true);
+          }
+
+          lastScrollY.current = currentScrollY;
+          ticking = false;
+        });
+
+        ticking = true;
       }
-
-      lastScrollY.current = currentScrollY;
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
 
     return () => {
       window.removeEventListener('scroll', handleScroll);

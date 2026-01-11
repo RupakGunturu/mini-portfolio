@@ -36,18 +36,18 @@ const page = () => {
         <Aboutfooter />
       </FramerWrapper>
       <FramerWrapper className="block pt-10" y={100} delay={0.31}>
-        <h1 className="gap-2 text-3xl font-poppins text-primary font-semibold flex icon_underline relative max-sm:text-2xl">
+        <h1 className="gap-2 text-xl font-poppins text-primary font-semibold flex icon_underline relative max-sm:text-lg">
           {" "}
-          <Heart className="h-8 w-8" /> Hobbies
+          <Heart className="h-6 w-6" /> Hobbies
         </h1>
-        <div className="w-full h-fit p-2 flex flex-row justify-start gap-12 max-lg:flex-col">
+        <div className="w-full h-fit p-2 flex flex-row justify-start gap-6 max-lg:gap-3 max-lg:flex-col">
           {items.map((val, indx) => {
             return (
               <div
                 key={indx}
-                className="flex gap-2 justify-center items-center flex-row text-xl text-primary pt-3 max-lg:justify-start "
+                className="flex gap-2 justify-center items-center flex-row text-base text-primary pt-2 max-lg:justify-start "
               >
-                <Circle className="h-3 w-3" /> {val.hobby}
+                <Circle className="h-2.5 w-2.5" /> {val.hobby}
               </div>
             );
           })}
