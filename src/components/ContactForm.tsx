@@ -15,7 +15,7 @@ const ContactForm = () => {
       >
         {/* Header */}
         <div className="text-center mb-6 sm:mb-8">
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">Let's Connect</h2>
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">Let&apos;s Connect</h2>
           <p className="text-sm sm:text-base text-gray-600">
             Have a question or want to work together? Drop me a message!
           </p>
@@ -78,7 +78,7 @@ const ContactForm = () => {
         </button>
 
         <p className="text-xs text-center text-gray-500 mt-3 sm:mt-4">
-          I'll get back to you within 24 hours
+          I&apos;ll get back to you within 24 hours
         </p>
       </form>
     </div>
