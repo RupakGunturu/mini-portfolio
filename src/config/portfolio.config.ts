@@ -336,7 +336,9 @@ export const portfolioConfig = {
   //   },
   // ],
 
-  moreLinks: [],
+
+  moreLinks: [] as Array<{ title: string; description: string; link: string }>,
+
 
   // API Keys (should be in .env but referenced here)
   apiKeys: {
