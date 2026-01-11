@@ -1,9 +1,6 @@
 import { cn } from "@/lib/utils";
 import {
-  Facebook,
   Linkedin,
-  Twitter,
-  ExternalLink,
   Github,
 } from "lucide-react";
 import { buttonVariants } from "./ui/button";
@@ -15,24 +12,9 @@ const SocialLinks = () => {
   const socialLinks = portfolioConfig.socialLinks as any;
   const links = [
     {
-      name: "Facebook",
-      link: socialLinks.facebook,
-      icon: <Facebook />,
-    },
-    {
-      name: "Twitter",
-      link: socialLinks.twitter,
-      icon: <Twitter />,
-    },
-    {
       name: "Linkedin",
       link: socialLinks.linkedin,
       icon: <Linkedin />,
-    },
-    {
-      name: "External",
-      link: socialLinks.external,
-      icon: <ExternalLink />,
     },
     {
       name: "Github",
