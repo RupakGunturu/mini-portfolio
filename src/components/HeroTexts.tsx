@@ -12,7 +12,7 @@ const HeroTexts = () => {
     <div className="relative z-10">
       <h3 className="font-poppins text-2xl ml-2 max-sm:text-xl">Myself</h3>
       <h1 className="font-rubik text-8xl name_underline text-primary max-sm:text-6xl ">
-        {firstName} {middleName} <br /> {lastName} .
+        {firstName} {middleName} <br /> {lastName}
       </h1>
       <TextRotator />
     </div>

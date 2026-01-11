@@ -13,20 +13,16 @@ const projectsPage = () => {
         <Layers className="h-4 w-4" />
         Projects
       </Badge>
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-3 mb-4">
         <Heading>My Projects</Heading>
         <FramerWrapper y={0} x={200}>
           <p className=" font-poppins text-lg w-full text-primary max-sm:text-base">
-            I love to Build Cool Projects. Here, you&#x27;ll find a curated
-            collection of my creative endeavors and technical projects. Each
-            piece represents a journey of innovation, problem-solving, and
-            continuous learning. Feel free to explore this showcase of my
-            passion and expertise in action.
+            I build modern, high-quality web projects focused on performance, clean design, and real-world problem solving. This portfolio showcases my best development work, including creative applications, technical solutions, and scalable web projects. Each project reflects my experience, continuous learning, and passion for building impactful digital products.
           </p>
         </FramerWrapper>
       </div>
 
-      <div className=" w-full flex flex-row flex-wrap gap-3 max-lg:flex-col">
+      <div className=" w-full flex flex-row flex-wrap gap-6 max-lg:flex-col max-lg:gap-5">
         {portfolioConfig.projects.map((val, indx) => {
           return <ProjectCards key={indx} value={val} num={indx} />;
         })}

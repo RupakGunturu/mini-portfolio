@@ -4,11 +4,13 @@ import HeroImage from "@/components/HeroImage";
 import GithubBtn from "@/components/animation/GithubBtn";
 import DownLoadResumeBtn from "@/components/DownLoadResumeBtn";
 import FramerWrapper from "@/components/animation/FramerWrapper";
+import ToastHandler from "@/components/ToastHandler";
 
 
 export default function Home() {
   return (
     <>
+      <ToastHandler />
       {/* LEFT SIDE  */}
       <FramerWrapper
         className=" h-full w-auto flex flex-col justify-start gap-4"

@@ -84,6 +84,8 @@
   width: 6rem;
   height: .6rem;
   background-color: hsl(var(--primary-sky));
+  margin-top: 0.75rem;
+  margin-bottom: 0.5rem;
 }
 .icon_underline::after{
   content: "";

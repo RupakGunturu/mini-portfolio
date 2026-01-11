@@ -32,7 +32,7 @@ const educationPage = () => {
               delay={0.35 + index * 0.1}
               className="relative w-3/4 border-l-4 border-l-[#3c3c3c] p-4 gap-3 education_point"
             >
-              <div className="text-2xl font-rubik max-sm:text-xl">
+              <div className="text-2xl font-rubik max-sm:text-xl mb-3 text-blue-600">
                 {edu.degree}, <br /> {edu.institution}
               </div>
               <p className="font-poppins text-base w-full text-primary max-sm:text-xs">
