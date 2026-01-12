@@ -47,8 +47,11 @@ export const metadata: Metadata = {
     description: portfolioConfig.description,
     images: [`${portfolioConfig.seo.url}/og-image.png`],
   },
+  manifest: "/manifest.json",
   icons: {
     icon: "/favicon.png",
+    shortcut: "/favicon.ico",
+    apple: "/apple-icon.png",
   },
 };
 
