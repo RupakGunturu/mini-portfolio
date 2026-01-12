@@ -58,3 +58,4 @@ import { portfolioConfig } from "@/config/portfolio.config";
 // Access configuration values
 const { name, title } = portfolioConfig;
 ```
+// Now Need to Test the vercel for Automatical redeployments
