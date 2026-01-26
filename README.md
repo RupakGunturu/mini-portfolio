@@ -1,62 +1,19 @@
-# Project Portfolio
+🌐 Personal Portfolio Website – Built with Next.js
 
-A simple and Beautiful Porfolio made with Nextjs and Shadcn Ui.
+This is my personal developer portfolio built using Next.js, showcasing my projects, skills, experience, and certifications in a modern, high-performance web application.
 
-![Demo](https://dev-to-uploads.s3.amazonaws.com/uploads/articles/u7eq68h0uvs6xqgw3yqe.jpeg)
+The website is optimized for:
 
-## Getting Started
+⚡ Fast loading with server-side rendering & static generation
 
-First, run the development server:
+📱 Fully responsive design across all devices
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+🎨 Clean, modern UI with smooth animations
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+🔐 Secure and scalable deployment
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+I’ve also connected a custom personal domain to give the portfolio a professional identity and easy accessibility:
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+👉 https://rupakgunturu.online
 
-## Configuration
-
-This project uses a centralized configuration approach for all personal information. The main configuration file is located at:
-
-```
-src/config/portfolio.config.ts
-```
-
-### Configuration Structure
-
-The configuration file contains the following sections:
-
-- **Basic Information**: Name, title, description, location
-- **Contact Information**: Email and other contact details
-- **Social Media Links**: Links to various social media profiles
-- **SEO Information**: Keywords, metadata, and SEO-related settings
-- **About Information**: Bio, hobbies, and personal details
-- **Skills**: Programming languages, frameworks, tools, and professional roles
-- **Education**: Academic background and qualifications
-- **Projects**: Portfolio of projects with descriptions and links
-- **More Links**: Additional external links and resources
-
-### Customizing Your Portfolio
-
-To personalize the portfolio, simply edit the values in the `portfolio.config.ts` file. All changes will be reflected throughout the site automatically without having to modify multiple files.
-
-Example usage in a component:
-
-```typescript
-import { portfolioConfig } from "@/config/portfolio.config";
-
-// Access configuration values
-const { name, title } = portfolioConfig;
-```
-// Now Need to Test the vercel for Automatical redeployments
-// deploy test
+This portfolio serves as a central hub to highlight my full-stack development journey and continuously evolving technical skills.
