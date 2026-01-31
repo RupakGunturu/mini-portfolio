@@ -3,6 +3,7 @@ import { Resend } from "resend";
 import { redirect } from 'next/navigation'
 import { toast } from 'react-toastify';
 
+let resend: Resend | null = null;
 
 // EMAIL SENDING FUNCTIONALITY 
 // ADD RESEND_API_KEY IN YOUR .ENV FILE 
@@ -26,7 +27,9 @@ export const SendEmail = async (formdata: FormData) => {
       return redirect('/?success=true');
     }
 
-    const resend = new Resend(process.env.RESEND_API_KEY);
+    if (!resend) {
+      resend = new Resend(process.env.RESEND_API_KEY);
+    }
 
     // Send email
     await resend.emails.send({
