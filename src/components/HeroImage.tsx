@@ -12,8 +12,8 @@ const HeroImage = () => {
         alt="logo"
         loading="eager"
         priority
-        height={3000}
-        width={3000}
+        // Removed explicit width/height to let next/image use intrinsic size (984x743)
+        // This ensures correct aspect ratio and prevents CLS.
         className="-mt-24 -ml-16"
       />
     </>
