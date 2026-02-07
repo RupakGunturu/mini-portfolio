@@ -12,8 +12,8 @@ const HeroImage = () => {
         alt="logo"
         loading="eager"
         priority
-        height={3000}
-        width={3000}
+        // Optimization: Eager loaded but hidden on mobile. Use sizes prop with 1px width for the hidden breakpoint to minimize bandwidth usage.
+        sizes="(max-width: 976px) 1px, 50vw"
         className="-mt-24 -ml-16"
       />
     </>
