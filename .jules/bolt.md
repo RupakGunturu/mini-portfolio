@@ -1,0 +1,1 @@
+# Bolt's Journal\n\n- Used `sizes` prop with `1px` width to optimize hidden images on mobile breakpoints (e.g., `(max-width: 976px) 1px`). This prevents downloading large images when they are hidden via CSS.
