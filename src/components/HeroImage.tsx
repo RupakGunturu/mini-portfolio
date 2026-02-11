@@ -7,13 +7,17 @@ const HeroImage = () => {
 
   return (
     <>
+      {/*
+        Optimization:
+        - Removed explicit width/height to use intrinsic dimensions of the static import.
+        - Added sizes prop to prevent downloading the full image on mobile where it is hidden (max-lg:hidden).
+        - Removed loading="eager" as priority implies it.
+      */}
       <Image
         src={logo}
         alt="logo"
-        loading="eager"
         priority
-        height={3000}
-        width={3000}
+        sizes="(max-width: 975px) 1px, 50vw"
         className="-mt-24 -ml-16"
       />
     </>
