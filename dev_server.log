@@ -1,0 +1,17 @@
+
+> app@0.1.0 dev
+> next dev
+
+⚠ `eslint` configuration in next.config.js is no longer supported. See more info here: https://nextjs.org/docs/app/api-reference/cli/next#next-lint-options
+⚠ Invalid next.config.js options detected:
+⚠     Unrecognized key(s) in object: 'eslint'
+⚠ See more info here: https://nextjs.org/docs/messages/invalid-next-config
+▲ Next.js 16.1.1 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.0.2:3000
+
+✓ Starting...
+✓ Ready in 734ms
+○ Compiling / ...
+ GET / 200 in 8.5s (compile: 7.8s, render: 663ms)
+ GET / 200 in 246ms (compile: 18ms, render: 227ms)
