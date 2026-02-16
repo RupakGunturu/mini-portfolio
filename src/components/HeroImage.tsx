@@ -10,10 +10,11 @@ const HeroImage = () => {
       <Image
         src={logo}
         alt="logo"
-        loading="eager"
         priority
-        height={3000}
-        width={3000}
+        // Image is hidden on mobile (max-lg:hidden in parent), so we set size to 1px
+        // to prevent downloading large images on small screens.
+        // On desktop, it takes approximately 50% of the viewport width.
+        sizes="(max-width: 976px) 1px, 50vw"
         className="-mt-24 -ml-16"
       />
     </>
