@@ -10,10 +10,8 @@ const HeroImage = () => {
       <Image
         src={logo}
         alt="logo"
-        loading="eager"
         priority
-        height={3000}
-        width={3000}
+        sizes="(max-width: 975px) 1px, 50vw"
         className="-mt-24 -ml-16"
       />
     </>
