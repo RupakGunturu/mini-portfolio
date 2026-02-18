@@ -1,26 +1,51 @@
 "use client"
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Download } from 'lucide-react';
 import { Button } from '../ui/button';
 
+const charset = "abcdefghijklmnopqrstuvwxyz";
+
+const randomChars = (length: number) => {
+  let result = "";
+  for (let i = 0; i < length; i++) {
+    result += charset[Math.floor(Math.random() * charset.length)];
+  }
+  return result;
+};
+
 const HackerBtn = ({ label }: { label: string }) => {
   const [displayText, setDisplayText] = useState(label);
-  const charset = "abcdefghijklmnopqrstuvwxyz";
+  const animationRef = useRef<number>();
 
-  const randomChars = (length: number) => {
-    return Array.from(
-      { length },
-      () => charset[Math.floor(Math.random() * charset.length)]
-    ).join("");
-  };
-
-  const scramble = async (input: string) => {
-    let prefix = "";
-    for (let index = 0; index < input.length; index++) {
-      await new Promise((resolve) => setTimeout(resolve, 50));
-      prefix += input.charAt(index);
-      setDisplayText(prefix + randomChars(input.length - prefix.length));
+  const scramble = (input: string) => {
+    if (animationRef.current) {
+      cancelAnimationFrame(animationRef.current);
     }
+
+    let startTime: number | null = null;
+    let pos = 0;
+
+    const animate = (time: number) => {
+      if (startTime === null) startTime = time;
+      const elapsed = time - startTime;
+      const currentPos = Math.floor(elapsed / 50);
+
+      if (currentPos > input.length) {
+        setDisplayText(input);
+        animationRef.current = undefined;
+        return;
+      }
+
+      if (currentPos > pos) {
+        pos = currentPos;
+        const prefix = input.substring(0, pos);
+        setDisplayText(prefix + randomChars(input.length - pos));
+      }
+
+      animationRef.current = requestAnimationFrame(animate);
+    };
+
+    animationRef.current = requestAnimationFrame(animate);
   };
 
   const startScrambling = () => {
@@ -32,10 +57,16 @@ const HackerBtn = ({ label }: { label: string }) => {
     setDisplayText(label);
   }, [label]);
 
+  useEffect(() => {
+    return () => {
+      if (animationRef.current) cancelAnimationFrame(animationRef.current);
+    };
+  }, []);
+
   return (
-    <Button size={'lg'} className='text-base px-5 py-6'       onMouseEnter={startScrambling}
+    <Button size={'lg'} className='text-base px-5 py-6' onMouseEnter={startScrambling}
     >   <Download className="mx-1" />
-        {displayText}
+      {displayText}
     </Button>
   );
 };
