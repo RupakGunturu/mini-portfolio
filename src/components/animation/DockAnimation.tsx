@@ -133,10 +133,30 @@ function DockItem({ children, className }: DockItemProps) {
 
   const isHovered = useMotionValue(0);
 
-  const mouseDistance = useTransform(mouseX, (val) => {
-    const domRect = ref.current?.getBoundingClientRect() ?? { x: 0, width: 0 };
-    return val - domRect.x - domRect.width / 2;
-  });
+  const itemCenterX = useMotionValue(Infinity);
+
+  useEffect(() => {
+    const updateBounds = () => {
+      if (ref.current) {
+        const rect = ref.current.getBoundingClientRect();
+        itemCenterX.set(rect.left + rect.width / 2 + window.scrollX);
+      }
+    };
+
+    updateBounds();
+    window.addEventListener('resize', updateBounds);
+    return () => window.removeEventListener('resize', updateBounds);
+  }, [itemCenterX]);
+
+  const mouseDistance = useTransform(
+    [mouseX, itemCenterX],
+    ([val, center]: number[]) => {
+      if (!Number.isFinite(val) || !Number.isFinite(center)) {
+        return Infinity;
+      }
+      return val - center;
+    }
+  );
 
   const widthTransform = useTransform(
     mouseDistance,
