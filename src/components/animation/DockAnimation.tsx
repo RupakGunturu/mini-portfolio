@@ -90,6 +90,11 @@ function Dock({
   const heightRow = useTransform(isHovered, [0, 1], [panelHeight, maxHeight]);
   const height = useSpring(heightRow, spring);
 
+  const contextValue = useMemo(
+    () => ({ mouseX, spring, distance, magnification }),
+    [mouseX, spring, distance, magnification]
+  );
+
   return (
     <motion.div
       style={{
@@ -115,9 +120,7 @@ function Dock({
         role='toolbar'
         aria-label='Application dock'
       >
-        <DockProvider value={{ mouseX, spring, distance, magnification }}>
-          {children}
-        </DockProvider>
+        <DockProvider value={contextValue}>{children}</DockProvider>
       </motion.div>
     </motion.div>
   );
