@@ -14,6 +14,33 @@ interface ProjectCardProps {
   num: number;
 }
 
+// Optimized: Extracted tag styles to a static object to prevent object creation on every render
+const TAG_STYLES: Record<string, string> = {
+  'Next.js': 'bg-slate-100 text-slate-700 border-slate-200',
+  'Nextjs': 'bg-slate-100 text-slate-700 border-slate-200',
+  'AI': 'bg-purple-50 text-purple-700 border-purple-200',
+  'Freelancing': 'bg-amber-50 text-amber-700 border-amber-200',
+  'Shadcn UI': 'bg-blue-50 text-blue-700 border-blue-200',
+  'Shadcn Ui': 'bg-blue-50 text-blue-700 border-blue-200',
+  'Shadcnui': 'bg-blue-50 text-blue-700 border-blue-200',
+  'Tailwind CSS': 'bg-cyan-50 text-cyan-700 border-cyan-200',
+  'Typescript': 'bg-rose-50 text-rose-700 border-rose-200',
+  'MySQL': 'bg-orange-50 text-orange-700 border-orange-200',
+  'Zustand': 'bg-violet-50 text-violet-700 border-violet-200',
+  'Supabase': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  'Npx': 'bg-indigo-50 text-indigo-700 border-indigo-200',
+  'Library': 'bg-pink-50 text-pink-700 border-pink-200',
+  'Zod': 'bg-teal-50 text-teal-700 border-teal-200',
+  'React Hook Form': 'bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200',
+  'Redis': 'bg-red-50 text-red-700 border-red-200',
+  'Authjs': 'bg-green-50 text-green-700 border-green-200',
+  'Reactjs': 'bg-blue-50 text-blue-700 border-blue-200',
+  'Javascript': 'bg-yellow-50 text-yellow-700 border-yellow-200',
+  'Tailwindcss': 'bg-cyan-50 text-cyan-700 border-cyan-200',
+  'jsPDF': 'bg-gray-50 text-gray-700 border-gray-200',
+  'html2canvas': 'bg-gray-50 text-gray-700 border-gray-200'
+};
+
 const ProjectCards: React.FC<ProjectCardProps> = ({ value, num }) => {
   return (
     <FramerWrapper
@@ -43,31 +70,7 @@ const ProjectCards: React.FC<ProjectCardProps> = ({ value, num }) => {
           {/* Tags */}
           <div className="flex flex-wrap gap-2">
             {value.tags.map((tag: string, index: number) => {
-              const tagStyles = {
-                'Next.js': 'bg-slate-100 text-slate-700 border-slate-200',
-                'Nextjs': 'bg-slate-100 text-slate-700 border-slate-200',
-                'AI': 'bg-purple-50 text-purple-700 border-purple-200',
-                'Freelancing': 'bg-amber-50 text-amber-700 border-amber-200',
-                'Shadcn UI': 'bg-blue-50 text-blue-700 border-blue-200',
-                'Shadcn Ui': 'bg-blue-50 text-blue-700 border-blue-200',
-                'Shadcnui': 'bg-blue-50 text-blue-700 border-blue-200',
-                'Tailwind CSS': 'bg-cyan-50 text-cyan-700 border-cyan-200',
-                'Typescript': 'bg-rose-50 text-rose-700 border-rose-200',
-                'MySQL': 'bg-orange-50 text-orange-700 border-orange-200',
-                'Zustand': 'bg-violet-50 text-violet-700 border-violet-200',
-                'Supabase': 'bg-emerald-50 text-emerald-700 border-emerald-200',
-                'Npx': 'bg-indigo-50 text-indigo-700 border-indigo-200',
-                'Library': 'bg-pink-50 text-pink-700 border-pink-200',
-                'Zod': 'bg-teal-50 text-teal-700 border-teal-200',
-                'React Hook Form': 'bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200',
-                'Redis': 'bg-red-50 text-red-700 border-red-200',
-                'Authjs': 'bg-green-50 text-green-700 border-green-200',
-                'Reactjs': 'bg-blue-50 text-blue-700 border-blue-200',
-                'Javascript': 'bg-yellow-50 text-yellow-700 border-yellow-200',
-                'Tailwindcss': 'bg-cyan-50 text-cyan-700 border-cyan-200',
-                'jsPDF': 'bg-gray-50 text-gray-700 border-gray-200',
-                'html2canvas': 'bg-gray-50 text-gray-700 border-gray-200'
-              }[tag] || 'bg-gray-50 text-gray-700 border-gray-200';
+              const tagStyles = TAG_STYLES[tag] || 'bg-gray-50 text-gray-700 border-gray-200';
 
               return (
                 <span
