@@ -13,7 +13,7 @@ const SkillsFooter: React.FC<MyComponentProps> = ({ items }) => {
           return (
    
             <div 
-            key={index} 
+            key={item.name || index}
             className="flex flex-col items-center justify-center gap-2 p-4 rounded-lg hover:bg-accent transition-colors"
           >
             {item.icon && (
