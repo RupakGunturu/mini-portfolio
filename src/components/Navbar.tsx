@@ -119,8 +119,8 @@ const Navbar = () => {
       show ? "translate-y-0 opacity-100" : "-translate-y-20 opacity-0 pointer-events-none"
     )}>
       <Dock className='items-end pb-2 sm:pb-3 rounded-full scale-75 sm:scale-100'>
-        {data.map((item, idx) => (
-          <Link href={item.href} key={idx} className="flex">
+        {data.map((item) => (
+          <Link href={item.href} key={item.title} className="flex">
             <DockItem
               className={cn("aspect-square rounded-full bg-gray-200 dark:bg-neutral-800", pathname === item.href && " bg-gray-100 !border !border-primary-sky")}
             >
