@@ -65,6 +65,13 @@ function DockProvider({ children, value }: DockProviderProps) {
   return <DockContext.Provider value={value}>{children}</DockContext.Provider>;
 }
 
+const calculateMouseDistance = ([val, center]: number[]) => {
+  if (!Number.isFinite(val) || !Number.isFinite(center)) {
+    return Infinity;
+  }
+  return val - center;
+};
+
 function useDock() {
   const context = useContext(DockContext);
   if (!context) {
@@ -88,7 +95,11 @@ function Dock({
     return Math.max(DOCK_HEIGHT, magnification + magnification / 2 + 4);
   }, [magnification]);
 
-  const heightRow = useTransform(isHovered, [0, 1], [panelHeight, maxHeight]);
+  const heightOutput = useMemo(
+    () => [panelHeight, maxHeight],
+    [panelHeight, maxHeight]
+  );
+  const heightRow = useTransform(isHovered, [0, 1], heightOutput);
   const height = useSpring(heightRow, spring);
 
   const contextValue = useMemo(
@@ -151,18 +162,23 @@ function DockItem({ children, className }: DockItemProps) {
 
   const mouseDistance = useTransform(
     [mouseX, itemCenterX],
-    ([val, center]: number[]) => {
-      if (!Number.isFinite(val) || !Number.isFinite(center)) {
-        return Infinity;
-      }
-      return val - center;
-    }
+    calculateMouseDistance
+  );
+
+  const distanceInput = useMemo(
+    () => [-distance, 0, distance],
+    [distance]
+  );
+
+  const widthOutput = useMemo(
+    () => [40, magnification, 40],
+    [magnification]
   );
 
   const widthTransform = useTransform(
     mouseDistance,
-    [-distance, 0, distance],
-    [40, magnification, 40]
+    distanceInput,
+    widthOutput
   );
 
   const width = useSpring(widthTransform, spring);
@@ -188,6 +204,11 @@ function DockItem({ children, className }: DockItemProps) {
   );
 }
 
+const LABEL_INITIAL = { opacity: 0, y: 0 };
+const LABEL_ANIMATE = { opacity: 1, y: -10 };
+const LABEL_EXIT = { opacity: 0, y: 0 };
+const LABEL_TRANSITION = { duration: 0.2 };
+
 function DockLabel({ children, className, ...rest }: DockLabelProps) {
   const restProps = rest as Record<string, unknown>;
   const isHovered = restProps['isHovered'] as MotionValue<number>;
@@ -205,10 +226,10 @@ function DockLabel({ children, className, ...rest }: DockLabelProps) {
     <AnimatePresence>
       {isVisible && (
         <motion.div
-          initial={{ opacity: 0, y: 0 }}
-          animate={{ opacity: 1, y: -10 }}
-          exit={{ opacity: 0, y: 0 }}
-          transition={{ duration: 0.2 }}
+          initial={LABEL_INITIAL}
+          animate={LABEL_ANIMATE}
+          exit={LABEL_EXIT}
+          transition={LABEL_TRANSITION}
           className={cn(
             'absolute -top-6 left-1/2 w-fit whitespace-pre rounded-md border border-gray-200 bg-gray-100 px-2 py-0.5 text-xs text-neutral-700 dark:border-neutral-900 dark:bg-neutral-800 dark:text-white',
             className
@@ -223,11 +244,13 @@ function DockLabel({ children, className, ...rest }: DockLabelProps) {
   );
 }
 
+const calculateIconWidth = (val: number) => val / 2;
+
 function DockIcon({ children, className, ...rest }: DockIconProps) {
   const restProps = rest as Record<string, unknown>;
   const width = restProps['width'] as MotionValue<number>;
 
-  const widthTransform = useTransform(width, (val) => val / 2);
+  const widthTransform = useTransform(width, calculateIconWidth);
 
   return (
     <motion.div
