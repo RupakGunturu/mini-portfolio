@@ -21,60 +21,61 @@ import { useEffect, useState, useRef } from "react";
 import FramerWrapper from "./animation/FramerWrapper";
 import { usePathname } from "next/navigation";
 
+const data = [
+  {
+    title: 'Home',
+    icon: (
+      <HomeIcon className='h-full w-full ' />
+    ),
+    href: '/',
+  },
+  {
+    title: 'About',
+    icon: (
+      <User className='h-full w-full ' />
+    ),
+    href: '/about',
+  },
+  {
+    title: 'Skills',
+    icon: (
+      <LightbulbIcon className='h-full w-full ' />
+    ),
+    href: '/skills',
+  },
+  {
+    title: 'Education',
+    icon: (
+      <GraduationCap className='h-full w-full ' />
+    ),
+    href: '/education',
+  },
+  {
+    title: 'Projects',
+    icon: (
+      <FolderGit2 className='h-full w-full ' />
+    ),
+    href: '/projects',
+  },
+
+  {
+    title: 'Contact us',
+    icon: (
+      <Mail className='h-full w-full ' />
+    ),
+    href: '/contact',
+  },
+  // {
+  //   title: 'More',
+  //   icon: (
+  //     <MoreHorizontal className='h-full w-full ' />
+  //   ),
+  //   href: '/more',
+  // },
+];
+
 const Navbar = () => {
 
-  const data = [
-    {
-      title: 'Home',
-      icon: (
-        <HomeIcon className='h-full w-full ' />
-      ),
-      href: '/',
-    },
-    {
-      title: 'About',
-      icon: (
-        <User className='h-full w-full ' />
-      ),
-      href: '/about',
-    },
-    {
-      title: 'Skills',
-      icon: (
-        <LightbulbIcon className='h-full w-full ' />
-      ),
-      href: '/skills',
-    },
-    {
-      title: 'Education',
-      icon: (
-        <GraduationCap className='h-full w-full ' />
-      ),
-      href: '/education',
-    },
-    {
-      title: 'Projects',
-      icon: (
-        <FolderGit2 className='h-full w-full ' />
-      ),
-      href: '/projects',
-    },
-
-    {
-      title: 'Contact us',
-      icon: (
-        <Mail className='h-full w-full ' />
-      ),
-      href: '/contact',
-    },
-    // {
-    //   title: 'More',
-    //   icon: (
-    //     <MoreHorizontal className='h-full w-full ' />
-    //   ),
-    //   href: '/more',
-    // },
-  ];
   const [show, setShow] = useState(true);
   const lastScrollY = useRef(0);
   const pathname = usePathname()
