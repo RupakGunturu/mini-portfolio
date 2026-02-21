@@ -17,9 +17,9 @@ const Aboutfooter = () => {
 
   return (
     <>
-      {items.map((val, indx) => {
+      {items.map((val) => {
         return (
-          <div className="p-1 w-fit relative pr-12" key={indx}>
+          <div className="p-1 w-fit relative pr-12" key={val.name}>
             <h1 className="gap-2 text-xl font-poppins text-primary font-semibold relative flex icon_underline max-sm:text-lg">
               {val.icon}
               {val.name}
