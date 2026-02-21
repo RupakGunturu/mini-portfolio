@@ -14,6 +14,7 @@ interface ProjectCardProps {
   num: number;
 }
 
+// Optimized: Extracted tag styles to a static object to prevent object creation on every render
 const TAG_STYLES: Record<string, string> = {
   'Next.js': 'bg-slate-100 text-slate-700 border-slate-200',
   'Nextjs': 'bg-slate-100 text-slate-700 border-slate-200',
