@@ -69,12 +69,12 @@ const ProjectCards: React.FC<ProjectCardProps> = ({ value, num }) => {
 
           {/* Tags */}
           <div className="flex flex-wrap gap-2">
-            {value.tags.map((tag: string, index: number) => {
+            {value.tags.map((tag: string) => {
               const tagStyles = TAG_STYLES[tag] || 'bg-gray-50 text-gray-700 border-gray-200';
 
               return (
                 <span
-                  key={index}
+                  key={tag}
                   className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium border transition-all duration-200 hover:scale-105 ${tagStyles}`}
                 >
                   {tag}
