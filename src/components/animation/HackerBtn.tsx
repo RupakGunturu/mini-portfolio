@@ -5,12 +5,27 @@ import { Button } from '../ui/button';
 
 const charset = "abcdefghijklmnopqrstuvwxyz";
 
-const randomChars = (length: number) => {
-  let result = "";
-  for (let i = 0; i < length; i++) {
-    result += charset[Math.floor(Math.random() * charset.length)];
+const createRandomPool = (size: number) => {
+  let pool = "";
+  for (let i = 0; i < size; i++) {
+    pool += charset[Math.floor(Math.random() * charset.length)];
   }
-  return result;
+  return pool;
+};
+
+const RANDOM_POOL = createRandomPool(1024);
+
+const randomChars = (length: number) => {
+  if (length <= 0) return "";
+  if (length > RANDOM_POOL.length) {
+    let result = "";
+    for (let i = 0; i < length; i++) {
+      result += charset[Math.floor(Math.random() * charset.length)];
+    }
+    return result;
+  }
+  const start = Math.floor(Math.random() * (RANDOM_POOL.length - length));
+  return RANDOM_POOL.substring(start, start + length);
 };
 
 const HackerBtn = ({ label }: { label: string }) => {
