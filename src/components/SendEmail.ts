@@ -36,8 +36,6 @@ export const SendEmail = async (formdata: FormData) => {
       reply_to: SenderEmail as string,
       text: `Sender: ${name}\nEmail: ${SenderEmail}\n\nMessage:\n${message}`,
     });
-
-    console.log("✅ Email sent successfully");
   } catch (error) {
     console.error("Error sending email:", error);
     return redirect('/?success=false');
