@@ -35,6 +35,9 @@ const TAG_STYLES: Record<string, string> = {
   'Redis': 'bg-red-50 text-red-700 border-red-200',
   'Authjs': 'bg-green-50 text-green-700 border-green-200',
   'Reactjs': 'bg-blue-50 text-blue-700 border-blue-200',
+  'React': 'bg-blue-50 text-blue-700 border-blue-200',
+  'Mongodb': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  'MongoDB': 'bg-emerald-50 text-emerald-700 border-emerald-200',
   'Javascript': 'bg-yellow-50 text-yellow-700 border-yellow-200',
   'Tailwindcss': 'bg-cyan-50 text-cyan-700 border-cyan-200',
   'jsPDF': 'bg-gray-50 text-gray-700 border-gray-200',
@@ -69,12 +72,12 @@ const ProjectCards: React.FC<ProjectCardProps> = ({ value, num }) => {
 
           {/* Tags */}
           <div className="flex flex-wrap gap-2">
-            {value.tags.map((tag: string, index: number) => {
+            {value.tags.map((tag: string) => {
               const tagStyles = TAG_STYLES[tag] || 'bg-gray-50 text-gray-700 border-gray-200';
 
               return (
                 <span
-                  key={index}
+                  key={tag}
                   className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium border transition-all duration-200 hover:scale-105 ${tagStyles}`}
                 >
                   {tag}
