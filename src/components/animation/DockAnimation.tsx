@@ -25,7 +25,22 @@ const DOCK_HEIGHT = 128;
 const DEFAULT_MAGNIFICATION = 80;
 const DEFAULT_DISTANCE = 150;
 const DEFAULT_PANEL_HEIGHT = 64;
+const DEFAULT_ITEM_WIDTH = 40;
 const DEFAULT_SPRING: SpringOptions = { mass: 0.1, stiffness: 150, damping: 12 };
+
+// Static input range for height transform
+const HEIGHT_INPUT = [0, 1];
+
+// Extracted transformer for mouse distance calculation
+const mouseDistanceTransformer = ([val, center]: number[]) => {
+  if (!Number.isFinite(val) || !Number.isFinite(center)) {
+    return Infinity;
+  }
+  return val - center;
+};
+
+// Extracted transformer for icon width calculation
+const iconWidthTransformer = (val: number) => val / 2;
 
 type DockProps = {
   children: React.ReactNode;
@@ -88,7 +103,10 @@ function Dock({
     return Math.max(DOCK_HEIGHT, magnification + magnification / 2 + 4);
   }, [magnification]);
 
-  const heightRow = useTransform(isHovered, [0, 1], [panelHeight, maxHeight]);
+  // Optimized: Memoize output array and use static input array
+  const heightOutput = useMemo(() => [panelHeight, maxHeight], [panelHeight, maxHeight]);
+  const heightRow = useTransform(isHovered, HEIGHT_INPUT, heightOutput);
+
   const height = useSpring(heightRow, spring);
 
   const contextValue = useMemo(
@@ -149,20 +167,20 @@ function DockItem({ children, className }: DockItemProps) {
     return () => window.removeEventListener('resize', updateBounds);
   }, [itemCenterX]);
 
+  // Optimized: Use extracted transformer
   const mouseDistance = useTransform(
     [mouseX, itemCenterX],
-    ([val, center]: number[]) => {
-      if (!Number.isFinite(val) || !Number.isFinite(center)) {
-        return Infinity;
-      }
-      return val - center;
-    }
+    mouseDistanceTransformer
   );
+
+  // Optimized: Memoize input/output arrays to maintain referential stability
+  const widthInput = useMemo(() => [-distance, 0, distance], [distance]);
+  const widthOutput = useMemo(() => [DEFAULT_ITEM_WIDTH, magnification, DEFAULT_ITEM_WIDTH], [magnification]);
 
   const widthTransform = useTransform(
     mouseDistance,
-    [-distance, 0, distance],
-    [40, magnification, 40]
+    widthInput,
+    widthOutput
   );
 
   const width = useSpring(widthTransform, spring);
@@ -227,7 +245,8 @@ function DockIcon({ children, className, ...rest }: DockIconProps) {
   const restProps = rest as Record<string, unknown>;
   const width = restProps['width'] as MotionValue<number>;
 
-  const widthTransform = useTransform(width, (val) => val / 2);
+  // Optimized: Use extracted transformer
+  const widthTransform = useTransform(width, iconWidthTransformer);
 
   return (
     <motion.div
