@@ -65,7 +65,6 @@ const HackerBtn = ({ label }: { label: string }) => {
 
   const startScrambling = () => {
     scramble(label);
-    setTimeout(() => console.log("Submitted"), label.length * 50);
   };
 
   useEffect(() => {
