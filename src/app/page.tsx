@@ -5,12 +5,17 @@ import GithubBtn from "@/components/animation/GithubBtn";
 import DownLoadResumeBtn from "@/components/DownLoadResumeBtn";
 import FramerWrapper from "@/components/animation/FramerWrapper";
 import ToastHandler from "@/components/ToastHandler";
+import { Suspense } from "react";
 
 
 export default function Home() {
   return (
     <>
-      <ToastHandler />
+      {/* ToastHandler uses useSearchParams which can opt the page into client-side rendering if not suspended.
+          Wrapping it in Suspense allows the rest of the page to be statically generated. */}
+      <Suspense fallback={null}>
+        <ToastHandler />
+      </Suspense>
       {/* LEFT SIDE  */}
       <FramerWrapper
         className=" h-full w-auto flex flex-col justify-start gap-4"
