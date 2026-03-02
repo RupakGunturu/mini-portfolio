@@ -11,12 +11,8 @@ import { Suspense } from "react";
 export default function Home() {
   return (
     <>
-      {/*
-        Optimization: Wrapping the ToastHandler in a Suspense boundary
-        since it uses the useSearchParams() hook. This prevents the entire
-        page from de-opting to client-side rendering (or dynamic rendering)
-        and allows it to be statically generated.
-      */}
+      {/* ToastHandler uses useSearchParams which can opt the page into client-side rendering if not suspended.
+          Wrapping it in Suspense allows the rest of the page to be statically generated. */}
       <Suspense fallback={null}>
         <ToastHandler />
       </Suspense>
