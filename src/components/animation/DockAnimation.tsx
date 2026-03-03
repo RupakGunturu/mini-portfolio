@@ -73,6 +73,17 @@ function useDock() {
   return context;
 }
 
+// Extracted to module scope to maintain referential equality across renders,
+// preventing unnecessary re-evaluations and re-creation of MotionValues
+const calcMouseDistance = ([val, center]: number[]) => {
+  if (!Number.isFinite(val) || !Number.isFinite(center)) {
+    return Infinity;
+  }
+  return val - center;
+};
+
+const calcIconWidth = (val: number) => val / 2;
+
 function Dock({
   children,
   className,
@@ -151,12 +162,7 @@ function DockItem({ children, className }: DockItemProps) {
 
   const mouseDistance = useTransform(
     [mouseX, itemCenterX],
-    ([val, center]: number[]) => {
-      if (!Number.isFinite(val) || !Number.isFinite(center)) {
-        return Infinity;
-      }
-      return val - center;
-    }
+    calcMouseDistance
   );
 
   const widthTransform = useTransform(
@@ -227,7 +233,7 @@ function DockIcon({ children, className, ...rest }: DockIconProps) {
   const restProps = rest as Record<string, unknown>;
   const width = restProps['width'] as MotionValue<number>;
 
-  const widthTransform = useTransform(width, (val) => val / 2);
+  const widthTransform = useTransform(width, calcIconWidth);
 
   return (
     <motion.div
