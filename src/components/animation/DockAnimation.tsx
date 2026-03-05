@@ -149,20 +149,28 @@ function DockItem({ children, className }: DockItemProps) {
     return () => window.removeEventListener('resize', updateBounds);
   }, [itemCenterX]);
 
+  // Memoize input limits to preserve referential equality
+  const widthInput = useMemo(() => [-distance, 0, distance], [distance]);
+  // Memoize output values to preserve referential equality
+  const widthOutput = useMemo(() => [40, magnification, 40], [magnification]);
+
+  // Extract transform function to avoid recreating it on each render
+  const calcDistance = useMemo(() => ([val, center]: number[]) => {
+    if (!Number.isFinite(val) || !Number.isFinite(center)) {
+      return Infinity;
+    }
+    return val - center;
+  }, []);
+
   const mouseDistance = useTransform(
     [mouseX, itemCenterX],
-    ([val, center]: number[]) => {
-      if (!Number.isFinite(val) || !Number.isFinite(center)) {
-        return Infinity;
-      }
-      return val - center;
-    }
+    calcDistance
   );
 
   const widthTransform = useTransform(
     mouseDistance,
-    [-distance, 0, distance],
-    [40, magnification, 40]
+    widthInput,
+    widthOutput
   );
 
   const width = useSpring(widthTransform, spring);
@@ -223,11 +231,14 @@ function DockLabel({ children, className, ...rest }: DockLabelProps) {
   );
 }
 
+// Extracted transform callback to module scope to maintain referential equality
+const calcIconWidth = (val: number) => val / 2;
+
 function DockIcon({ children, className, ...rest }: DockIconProps) {
   const restProps = rest as Record<string, unknown>;
   const width = restProps['width'] as MotionValue<number>;
 
-  const widthTransform = useTransform(width, (val) => val / 2);
+  const widthTransform = useTransform(width, calcIconWidth);
 
   return (
     <motion.div
