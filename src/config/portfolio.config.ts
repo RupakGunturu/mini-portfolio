@@ -14,7 +14,7 @@ export const portfolioConfig = {
     //twitter: "https://twitter.com/Taquiimam14",
     linkedin: "https://www.linkedin.com/in/rupak-gunturu-52568a2b9",
     //external: "https://tinyurl.com/MdTaquiImam",
-    github: "https://github.com/RupakGunturu", // Assuming this is the GitHub link
+    github: "https://github.com/RupakGunturu",
   },
 
   // SEO Information
