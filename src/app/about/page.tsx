@@ -6,8 +6,6 @@ import { Circle, Heart, User2 } from "lucide-react";
 import { portfolioConfig } from "@/config/portfolio.config";
 
 const page = () => {
-  const items = portfolioConfig.about.hobbies.map((hobby) => ({ hobby }));
-
   return (
     // ABOUT PAGE
     <div className="h-full w-full relative flex flex-col items-start gap-8 overflow-hidden -mt-5">
@@ -41,13 +39,13 @@ const page = () => {
           <Heart className="h-6 w-6" /> Hobbies
         </h1>
         <div className="w-full h-fit p-2 flex flex-row justify-start gap-6 max-lg:gap-3 max-lg:flex-col">
-          {items.map((val, indx) => {
+          {portfolioConfig.about.hobbies.map((hobby, indx) => {
             return (
               <div
                 key={indx}
                 className="flex gap-2 justify-center items-center flex-row text-base text-primary pt-2 max-lg:justify-start "
               >
-                <Circle className="h-2.5 w-2.5" /> {val.hobby}
+                <Circle className="h-2.5 w-2.5" /> {hobby}
               </div>
             );
           })}
