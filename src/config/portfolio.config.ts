@@ -6,7 +6,7 @@ export const portfolioConfig = {
   location: "Gudivada, Andhra Pradesh, India",
 
   // Contact Information
-  email: "guntururupak18@gmail.com", // Replace with actual email if available
+  email: "guntururupak18@gmail.com",
 
   // Social Media Links
   socialLinks: {
