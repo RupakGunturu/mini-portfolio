@@ -27,6 +27,16 @@ const DEFAULT_DISTANCE = 150;
 const DEFAULT_PANEL_HEIGHT = 64;
 const DEFAULT_SPRING: SpringOptions = { mass: 0.1, stiffness: 150, damping: 12 };
 
+// Optimized: Extract transform functions to module scope to prevent re-allocation on every render
+const calculateMouseDistance = ([val, center]: number[]) => {
+  if (!Number.isFinite(val) || !Number.isFinite(center)) {
+    return Infinity;
+  }
+  return val - center;
+};
+
+const calculateIconWidth = (val: number) => val / 2;
+
 type DockProps = {
   children: React.ReactNode;
   className?: string;
@@ -88,7 +98,11 @@ function Dock({
     return Math.max(DOCK_HEIGHT, magnification + magnification / 2 + 4);
   }, [magnification]);
 
-  const heightRow = useTransform(isHovered, [0, 1], [panelHeight, maxHeight]);
+  // Optimized: Memoize input and output ranges to maintain referential equality across renders, preventing unneeded recalcs
+  const heightInputRange = useMemo(() => [0, 1], []);
+  const heightOutputRange = useMemo(() => [panelHeight, maxHeight], [panelHeight, maxHeight]);
+
+  const heightRow = useTransform(isHovered, heightInputRange, heightOutputRange);
   const height = useSpring(heightRow, spring);
 
   const contextValue = useMemo(
@@ -149,20 +163,18 @@ function DockItem({ children, className }: DockItemProps) {
     return () => window.removeEventListener('resize', updateBounds);
   }, [itemCenterX]);
 
-  const mouseDistance = useTransform(
-    [mouseX, itemCenterX],
-    ([val, center]: number[]) => {
-      if (!Number.isFinite(val) || !Number.isFinite(center)) {
-        return Infinity;
-      }
-      return val - center;
-    }
-  );
+  // Optimized: Memoize the inputs block to maintain referential equality and prevent useTransform recalcs
+  const distanceInputs = useMemo(() => [mouseX, itemCenterX], [mouseX, itemCenterX]);
+  const mouseDistance = useTransform(distanceInputs, calculateMouseDistance);
+
+  // Optimized: Memoize range arrays for width Transform
+  const widthInputRange = useMemo(() => [-distance, 0, distance], [distance]);
+  const widthOutputRange = useMemo(() => [40, magnification, 40], [magnification]);
 
   const widthTransform = useTransform(
     mouseDistance,
-    [-distance, 0, distance],
-    [40, magnification, 40]
+    widthInputRange,
+    widthOutputRange
   );
 
   const width = useSpring(widthTransform, spring);
@@ -227,7 +239,7 @@ function DockIcon({ children, className, ...rest }: DockIconProps) {
   const restProps = rest as Record<string, unknown>;
   const width = restProps['width'] as MotionValue<number>;
 
-  const widthTransform = useTransform(width, (val) => val / 2);
+  const widthTransform = useTransform(width, calculateIconWidth);
 
   return (
     <motion.div
