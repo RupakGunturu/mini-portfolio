@@ -6,7 +6,14 @@ import { cn } from "@/lib/utils";
 import Navbar from "@/components/Navbar";
 import { portfolioConfig } from "@/config/portfolio.config";
 import Background from "@/components/Background";
-import { ToastContainer } from "react-toastify";
+import dynamic from "next/dynamic";
+
+// Optimization: Dynamically importing ToastContainer (a heavy client-side UI library)
+// removes it from the initial JS bundle payload. This improves the initial page load speed
+// (Time to Interactive) because ToastContainer is non-critical for the initial paint.
+const ToastContainer = dynamic(
+  () => import("react-toastify").then((mod) => mod.ToastContainer)
+);
 
 const poppins = Poppins({
   subsets: ["latin"],
