@@ -6,7 +6,13 @@ import { cn } from "@/lib/utils";
 import Navbar from "@/components/Navbar";
 import { portfolioConfig } from "@/config/portfolio.config";
 import Background from "@/components/Background";
-import { ToastContainer } from "react-toastify";
+import dynamic from "next/dynamic";
+
+// Dynamically import ToastContainer (heavy, non-critical UI) to remove it from the initial JS payload.
+// This significantly improves Time to Interactive (TTI) and reduces bundle size.
+const ToastContainer = dynamic(
+  () => import("react-toastify").then((mod) => mod.ToastContainer)
+);
 
 const poppins = Poppins({
   subsets: ["latin"],
