@@ -6,7 +6,11 @@ import { cn } from "@/lib/utils";
 import Navbar from "@/components/Navbar";
 import { portfolioConfig } from "@/config/portfolio.config";
 import Background from "@/components/Background";
-import { ToastContainer } from "react-toastify";
+import dynamic from "next/dynamic";
+
+// Dynamically import ToastContainer as a client component to reduce initial JS payload.
+// It is only needed when toast notifications are triggered, improving initial load performance (TTI).
+const ToastContainer = dynamic(() => import("react-toastify").then(m => m.ToastContainer));
 
 const poppins = Poppins({
   subsets: ["latin"],
