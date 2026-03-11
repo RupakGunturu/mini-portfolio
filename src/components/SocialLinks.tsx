@@ -24,12 +24,12 @@ const SocialLinks = () => {
   ];
   return (
     <>
-      {links
-        .filter((itm) => itm.link)
-        .map((itm, indx) => {
+      {links.reduce((acc: React.ReactNode[], itm) => {
+        if (itm.link) {
+          const indx = acc.length;
           const timing = 0.55 + indx * 0.125;
 
-          return (
+          acc.push(
             <FramerWrapper key={itm.name} delay={timing} y={50}>
               <Link
                 target="blank"
@@ -42,7 +42,9 @@ const SocialLinks = () => {
               </Link>
             </FramerWrapper>
           );
-        })}
+        }
+        return acc;
+      }, [])}
     </>
   );
 };
