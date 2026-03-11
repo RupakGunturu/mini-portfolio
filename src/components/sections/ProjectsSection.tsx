@@ -40,9 +40,24 @@ export default function ProjectsSection() {
     return unsubscribe;
   }, [scrollYProgress, projects.length]);
 
+  // Optimization: Cache scrollWidth and innerWidth to prevent layout thrashing (synchronous reflows)
+  // on every scroll tick caused by reading these values inside the useTransform callback.
+  const [scrollRange, setScrollRange] = useState(0);
+
+  useEffect(() => {
+    const updateRange = () => {
+      if (trackRef.current) {
+        setScrollRange(trackRef.current.scrollWidth - window.innerWidth);
+      }
+    };
+
+    updateRange();
+    window.addEventListener("resize", updateRange);
+    return () => window.removeEventListener("resize", updateRange);
+  }, [projects.length]);
+
   const trackX = useTransform(scrollYProgress, (p) => {
-    if (!trackRef.current) return 0;
-    return -p * (trackRef.current.scrollWidth - window.innerWidth);
+    return -p * scrollRange;
   });
 
   const labelY = useTransform(scrollYProgress, [0, 1], [0, -25]);
