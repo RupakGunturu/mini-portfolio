@@ -8,6 +8,7 @@ import { portfolioConfig } from "@/config/portfolio.config";
 import Background from "@/components/Background";
 import ScrollProgress from "@/components/ScrollProgress";
 import { ToastContainer } from "react-toastify";
+import ConsoleEasterEgg from "@/components/easter-egg/ConsoleEasterEgg";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -62,8 +63,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body className={`${poppins.variable} ${rubik.variable}`}>
+        <ConsoleEasterEgg />
         <main
           className={cn(
             "relative min-h-screen bg-transparent"

@@ -56,7 +56,7 @@ export default function AboutSection() {
             <span className="font-poppins text-[10px] tracking-[0.38em] text-[hsl(var(--primary-sky))] uppercase mb-4 block">
               About Me
             </span>
-            <h2 className="font-rubik font-bold text-[clamp(2rem,4.5vw,4.5rem)] leading-[1.05] tracking-tighter">
+            <h2 className="font-rubik font-bold text-[clamp(2.4rem,5vw,5.5rem)] leading-[1.05] tracking-tighter">
               Making the{" "}
               <em className="italic text-[hsl(var(--primary-sky))]">Web</em>
               <br />
@@ -87,7 +87,7 @@ export default function AboutSection() {
           className="absolute right-0 top-0 bottom-0 w-1/2 flex items-center px-[8vw] max-md:hidden"
         >
           <div>
-            <p className="font-poppins text-sm leading-[1.9] text-muted-foreground max-w-[360px]">
+            <p className="font-poppins text-base leading-[1.9] text-muted-foreground max-w-[400px]">
               {portfolioConfig.about.bio}
             </p>
             <div className="flex gap-3 flex-wrap mt-9">

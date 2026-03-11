@@ -60,22 +60,22 @@ export default function SkillsSection() {
             <em className="italic text-[hsl(var(--primary-sky))]">Build</em>{" "}
             With
           </h2>
-          <div className="grid grid-cols-7 max-lg:grid-cols-5 max-md:grid-cols-4 max-sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-6 max-lg:grid-cols-5 max-md:grid-cols-4 max-sm:grid-cols-3 gap-5">
             {allSkills.map((skill) => (
               <div
                 key={skill.name}
-                className="flex flex-col items-center gap-2 group"
+                className="flex flex-col items-center gap-2.5 group"
               >
-                <div className="w-11 h-11 flex items-center justify-center rounded-lg border border-border bg-card p-2 transition-all group-hover:border-[hsl(var(--primary-sky))] group-hover:scale-110 duration-200">
+                <div className="w-16 h-16 flex items-center justify-center rounded-xl border border-border bg-card p-2.5 transition-all group-hover:border-[hsl(var(--primary-sky))] group-hover:scale-110 group-hover:shadow-[0_0_14px_hsl(var(--primary-sky)/0.2)] duration-200">
                   <Image
                     src={skill.icon}
                     alt={skill.name}
-                    width={28}
-                    height={28}
+                    width={42}
+                    height={42}
                     className="object-contain"
                   />
                 </div>
-                <span className="font-poppins text-[8px] tracking-wider text-muted-foreground uppercase text-center leading-tight">
+                <span className="font-poppins text-[9px] tracking-wider text-muted-foreground uppercase text-center leading-tight">
                   {skill.name}
                 </span>
               </div>

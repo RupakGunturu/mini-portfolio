@@ -1,88 +1,89 @@
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { SendEmail } from "./SendEmail";
-import { Mail, User, MessageSquare } from "lucide-react";
 
 const ContactForm = () => {
   return (
-    <div className="w-full max-w-xl mx-auto px-4 sm:px-0">
+    <div className="w-full">
       <form
         action={async (FormData) => {
           "use server";
           await SendEmail(FormData);
         }}
-        className="space-y-5 sm:space-y-6"
+        className="flex flex-col gap-6"
       >
-        {/* Header */}
-        <div className="text-center mb-6 sm:mb-8">
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">Let&apos;s Connect</h2>
-          <p className="text-sm sm:text-base text-gray-600">
-            Have a question or want to work together? Drop me a message!
-          </p>
+        {/* Name + Email row */}
+        <div className="grid grid-cols-2 gap-5 max-sm:grid-cols-1">
+          <div className="flex flex-col gap-2">
+            <label
+              htmlFor="name"
+              className="font-poppins text-[9px] tracking-[0.3em] uppercase text-muted-foreground"
+            >
+              Full Name
+            </label>
+            <Input
+              type="text"
+              name="name"
+              id="name"
+              required
+              placeholder="John Smith"
+              className="contact-field-1 rounded-none border-0 border-b border-[hsl(var(--primary-sky))]/30 bg-transparent px-0 py-3 font-poppins text-sm placeholder:text-[hsl(var(--primary-sky))]/50 placeholder:font-light focus-visible:ring-0 focus-visible:border-[hsl(var(--primary-sky))] transition-colors"
+            />
+          </div>
+          <div className="flex flex-col gap-2">
+            <label
+              htmlFor="email"
+              className="font-poppins text-[9px] tracking-[0.3em] uppercase text-muted-foreground"
+            >
+              Email
+            </label>
+            <Input
+              type="email"
+              name="SenderEmail"
+              id="email"
+              required
+              placeholder="john@example.com"
+              className="contact-field-2 rounded-none border-0 border-b border-[hsl(var(--primary-sky))]/30 bg-transparent px-0 py-3 font-poppins text-sm placeholder:text-[hsl(var(--primary-sky))]/50 placeholder:font-light focus-visible:ring-0 focus-visible:border-[hsl(var(--primary-sky))] transition-colors"
+            />
+          </div>
         </div>
 
-        {/* Name Field */}
-        <div className="space-y-2">
-          <Label htmlFor="name" className="text-sm font-medium text-gray-700 flex items-center gap-2">
-            <User className="h-4 w-4 text-gray-400" />
-            Name
-          </Label>
-          <Input
-            type="text"
-            name="name"
-            id="name"
-            required
-            placeholder="Your name"
-            className="w-full h-11 sm:h-12 px-4 bg-white border-gray-300 rounded-lg focus:border-gray-900 focus:ring-1 focus:ring-gray-900 transition-all text-sm sm:text-base"
-          />
-        </div>
-
-        {/* Email Field */}
-        <div className="space-y-2">
-          <Label htmlFor="email" className="text-sm font-medium text-gray-700 flex items-center gap-2">
-            <Mail className="h-4 w-4 text-gray-400" />
-            Email
-          </Label>
-          <Input
-            type="email"
-            name="SenderEmail"
-            id="email"
-            required
-            placeholder="your.email@example.com"
-            className="w-full h-11 sm:h-12 px-4 bg-white border-gray-300 rounded-lg focus:border-gray-900 focus:ring-1 focus:ring-gray-900 transition-all text-sm sm:text-base"
-          />
-        </div>
-
-        {/* Message Field */}
-        <div className="space-y-2">
-          <Label htmlFor="message" className="text-sm font-medium text-gray-700 flex items-center gap-2">
-            <MessageSquare className="h-4 w-4 text-gray-400" />
+        {/* Message */}
+        <div className="flex flex-col gap-2">
+          <label
+            htmlFor="message"
+            className="font-poppins text-[9px] tracking-[0.3em] uppercase text-muted-foreground"
+          >
             Message
-          </Label>
+          </label>
           <textarea
-            placeholder="Your message..."
             name="message"
             id="message"
             required
             rows={5}
-            className="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg resize-none focus:border-gray-900 focus:ring-1 focus:ring-gray-900 transition-all text-sm placeholder:text-gray-400 focus-visible:outline-none"
-          ></textarea>
+            placeholder="Tell me about your project, goals, and timeline…"
+            className="contact-field-3 resize-none border-0 border-b border-[hsl(var(--primary-sky))]/30 bg-transparent px-0 py-3 font-poppins text-sm placeholder:text-[hsl(var(--primary-sky))]/50 placeholder:font-light focus:outline-none focus:border-[hsl(var(--primary-sky))] transition-colors"
+          />
         </div>
 
-        {/* Submit Button */}
-        <button
-          type="submit"
-          className="w-full h-11 sm:h-12 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors duration-200 text-sm sm:text-base"
-        >
-          Send Message
-        </button>
-
-        <p className="text-xs text-center text-gray-500 mt-3 sm:mt-4">
-          I&apos;ll get back to you within 24 hours
-        </p>
+        {/* Submit */}
+        <div className="flex items-center gap-5 pt-2">
+          <button
+            type="submit"
+            className="group flex items-center gap-3 bg-primary text-primary-foreground font-poppins text-[10px] tracking-[0.28em] uppercase px-8 py-4 hover:bg-[hsl(var(--primary-sky))] transition-colors duration-300"
+          >
+            Send Message
+            <span className="w-5 h-5 border border-primary-foreground/30 rounded-full flex items-center justify-center text-[10px] group-hover:rotate-45 transition-transform duration-300">
+              ↗
+            </span>
+          </button>
+          <span className="font-poppins text-[10px] text-muted-foreground leading-relaxed">
+            No spam.<br />Reply within 24h.
+          </span>
+        </div>
       </form>
     </div>
   );
 };
 
 export default ContactForm;
+

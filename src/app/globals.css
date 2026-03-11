@@ -159,3 +159,15 @@ html {
     transform: translateY(0%);
   }
 }
+
+/* Contact form field — one-shot highlight on page load */
+@keyframes field-highlight {
+  0%   { box-shadow: 0 2px 0 0 transparent; }
+  35%  { box-shadow: 0 3px 14px -2px hsl(var(--primary-sky) / 0.65), 0 1px 0 0 hsl(var(--primary-sky)); }
+  65%  { box-shadow: 0 3px 14px -2px hsl(var(--primary-sky) / 0.65), 0 1px 0 0 hsl(var(--primary-sky)); }
+  100% { box-shadow: 0 2px 0 0 transparent; }
+}
+
+.contact-field-1 { animation: field-highlight 1.4s ease 0.4s both; }
+.contact-field-2 { animation: field-highlight 1.4s ease 0.75s both; }
+.contact-field-3 { animation: field-highlight 1.4s ease 1.1s both; }

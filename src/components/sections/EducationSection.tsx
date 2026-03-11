@@ -43,7 +43,7 @@ export default function EducationSection() {
             <span className="font-poppins text-[10px] tracking-[0.4em] text-[hsl(var(--primary-sky))] uppercase mb-5 block">
               Education
             </span>
-            <h2 className="font-rubik font-bold text-[clamp(2rem,4.5vw,4.5rem)] leading-[1.20] tracking-tighter">
+            <h2 className="font-rubik font-bold text-[clamp(2.4rem,5vw,5.5rem)] leading-[1.20] tracking-tighter">
               Where I{" "}
               <em className="italic text-[hsl(var(--primary-sky))]">Learned</em>
               <br />
@@ -71,13 +71,13 @@ export default function EducationSection() {
                 <div className="font-poppins text-[10px] tracking-[0.3em] text-[hsl(var(--primary-sky))] uppercase mb-2">
                   {edu.period}
                 </div>
-                <div className="font-rubik font-bold text-[clamp(1rem,1.8vw,1.4rem)] leading-snug mb-1.5">
+                <div className="font-rubik font-bold text-[clamp(1.15rem,2vw,1.65rem)] leading-snug mb-1.5">
                   {edu.degree}
                 </div>
-                <div className="font-poppins text-[11px] text-muted-foreground mb-3">
+                <div className="font-poppins text-sm text-muted-foreground mb-3">
                   {edu.institution} — {edu.location}
                 </div>
-                <p className="font-poppins text-[11px] leading-[1.8] text-muted-foreground max-w-[500px]">
+                <p className="font-poppins text-sm leading-[1.85] text-muted-foreground max-w-[500px]">
                   {edu.description}
                 </p>
               </motion.div>
