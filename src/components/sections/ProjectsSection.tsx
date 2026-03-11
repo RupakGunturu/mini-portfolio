@@ -29,20 +29,41 @@ export default function ProjectsSection() {
     offset: ["start start", "end start"],
   });
 
+  const lastIdxRef = useRef(-1);
+
   useEffect(() => {
     const unsubscribe = scrollYProgress.on("change", (p) => {
       const idx = Math.min(
         projects.length - 1,
         Math.floor(p * (projects.length + 0.5))
       );
-      setCounter(String(idx + 1).padStart(2, "0"));
+      if (idx !== lastIdxRef.current) {
+        setCounter(String(idx + 1).padStart(2, "0"));
+        lastIdxRef.current = idx;
+      }
     });
     return unsubscribe;
   }, [scrollYProgress, projects.length]);
 
+  const trackWidthRef = useRef(0);
+  const windowWidthRef = useRef(0);
+
+  useEffect(() => {
+    const updateDimensions = () => {
+      if (trackRef.current) {
+        trackWidthRef.current = trackRef.current.scrollWidth;
+      }
+      windowWidthRef.current = window.innerWidth;
+    };
+
+    updateDimensions();
+    window.addEventListener("resize", updateDimensions);
+    return () => window.removeEventListener("resize", updateDimensions);
+  }, []);
+
   const trackX = useTransform(scrollYProgress, (p) => {
-    if (!trackRef.current) return 0;
-    return -p * (trackRef.current.scrollWidth - window.innerWidth);
+    if (!trackWidthRef.current || !windowWidthRef.current) return 0;
+    return -p * (trackWidthRef.current - windowWidthRef.current);
   });
 
   const labelY = useTransform(scrollYProgress, [0, 1], [0, -25]);
