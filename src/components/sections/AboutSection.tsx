@@ -56,7 +56,7 @@ export default function AboutSection() {
             <span className="font-poppins text-[10px] tracking-[0.38em] text-[hsl(var(--primary-sky))] uppercase mb-4 block">
               About Me
             </span>
-            <h2 className="font-rubik font-bold text-[clamp(2rem,4.5vw,4.5rem)] leading-[.9] tracking-tighter">
+            <h2 className="font-rubik font-bold text-[clamp(2rem,4.5vw,4.5rem)] leading-[1.05] tracking-tighter">
               Making the{" "}
               <em className="italic text-[hsl(var(--primary-sky))]">Web</em>
               <br />

@@ -36,14 +36,14 @@ export default function EducationSection() {
         {/* Content */}
         <motion.div
           style={{ x: contentX, opacity }}
-          className="absolute inset-0 flex items-center px-[8vw] gap-[6vw] max-md:px-6 max-md:flex-col max-md:justify-center"
+          className="absolute inset-0 max-md:top-14 flex items-center px-[8vw] gap-[10vw] max-md:px-6 max-md:flex-col max-md:justify-center"
         >
           {/* Left: section title */}
           <div className="flex-shrink-0 w-[34%] max-md:w-full">
             <span className="font-poppins text-[10px] tracking-[0.4em] text-[hsl(var(--primary-sky))] uppercase mb-5 block">
               Education
             </span>
-            <h2 className="font-rubik font-bold text-[clamp(2rem,4.5vw,4.5rem)] leading-[.9] tracking-tighter">
+            <h2 className="font-rubik font-bold text-[clamp(2rem,4.5vw,4.5rem)] leading-[1.20] tracking-tighter">
               Where I{" "}
               <em className="italic text-[hsl(var(--primary-sky))]">Learned</em>
               <br />

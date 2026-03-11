@@ -29,14 +29,14 @@ export default function ContactSection() {
           className="absolute pointer-events-none select-none font-rubik font-bold text-[clamp(6rem,14vw,17rem)] text-foreground/[0.04] tracking-tighter whitespace-nowrap top-[8%] left-[-2%]"
           aria-hidden
         >
-          HELLO
+          CONTACT
         </motion.div>
         <motion.div
           style={{ x: bgText2X }}
           className="absolute pointer-events-none select-none font-rubik font-bold text-[clamp(6rem,14vw,17rem)] text-foreground/[0.03] tracking-tighter whitespace-nowrap bottom-[5%] right-[-2%]"
           aria-hidden
         >
-          WORLD
+          ME
         </motion.div>
 
         {/* Orbit ring 1 (clockwise) */}

@@ -2,16 +2,16 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { Badge } from '@/components/ui/badge';
-import { User2 } from 'lucide-react';
+import { User2, GraduationCap, Zap, Globe, Wrench, MapPin, Users } from 'lucide-react';
 
 /* ─── Data ──────────────────────────────────────────────── */
 const tldrFacts = [
-  { emoji: '🎓', title: 'B.Tech Student', subtitle: 'SRKR College, Bhimavaram' },
-  { emoji: '⚡', title: '2+ Years Building', subtitle: 'Learning by shipping' },
-  { emoji: '🌐', title: 'MERN Stack', subtitle: 'React · Node.js · MongoDB · Express' },
-  { emoji: '🛠', title: '10+ Projects', subtitle: 'From solo to freelance' },
-  { emoji: '📍', title: 'Gudivada, AP', subtitle: 'India' },
-  { emoji: '🤝', title: 'Open to Work', subtitle: 'Full-time & freelance roles' },
+  { icon: GraduationCap, title: 'B.Tech Student',      subtitle: 'SRKR College, Bhimavaram' },
+  { icon: Zap,           title: '2+ Years Building',   subtitle: 'Learning by shipping' },
+  { icon: Globe,         title: 'MERN Stack',           subtitle: 'React · Node.js · MongoDB · Express' },
+  { icon: Wrench,        title: '10+ Projects',         subtitle: 'From solo to freelance' },
+  { icon: MapPin,        title: 'Gudivada, AP',         subtitle: 'India' },
+  { icon: Users,         title: 'Open to Work',         subtitle: 'Full-time & freelance roles' },
 ];
 
 const milestones = [
@@ -67,8 +67,8 @@ export default function About() {
   }, [activeTab]);
 
   return (
-    <div className="h-dvh flex flex-col px-40 pt-14 pb-4 max-md:p-4 max-sm:pt-20 overflow-hidden">
-    <div className="h-full w-full relative flex flex-col items-start gap-8 overflow-hidden -mt-5">
+    <div className="h-dvh max-md:h-auto flex flex-col px-40 pt-14 pb-4 max-md:p-4 max-sm:pt-20 overflow-hidden max-md:overflow-y-auto">
+    <div className="h-full max-md:h-auto w-full relative flex flex-col items-start gap-8 overflow-hidden max-md:overflow-visible mt-2 max-md:mt-0 max-md:pb-8">
 
       {/* ── Section label ── */}
       <Badge variant="secondary" className="gap-1.5 py-1">
@@ -103,7 +103,7 @@ export default function About() {
                 border: 'none',
                 background: isActive ? 'hsl(var(--background))' : 'transparent',
                 boxShadow: isActive ? '0 1px 6px rgba(0,0,0,0.08)' : 'none',
-                color: isActive ? 'hsl(var(--primary))' : 'hsl(var(--muted-foreground))',
+                color: isActive ? 'hsl(var(--primary-sky))' : 'hsl(var(--muted-foreground))',
                 fontFamily: 'var(--font-poppins)',
                 fontSize: '0.9rem',
                 fontWeight: isActive ? 500 : 400,
@@ -288,12 +288,14 @@ export default function About() {
             `}</style>
             <div className="tldr-grid">
               {tldrFacts.map((fact, i) => (
-                <div
-                  key={fact.title}
+                <div key={fact.title}
                   className="tldr-card reveal"
                   style={{ transitionDelay: `${i * 0.07}s` }}
                 >
-                  <div style={{ fontSize: '1.6rem', marginBottom: '12px' }}>{fact.emoji}</div>
+                  <fact.icon
+                    style={{ width: '28px', height: '28px', marginBottom: '12px', color: 'hsl(var(--primary-sky))' }}
+                    strokeWidth={1.5}
+                  />
                   <p
                     style={{
                       fontFamily: 'var(--font-poppins)',

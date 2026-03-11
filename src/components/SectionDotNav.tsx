@@ -14,20 +14,21 @@ export default function SectionDotNav() {
   const [active, setActive] = useState(0);
 
   useEffect(() => {
-    const observers: IntersectionObserver[] = [];
-    SECTIONS.forEach(({ id }, i) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const obs = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) setActive(i);
-        },
-        { threshold: 0.35 }
-      );
-      obs.observe(el);
-      observers.push(obs);
-    });
-    return () => observers.forEach((obs) => obs.disconnect());
+    const update = () => {
+      // Use viewport midpoint to decide the active section.
+      // This works correctly for tall parallax sections (300vh etc.)
+      // where IntersectionObserver thresholds can never be met.
+      const mid = window.scrollY + window.innerHeight * 0.5;
+      let current = 0;
+      SECTIONS.forEach(({ id }, i) => {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= mid) current = i;
+      });
+      setActive(current);
+    };
+    window.addEventListener("scroll", update, { passive: true });
+    update(); // set correct dot on first render
+    return () => window.removeEventListener("scroll", update);
   }, []);
 
   return (

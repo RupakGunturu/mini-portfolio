@@ -13,7 +13,7 @@ const educationPage = () => {
         <Briefcase className="h-4 w-4" />
         Education
       </Badge>
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-3 heading-center">
         <Heading>My Education</Heading>
       </div>
       <div className="w-full h-fit flex flex-col">

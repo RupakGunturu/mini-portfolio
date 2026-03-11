@@ -101,6 +101,11 @@ html {
   margin-top: 0.75rem;
   margin-bottom: 0.5rem;
 }
+/* Center the blue dash only when the heading is inside .heading-center */
+.heading-center .name_underline::after {
+  margin-left: auto;
+  margin-right: auto;
+}
 .icon_underline::after{
   content: "";
     position: absolute;
