@@ -8,7 +8,8 @@ import { portfolioConfig } from "@/config/portfolio.config";
 const projectsPage = () => {
   return (
     // PROJECT PAGE
-    <div className="h-full w-full relative flex flex-col items-start gap-5 overflow-hidden">
+    <div className="h-dvh flex flex-col px-40 pt-14 pb-4 max-md:p-4 max-sm:pt-20 overflow-y-auto">
+    <div className="w-full relative flex flex-col items-start gap-5">
       <Badge variant="secondary" className="gap-1.5 py-1 ">
         <Layers className="h-4 w-4" />
         Projects
@@ -27,6 +28,7 @@ const projectsPage = () => {
           return <ProjectCards key={indx} value={val} num={indx} />;
         })}
       </div>
+    </div>
     </div>
   );
 };

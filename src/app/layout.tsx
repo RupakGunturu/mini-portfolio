@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import Navbar from "@/components/Navbar";
 import { portfolioConfig } from "@/config/portfolio.config";
 import Background from "@/components/Background";
+import ScrollProgress from "@/components/ScrollProgress";
 import { ToastContainer } from "react-toastify";
 
 const poppins = Poppins({
@@ -65,13 +66,15 @@ export default function RootLayout({
       <body className={`${poppins.variable} ${rubik.variable}`}>
         <main
           className={cn(
-            "flex relative break-words h-dvh min-h-screen items-center justify-between pt-14 pb-4 px-40 max-md:p-4 bg-transparent max-sm:pt-20"
+            "relative min-h-screen bg-transparent"
           )}
         >
+          {/* SCROLL PROGRESS */}
+          <ScrollProgress />
           {/* NAVBAR ->  */}
           <Navbar />
           <Background />
-          <div className="relative z-10 w-full h-full flex items-center justify-between">
+          <div className="relative z-10 w-full">
             {children}
           </div>
         </main>

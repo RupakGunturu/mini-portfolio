@@ -67,6 +67,7 @@ export default function About() {
   }, [activeTab]);
 
   return (
+    <div className="h-dvh flex flex-col px-40 pt-14 pb-4 max-md:p-4 max-sm:pt-20 overflow-hidden">
     <div className="h-full w-full relative flex flex-col items-start gap-8 overflow-hidden -mt-5">
 
       {/* ── Section label ── */}
@@ -429,6 +430,7 @@ export default function About() {
         )}
 
       </div>
+    </div>
     </div>
   );
 }

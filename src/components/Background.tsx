@@ -3,7 +3,7 @@ import React from "react";
 const Background = () => {
   return (
     <div
-      className="absolute inset-0 z-0 pointer-events-none"
+      className="fixed inset-0 z-0 pointer-events-none"
       style={{
         backgroundImage: `
           linear-gradient(to right, #e7e5e4 1px, transparent 1px),

@@ -7,6 +7,7 @@ import { portfolioConfig } from "@/config/portfolio.config";
 const educationPage = () => {
   return (
     // ABOUT PAGE
+    <div className="h-dvh flex flex-col px-40 pt-14 pb-4 max-md:p-4 max-sm:pt-20 overflow-hidden">
     <div className="h-full w-full relative flex flex-col items-start gap-5 overflow-hidden">
       <Badge variant="secondary" className="gap-1.5 py-1 ">
         <Briefcase className="h-4 w-4" />
@@ -42,6 +43,7 @@ const educationPage = () => {
           </div>
         ))}
       </div>
+    </div>
     </div>
   );
 };
