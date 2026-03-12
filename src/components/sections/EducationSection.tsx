@@ -3,6 +3,8 @@ import { useRef } from "react";
 import { useScroll, useTransform, motion } from "framer-motion";
 import { portfolioConfig } from "@/config/portfolio.config";
 
+const EASE = [0.16, 1, 0.3, 1] as const;
+
 export default function EducationSection() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
@@ -63,7 +65,7 @@ export default function EducationSection() {
                 transition={{
                   delay: i * 0.15,
                   duration: 0.6,
-                  ease: [0.16, 1, 0.3, 1],
+                  ease: EASE,
                 }}
               >
                 {/* Timeline dot */}

@@ -137,10 +137,17 @@ function DockItem({ children, className }: DockItemProps) {
   const itemCenterX = useMotionValue(Infinity);
 
   useEffect(() => {
+    let ticking = false;
     const updateBounds = () => {
-      if (ref.current) {
-        const rect = ref.current.getBoundingClientRect();
-        itemCenterX.set(rect.left + rect.width / 2 + window.scrollX);
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          if (ref.current) {
+            const rect = ref.current.getBoundingClientRect();
+            itemCenterX.set(rect.left + rect.width / 2 + window.scrollX);
+          }
+          ticking = false;
+        });
+        ticking = true;
       }
     };
 
@@ -149,14 +156,16 @@ function DockItem({ children, className }: DockItemProps) {
     return () => window.removeEventListener('resize', updateBounds);
   }, [itemCenterX]);
 
+  const calculateDistance = ([val, center]: number[]) => {
+    if (!Number.isFinite(val) || !Number.isFinite(center)) {
+      return Infinity;
+    }
+    return val - center;
+  };
+
   const mouseDistance = useTransform(
     [mouseX, itemCenterX],
-    ([val, center]: number[]) => {
-      if (!Number.isFinite(val) || !Number.isFinite(center)) {
-        return Infinity;
-      }
-      return val - center;
-    }
+    calculateDistance
   );
 
   const widthTransform = useTransform(
@@ -227,7 +236,8 @@ function DockIcon({ children, className, ...rest }: DockIconProps) {
   const restProps = rest as Record<string, unknown>;
   const width = restProps['width'] as MotionValue<number>;
 
-  const widthTransform = useTransform(width, (val) => val / 2);
+  const halfWidth = (val: number) => val / 2;
+  const widthTransform = useTransform(width, halfWidth);
 
   return (
     <motion.div

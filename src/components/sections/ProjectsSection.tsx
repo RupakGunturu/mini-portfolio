@@ -29,20 +29,43 @@ export default function ProjectsSection() {
     offset: ["start start", "end start"],
   });
 
+  const prevCounter = useRef("01");
+
   useEffect(() => {
     const unsubscribe = scrollYProgress.on("change", (p) => {
       const idx = Math.min(
         projects.length - 1,
         Math.floor(p * (projects.length + 0.5))
       );
-      setCounter(String(idx + 1).padStart(2, "0"));
+      const newCounter = String(idx + 1).padStart(2, "0");
+      if (newCounter !== prevCounter.current) {
+        prevCounter.current = newCounter;
+        setCounter(newCounter);
+      }
     });
     return unsubscribe;
   }, [scrollYProgress, projects.length]);
 
+  const metricsRef = useRef({ scrollWidth: 0, innerWidth: 0 });
+
+  useEffect(() => {
+    const updateMetrics = () => {
+      if (trackRef.current) {
+        metricsRef.current = {
+          scrollWidth: trackRef.current.scrollWidth,
+          innerWidth: window.innerWidth,
+        };
+      }
+    };
+    updateMetrics();
+    window.addEventListener("resize", updateMetrics);
+    return () => window.removeEventListener("resize", updateMetrics);
+  }, []);
+
   const trackX = useTransform(scrollYProgress, (p) => {
-    if (!trackRef.current) return 0;
-    return -p * (trackRef.current.scrollWidth - window.innerWidth);
+    const { scrollWidth, innerWidth } = metricsRef.current;
+    if (!scrollWidth || !innerWidth) return 0;
+    return -p * (scrollWidth - innerWidth);
   });
 
   const labelY = useTransform(scrollYProgress, [0, 1], [0, -25]);
