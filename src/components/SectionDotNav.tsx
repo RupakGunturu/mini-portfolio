@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 const SECTIONS = [
   { id: "section-hero", label: "Home" },
@@ -23,19 +23,53 @@ function scrollToSection(id: string) {
 export default function SectionDotNav() {
   const [active, setActive] = useState(0);
   const [hovered, setHovered] = useState<number | null>(null);
+  const activeRef = useRef(0);
 
   useEffect(() => {
+    // Cache DOM elements to prevent repetitive queries on every scroll event
+    const sectionElements: (HTMLElement | null)[] = new Array(SECTIONS.length).fill(null);
+    let ticking = false;
+
     const update = () => {
-      const mid = window.scrollY + window.innerHeight * 0.5;
-      let current = 0;
-      SECTIONS.forEach(({ id }, i) => {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= mid) current = i;
-      });
-      setActive(current);
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const mid = window.scrollY + window.innerHeight * 0.5;
+          let current = 0;
+
+          SECTIONS.forEach(({ id }, i) => {
+            // Lazy load the element cache
+            if (!sectionElements[i]) {
+              sectionElements[i] = document.getElementById(id);
+            }
+            const el = sectionElements[i];
+            // Read layout property offsetTop
+            if (el && el.offsetTop <= mid) {
+              current = i;
+            }
+          });
+
+          // Only trigger React state update if the active index actually changed
+          if (activeRef.current !== current) {
+            activeRef.current = current;
+            setActive(current);
+          }
+
+          ticking = false;
+        });
+        ticking = true;
+      }
     };
     window.addEventListener("scroll", update, { passive: true });
-    update();
+    // Execute once initially without requestAnimationFrame wait to set correct active state on mount
+    const mid = window.scrollY + window.innerHeight * 0.5;
+    let initialCurrent = 0;
+    SECTIONS.forEach(({ id }, i) => {
+      const el = document.getElementById(id);
+      if (el && el.offsetTop <= mid) initialCurrent = i;
+    });
+    activeRef.current = initialCurrent;
+    setActive(initialCurrent);
+
     return () => window.removeEventListener("scroll", update);
   }, []);
 
