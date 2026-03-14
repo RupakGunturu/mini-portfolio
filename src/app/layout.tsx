@@ -7,8 +7,16 @@ import Navbar from "@/components/Navbar";
 import { portfolioConfig } from "@/config/portfolio.config";
 import Background from "@/components/Background";
 import ScrollProgress from "@/components/ScrollProgress";
-import { ToastContainer } from "react-toastify";
+import dynamic from "next/dynamic";
 import ConsoleEasterEgg from "@/components/easter-egg/ConsoleEasterEgg";
+
+// OPTIMIZATION: Dynamically import heavy non-critical ToastContainer
+// to remove it from the initial JS payload, improving Time to Interactive (TTI).
+// ssr: false ensures Next.js skips server-side rendering for this client-only component.
+const ToastContainer = dynamic(
+  () => import("react-toastify").then((mod) => mod.ToastContainer),
+  { ssr: false }
+);
 
 const poppins = Poppins({
   subsets: ["latin"],
