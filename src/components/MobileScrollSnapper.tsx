@@ -57,16 +57,34 @@ export default function MobileScrollSnapper() {
       navigateTo(currentIdx.current + (dy > 0 ? 1 : -1));
     };
 
+    // Cache DOM elements to prevent querySelector overhead on every scroll event
+    const sectionElements = SECTION_IDS.map((id) => document.getElementById(id));
+    let ticking = false;
+
     // Keep currentIdx in sync with real scroll position
+    const updateScroll = () => {
+      if (!isNavigating.current) {
+        const mid = window.scrollY + window.innerHeight * 0.5;
+        let active = 0;
+
+        sectionElements.forEach((el, i) => {
+          if (el && el.offsetTop <= mid) active = i;
+        });
+
+        // Only update the ref if the index actually changes to prevent redundancy
+        if (currentIdx.current !== active) {
+          currentIdx.current = active;
+        }
+      }
+      ticking = false;
+    };
+
     const onScroll = () => {
-      if (isNavigating.current) return;
-      const mid = window.scrollY + window.innerHeight * 0.5;
-      let active = 0;
-      SECTION_IDS.forEach((id, i) => {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= mid) active = i;
-      });
-      currentIdx.current = active;
+      if (!ticking) {
+        // Prevent layout thrashing by syncing scroll logic with screen refresh rate
+        window.requestAnimationFrame(updateScroll);
+        ticking = true;
+      }
     };
 
     document.addEventListener("touchstart", onTouchStart, { passive: true });
