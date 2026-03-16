@@ -20,9 +20,13 @@ export default function MobileScrollSnapper() {
     // Only activate on phones / small tablets
     if (window.innerWidth > 768) return;
 
+    // Cache DOM elements to avoid repeated queries on scroll
+    const sectionEls = SECTION_IDS.map(id => document.getElementById(id));
+    let ticking = false;
+
     const navigateTo = (idx: number) => {
       if (idx < 0 || idx >= SECTION_IDS.length || isNavigating.current) return;
-      const el = document.getElementById(SECTION_IDS[idx]);
+      const el = sectionEls[idx];
       if (!el) return;
 
       isNavigating.current = true;
@@ -59,14 +63,22 @@ export default function MobileScrollSnapper() {
 
     // Keep currentIdx in sync with real scroll position
     const onScroll = () => {
-      if (isNavigating.current) return;
-      const mid = window.scrollY + window.innerHeight * 0.5;
-      let active = 0;
-      SECTION_IDS.forEach((id, i) => {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= mid) active = i;
+      if (isNavigating.current || ticking) return;
+
+      window.requestAnimationFrame(() => {
+        const mid = window.scrollY + window.innerHeight * 0.5;
+        let active = 0;
+
+        sectionEls.forEach((el, i) => {
+          if (el && el.offsetTop <= mid) active = i;
+        });
+
+        if (currentIdx.current !== active) {
+          currentIdx.current = active;
+        }
+        ticking = false;
       });
-      currentIdx.current = active;
+      ticking = true;
     };
 
     document.addEventListener("touchstart", onTouchStart, { passive: true });
