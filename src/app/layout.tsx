@@ -7,7 +7,7 @@ import Navbar from "@/components/Navbar";
 import { portfolioConfig } from "@/config/portfolio.config";
 import Background from "@/components/Background";
 import ScrollProgress from "@/components/ScrollProgress";
-import { ToastContainer } from "react-toastify";
+import ToastContainerClient from "@/components/ui/ToastContainerClient";
 import ConsoleEasterEgg from "@/components/easter-egg/ConsoleEasterEgg";
 
 const poppins = Poppins({
@@ -80,7 +80,7 @@ export default function RootLayout({
             {children}
           </div>
         </main>
-        <ToastContainer
+        <ToastContainerClient
           position="top-center"
           autoClose={3000}
           hideProgressBar={false}
