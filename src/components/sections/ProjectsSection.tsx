@@ -19,6 +19,7 @@ export default function ProjectsSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [counter, setCounter] = useState("01");
+  const scrollRange = useRef(0);
 
   const projects = portfolioConfig.projects;
   const totalStr = String(projects.length).padStart(2, "0");
@@ -40,9 +41,22 @@ export default function ProjectsSection() {
     return unsubscribe;
   }, [scrollYProgress, projects.length]);
 
+  useEffect(() => {
+    // Cache the scroll range on mount and resize to prevent layout thrashing
+    // during the high-frequency scroll event loop.
+    const updateScrollRange = () => {
+      if (trackRef.current) {
+        scrollRange.current = trackRef.current.scrollWidth - window.innerWidth;
+      }
+    };
+
+    updateScrollRange();
+    window.addEventListener("resize", updateScrollRange);
+    return () => window.removeEventListener("resize", updateScrollRange);
+  }, []);
+
   const trackX = useTransform(scrollYProgress, (p) => {
-    if (!trackRef.current) return 0;
-    return -p * (trackRef.current.scrollWidth - window.innerWidth);
+    return -p * scrollRange.current;
   });
 
   const labelY = useTransform(scrollYProgress, [0, 1], [0, -25]);
