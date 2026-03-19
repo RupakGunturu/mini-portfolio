@@ -25,17 +25,45 @@ export default function SectionDotNav() {
   const [hovered, setHovered] = useState<number | null>(null);
 
   useEffect(() => {
+    // Cache DOM elements to prevent expensive document.getElementById calls on every scroll event.
+    const sectionsElements = SECTIONS.map(({ id }) => ({
+      id,
+      el: document.getElementById(id)
+    }));
+
+    let ticking = false;
+    let previousActive = 0;
+
     const update = () => {
-      const mid = window.scrollY + window.innerHeight * 0.5;
-      let current = 0;
-      SECTIONS.forEach(({ id }, i) => {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= mid) current = i;
-      });
-      setActive(current);
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const mid = window.scrollY + window.innerHeight * 0.5;
+          let current = 0;
+
+          sectionsElements.forEach(({ el }, i) => {
+            if (el && el.offsetTop <= mid) current = i;
+          });
+
+          if (current !== previousActive) {
+            setActive(current);
+            previousActive = current;
+          }
+          ticking = false;
+        });
+        ticking = true;
+      }
     };
+
     window.addEventListener("scroll", update, { passive: true });
-    update();
+    // Initial call without requestAnimationFrame
+    const initialMid = window.scrollY + window.innerHeight * 0.5;
+    let initialCurrent = 0;
+    sectionsElements.forEach(({ el }, i) => {
+      if (el && el.offsetTop <= initialMid) initialCurrent = i;
+    });
+    setActive(initialCurrent);
+    previousActive = initialCurrent;
+
     return () => window.removeEventListener("scroll", update);
   }, []);
 
