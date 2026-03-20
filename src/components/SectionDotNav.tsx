@@ -25,18 +25,32 @@ export default function SectionDotNav() {
   const [hovered, setHovered] = useState<number | null>(null);
 
   useEffect(() => {
+    // Cache DOM elements outside the scroll handler to prevent layout thrashing
+    const sectionElements = SECTIONS.map(s => document.getElementById(s.id));
+
+    let ticking = false;
+
     const update = () => {
       const mid = window.scrollY + window.innerHeight * 0.5;
       let current = 0;
-      SECTIONS.forEach(({ id }, i) => {
-        const el = document.getElementById(id);
+      sectionElements.forEach((el, i) => {
         if (el && el.offsetTop <= mid) current = i;
       });
-      setActive(current);
+      setActive((prev) => (prev !== current ? current : prev));
+      ticking = false;
     };
-    window.addEventListener("scroll", update, { passive: true });
-    update();
-    return () => window.removeEventListener("scroll", update);
+
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(update);
+        ticking = true;
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    update(); // Initial check
+
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (

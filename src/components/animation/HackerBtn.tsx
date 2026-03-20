@@ -29,8 +29,8 @@ const randomChars = (length: number) => {
 };
 
 const HackerBtn = ({ label }: { label: string }) => {
-  const [displayText, setDisplayText] = useState(label);
   const animationRef = useRef<number>();
+  const textRef = useRef<HTMLSpanElement>(null);
 
   const scramble = (input: string) => {
     if (animationRef.current) {
@@ -46,15 +46,21 @@ const HackerBtn = ({ label }: { label: string }) => {
       const currentPos = Math.floor(elapsed / 50);
 
       if (currentPos > input.length) {
-        setDisplayText(input);
+        if (textRef.current) {
+          textRef.current.textContent = input;
+        }
         animationRef.current = undefined;
         return;
       }
 
       if (currentPos > pos) {
         pos = currentPos;
-        const prefix = input.substring(0, pos);
-        setDisplayText(prefix + randomChars(input.length - pos));
+        if (textRef.current) {
+          const prefix = input.substring(0, pos);
+          // Directly mutate the DOM to avoid triggering expensive React re-renders
+          // 20+ times per second during the hover animation.
+          textRef.current.textContent = prefix + randomChars(input.length - pos);
+        }
       }
 
       animationRef.current = requestAnimationFrame(animate);
@@ -68,7 +74,9 @@ const HackerBtn = ({ label }: { label: string }) => {
   };
 
   useEffect(() => {
-    setDisplayText(label);
+    if (textRef.current) {
+      textRef.current.textContent = label;
+    }
   }, [label]);
 
   useEffect(() => {
@@ -80,7 +88,7 @@ const HackerBtn = ({ label }: { label: string }) => {
   return (
     <Button size={'lg'} className='text-base px-5 py-6' onMouseEnter={startScrambling}
     >   <Download className="mx-1" />
-      {displayText}
+      <span ref={textRef}>{label}</span>
     </Button>
   );
 };
