@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 const SECTIONS = [
   { id: "section-hero", label: "Home" },
@@ -24,18 +24,39 @@ export default function SectionDotNav() {
   const [active, setActive] = useState(0);
   const [hovered, setHovered] = useState<number | null>(null);
 
+  // Track previous state to prevent redundant re-renders
+  const activeRef = useRef(0);
+  const elementsRef = useRef<(HTMLElement | null)[]>([]);
+
   useEffect(() => {
+    // Cache DOM elements on mount to avoid repeated document.getElementById queries on scroll
+    elementsRef.current = SECTIONS.map(s => document.getElementById(s.id));
+
+    let ticking = false;
+
     const update = () => {
-      const mid = window.scrollY + window.innerHeight * 0.5;
-      let current = 0;
-      SECTIONS.forEach(({ id }, i) => {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= mid) current = i;
-      });
-      setActive(current);
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const mid = window.scrollY + window.innerHeight * 0.5;
+          let current = 0;
+
+          elementsRef.current.forEach((el, i) => {
+            if (el && el.offsetTop <= mid) current = i;
+          });
+
+          // Only update state if the index actually changed
+          if (current !== activeRef.current) {
+             activeRef.current = current;
+             setActive(current);
+          }
+          ticking = false;
+        });
+        ticking = true;
+      }
     };
+
     window.addEventListener("scroll", update, { passive: true });
-    update();
+    update(); // Run once to set initial state
     return () => window.removeEventListener("scroll", update);
   }, []);
 
