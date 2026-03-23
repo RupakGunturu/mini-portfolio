@@ -7,8 +7,12 @@ import Navbar from "@/components/Navbar";
 import { portfolioConfig } from "@/config/portfolio.config";
 import Background from "@/components/Background";
 import ScrollProgress from "@/components/ScrollProgress";
-import { ToastContainer } from "react-toastify";
-import ConsoleEasterEgg from "@/components/easter-egg/ConsoleEasterEgg";
+import dynamic from "next/dynamic";
+
+// Dynamically import heavy, non-critical client-side components to improve TTI
+// Layout is a Server Component, but Next.js will only include these client components in the client bundle
+const ToastContainer = dynamic(() => import("react-toastify").then(mod => mod.ToastContainer));
+const ConsoleEasterEgg = dynamic(() => import("@/components/easter-egg/ConsoleEasterEgg"));
 
 const poppins = Poppins({
   subsets: ["latin"],
