@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 const SECTIONS = [
   { id: "section-hero", label: "Home" },
@@ -24,18 +24,39 @@ export default function SectionDotNav() {
   const [active, setActive] = useState(0);
   const [hovered, setHovered] = useState<number | null>(null);
 
+  const sectionRefs = useRef<(HTMLElement | null)[]>([]);
+  const activeIndexRef = useRef<number>(0);
+
   useEffect(() => {
+    // Cache the DOM elements outside the event listener
+    sectionRefs.current = SECTIONS.map(({ id }) => document.getElementById(id));
+
+    let ticking = false;
+
     const update = () => {
-      const mid = window.scrollY + window.innerHeight * 0.5;
-      let current = 0;
-      SECTIONS.forEach(({ id }, i) => {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= mid) current = i;
-      });
-      setActive(current);
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const mid = window.scrollY + window.innerHeight * 0.5;
+          let current = 0;
+
+          // Performance optimization: Avoid document.getElementById calls inside scroll listener.
+          // Directly use cached refs, and wrap the calculation in requestAnimationFrame to prevent layout thrashing.
+          sectionRefs.current.forEach((el, i) => {
+            if (el && el.offsetTop <= mid) current = i;
+          });
+
+          if (current !== activeIndexRef.current) {
+            activeIndexRef.current = current;
+            setActive(current);
+          }
+          ticking = false;
+        });
+        ticking = true;
+      }
     };
+
     window.addEventListener("scroll", update, { passive: true });
-    update();
+    update(); // Initial check
     return () => window.removeEventListener("scroll", update);
   }, []);
 

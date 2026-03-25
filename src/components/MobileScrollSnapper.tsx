@@ -15,10 +15,14 @@ export default function MobileScrollSnapper() {
   const isNavigating = useRef(false);
   const touchStartY = useRef(0);
   const touchStartX = useRef(0);
+  const sectionRefs = useRef<(HTMLElement | null)[]>([]);
 
   useEffect(() => {
     // Only activate on phones / small tablets
     if (window.innerWidth > 768) return;
+
+    // Cache the DOM elements outside the event listener
+    sectionRefs.current = SECTION_IDS.map(id => document.getElementById(id));
 
     const navigateTo = (idx: number) => {
       if (idx < 0 || idx >= SECTION_IDS.length || isNavigating.current) return;
@@ -58,15 +62,24 @@ export default function MobileScrollSnapper() {
     };
 
     // Keep currentIdx in sync with real scroll position
+    let ticking = false;
     const onScroll = () => {
       if (isNavigating.current) return;
-      const mid = window.scrollY + window.innerHeight * 0.5;
-      let active = 0;
-      SECTION_IDS.forEach((id, i) => {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= mid) active = i;
-      });
-      currentIdx.current = active;
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const mid = window.scrollY + window.innerHeight * 0.5;
+          let active = 0;
+
+          // Performance optimization: Avoid document.getElementById calls inside scroll listener.
+          // Directly use cached refs, and wrap the calculation in requestAnimationFrame to prevent layout thrashing.
+          sectionRefs.current.forEach((el, i) => {
+            if (el && el.offsetTop <= mid) active = i;
+          });
+          currentIdx.current = active;
+          ticking = false;
+        });
+        ticking = true;
+      }
     };
 
     document.addEventListener("touchstart", onTouchStart, { passive: true });
