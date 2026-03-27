@@ -7,8 +7,14 @@ import Navbar from "@/components/Navbar";
 import { portfolioConfig } from "@/config/portfolio.config";
 import Background from "@/components/Background";
 import ScrollProgress from "@/components/ScrollProgress";
-import { ToastContainer } from "react-toastify";
 import ConsoleEasterEgg from "@/components/easter-egg/ConsoleEasterEgg";
+import dynamic from "next/dynamic";
+
+// Dynamically import ToastContainer to prevent it from blocking the initial render
+// since it's a non-critical client component primarily used for form submission feedback.
+const ToastContainer = dynamic(
+  () => import("react-toastify").then((mod) => mod.ToastContainer)
+);
 
 const poppins = Poppins({
   subsets: ["latin"],
