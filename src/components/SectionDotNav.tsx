@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 const SECTIONS = [
   { id: "section-hero", label: "Home" },
@@ -10,33 +10,75 @@ const SECTIONS = [
   { id: "section-contact", label: "Contact" },
 ];
 
-function scrollToSection(id: string) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  const top = el.getBoundingClientRect().top + window.scrollY;
-  // Non-hero sections fade in after scrollYProgress > 0.15.
-  // Sections are ~280-300vh; adding 0.5*innerHeight ≈ scrollYProgress 0.17 → content visible.
-  const offset = id === "section-hero" ? 0 : Math.round(window.innerHeight * 0.5);
-  window.scrollTo({ top: top + offset, behavior: "smooth" });
-}
-
 export default function SectionDotNav() {
   const [active, setActive] = useState(0);
   const [hovered, setHovered] = useState<number | null>(null);
 
+  // ⚡ Bolt Performance Optimization: Track programmatic scroll and active state to prevent thrashing
+  const isScrollingRef = useRef(false);
+  const activeRef = useRef(0);
+  const scrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  const scrollToSection = (id: string, index: number) => {
+    isScrollingRef.current = true;
+    setActive(index);
+    activeRef.current = index;
+
+    const el = document.getElementById(id);
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    // Non-hero sections fade in after scrollYProgress > 0.15.
+    // Sections are ~280-300vh; adding 0.5*innerHeight ≈ scrollYProgress 0.17 → content visible.
+    const offset = id === "section-hero" ? 0 : Math.round(window.innerHeight * 0.5);
+    window.scrollTo({ top: top + offset, behavior: "smooth" });
+
+    if (scrollTimeoutRef.current) {
+      clearTimeout(scrollTimeoutRef.current);
+    }
+    scrollTimeoutRef.current = setTimeout(() => {
+      isScrollingRef.current = false;
+      scrollTimeoutRef.current = null;
+    }, 1000); // Allow time for smooth scroll to finish
+  };
+
   useEffect(() => {
+    // ⚡ Bolt Performance Optimization: Cache DOM elements outside the event handler
+    const elements = SECTIONS.map(s => ({ id: s.id, el: document.getElementById(s.id) }));
+    let rafId: number;
+
     const update = () => {
+      if (isScrollingRef.current) return;
+
       const mid = window.scrollY + window.innerHeight * 0.5;
       let current = 0;
-      SECTIONS.forEach(({ id }, i) => {
-        const el = document.getElementById(id);
+
+      elements.forEach((item, i) => {
+        // Re-query if not found initially (e.g. hydration delays)
+        const el = item.el || document.getElementById(item.id);
+        if (!item.el && el) item.el = el;
+
         if (el && el.offsetTop <= mid) current = i;
       });
-      setActive(current);
+
+      if (current !== activeRef.current) {
+        activeRef.current = current;
+        setActive(current);
+      }
     };
-    window.addEventListener("scroll", update, { passive: true });
+
+    const onScroll = () => {
+      // ⚡ Bolt Performance Optimization: Throttle scroll events with requestAnimationFrame
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(update);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
     update();
-    return () => window.removeEventListener("scroll", update);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   return (
@@ -69,7 +111,7 @@ export default function SectionDotNav() {
           {/* dot */}
           <button
             aria-label={`Go to ${label}`}
-            onClick={() => scrollToSection(id)}
+            onClick={() => scrollToSection(id, i)}
             onMouseEnter={() => setHovered(i)}
             onMouseLeave={() => setHovered(null)}
             className={`my-[6px] transition-all duration-300 rounded-full flex-shrink-0 ${
