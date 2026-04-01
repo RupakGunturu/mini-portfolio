@@ -57,16 +57,26 @@ export default function MobileScrollSnapper() {
       navigateTo(currentIdx.current + (dy > 0 ? 1 : -1));
     };
 
+    // Cache section elements for scroll performance
+    const sectionElements = SECTION_IDS.map(id => document.getElementById(id));
+    let ticking = false;
+
     // Keep currentIdx in sync with real scroll position
     const onScroll = () => {
       if (isNavigating.current) return;
-      const mid = window.scrollY + window.innerHeight * 0.5;
-      let active = 0;
-      SECTION_IDS.forEach((id, i) => {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= mid) active = i;
-      });
-      currentIdx.current = active;
+
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const mid = window.scrollY + window.innerHeight * 0.5;
+          let active = 0;
+          sectionElements.forEach((el, i) => {
+            if (el && el.offsetTop <= mid) active = i;
+          });
+          currentIdx.current = active;
+          ticking = false;
+        });
+        ticking = true;
+      }
     };
 
     document.addEventListener("touchstart", onTouchStart, { passive: true });
