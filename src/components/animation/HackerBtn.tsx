@@ -1,5 +1,5 @@
 "use client"
-import { useState, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { Download } from 'lucide-react';
 import { Button } from '../ui/button';
 
@@ -29,7 +29,11 @@ const randomChars = (length: number) => {
 };
 
 const HackerBtn = ({ label }: { label: string }) => {
-  const [displayText, setDisplayText] = useState(label);
+  // BOLT OPTIMIZATION:
+  // Using useRef instead of useState for text mutation to prevent
+  // high-frequency React re-renders during the requestAnimationFrame loop.
+  // This avoids layout thrashing and significantly improves frame rates.
+  const textRef = useRef<HTMLSpanElement>(null);
   const animationRef = useRef<number>();
 
   const scramble = (input: string) => {
@@ -45,8 +49,10 @@ const HackerBtn = ({ label }: { label: string }) => {
       const elapsed = time - startTime;
       const currentPos = Math.floor(elapsed / 50);
 
+      if (!textRef.current) return;
+
       if (currentPos > input.length) {
-        setDisplayText(input);
+        textRef.current.textContent = input;
         animationRef.current = undefined;
         return;
       }
@@ -54,7 +60,7 @@ const HackerBtn = ({ label }: { label: string }) => {
       if (currentPos > pos) {
         pos = currentPos;
         const prefix = input.substring(0, pos);
-        setDisplayText(prefix + randomChars(input.length - pos));
+        textRef.current.textContent = prefix + randomChars(input.length - pos);
       }
 
       animationRef.current = requestAnimationFrame(animate);
@@ -68,7 +74,9 @@ const HackerBtn = ({ label }: { label: string }) => {
   };
 
   useEffect(() => {
-    setDisplayText(label);
+    if (textRef.current) {
+      textRef.current.textContent = label;
+    }
   }, [label]);
 
   useEffect(() => {
@@ -80,7 +88,7 @@ const HackerBtn = ({ label }: { label: string }) => {
   return (
     <Button size={'lg'} className='text-base px-5 py-6' onMouseEnter={startScrambling}
     >   <Download className="mx-1" />
-      {displayText}
+      <span ref={textRef}>{label}</span>
     </Button>
   );
 };
