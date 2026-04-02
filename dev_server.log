@@ -5,10 +5,10 @@
 ▲ Next.js 16.1.1 (Turbopack)
 - Local:         http://localhost:3000
 - Network:       http://192.168.0.2:3000
+- Experiments (use with caution):
+  ⨯ webpackBuildWorker
 
 ✓ Starting...
-✓ Ready in 719ms
+✓ Ready in 763ms
 ○ Compiling / ...
- GET / 200 in 7.0s (compile: 6.4s, render: 670ms)
- GET /projects 200 in 1123ms (compile: 955ms, render: 168ms)
-[?25h
+ GET / 200 in 9.3s (compile: 8.6s, render: 665ms)
