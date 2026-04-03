@@ -25,6 +25,9 @@ export default function SectionDotNav() {
   const [hovered, setHovered] = useState<number | null>(null);
 
   useEffect(() => {
+    let ticking = false;
+    let rAFId: number;
+
     const update = () => {
       const mid = window.scrollY + window.innerHeight * 0.5;
       let current = 0;
@@ -32,11 +35,29 @@ export default function SectionDotNav() {
         const el = document.getElementById(id);
         if (el && el.offsetTop <= mid) current = i;
       });
-      setActive(current);
+
+      // BOLT OPTIMIZATION: Use functional state update to prevent redundant React re-renders
+      // when the active section index hasn't actually changed.
+      setActive(prev => (prev !== current ? current : prev));
+      ticking = false;
     };
-    window.addEventListener("scroll", update, { passive: true });
+
+    const onScroll = () => {
+      // BOLT OPTIMIZATION: Wrap scroll event handling in requestAnimationFrame to prevent
+      // layout thrashing and decouple DOM reads from the high-frequency scroll event firing.
+      if (!ticking) {
+        rAFId = window.requestAnimationFrame(update);
+        ticking = true;
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
     update();
-    return () => window.removeEventListener("scroll", update);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.cancelAnimationFrame(rAFId);
+    };
   }, []);
 
   return (
