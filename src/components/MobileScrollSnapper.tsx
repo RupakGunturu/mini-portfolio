@@ -15,6 +15,7 @@ export default function MobileScrollSnapper() {
   const isNavigating = useRef(false);
   const touchStartY = useRef(0);
   const touchStartX = useRef(0);
+  const rafRef = useRef<number | null>(null);
 
   useEffect(() => {
     // Only activate on phones / small tablets
@@ -60,13 +61,18 @@ export default function MobileScrollSnapper() {
     // Keep currentIdx in sync with real scroll position
     const onScroll = () => {
       if (isNavigating.current) return;
-      const mid = window.scrollY + window.innerHeight * 0.5;
-      let active = 0;
-      SECTION_IDS.forEach((id, i) => {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= mid) active = i;
+      if (rafRef.current !== null) return;
+
+      rafRef.current = requestAnimationFrame(() => {
+        const mid = window.scrollY + window.innerHeight * 0.5;
+        let active = 0;
+        SECTION_IDS.forEach((id, i) => {
+          const el = document.getElementById(id);
+          if (el && el.offsetTop <= mid) active = i;
+        });
+        currentIdx.current = active;
+        rafRef.current = null;
       });
-      currentIdx.current = active;
     };
 
     document.addEventListener("touchstart", onTouchStart, { passive: true });
@@ -79,6 +85,9 @@ export default function MobileScrollSnapper() {
       document.removeEventListener("touchmove", onTouchMove);
       document.removeEventListener("touchend", onTouchEnd);
       window.removeEventListener("scroll", onScroll);
+      if (rafRef.current !== null) {
+        cancelAnimationFrame(rafRef.current);
+      }
     };
   }, []);
 
