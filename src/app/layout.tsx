@@ -7,8 +7,12 @@ import Navbar from "@/components/Navbar";
 import { portfolioConfig } from "@/config/portfolio.config";
 import Background from "@/components/Background";
 import ScrollProgress from "@/components/ScrollProgress";
-import { ToastContainer } from "react-toastify";
+import dynamic from "next/dynamic";
 import ConsoleEasterEgg from "@/components/easter-egg/ConsoleEasterEgg";
+
+// Dynamically import ToastContainer to reduce initial JS payload
+// We omit { ssr: false } to prevent Turbopack build errors, Next.js will still code-split it.
+const ToastContainer = dynamic(() => import("react-toastify").then((mod) => mod.ToastContainer));
 
 const poppins = Poppins({
   subsets: ["latin"],
