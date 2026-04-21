@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 const SECTIONS = [
   { id: "section-hero", label: "Home" },
@@ -24,19 +24,48 @@ export default function SectionDotNav() {
   const [active, setActive] = useState(0);
   const [hovered, setHovered] = useState<number | null>(null);
 
+  // Optimization: use a ref to store the animation frame ID to throttle scroll events
+  // This prevents layout thrashing by ensuring updates happen at most once per frame.
+  const frameRef = useRef<number | null>(null);
+
   useEffect(() => {
     const update = () => {
+      // Optimization: Read operations (scrollY, innerHeight, offsetTop)
+      // are done inside the requestAnimationFrame block
       const mid = window.scrollY + window.innerHeight * 0.5;
       let current = 0;
       SECTIONS.forEach(({ id }, i) => {
         const el = document.getElementById(id);
         if (el && el.offsetTop <= mid) current = i;
       });
-      setActive(current);
+
+      // Optimization: Use a functional state update to prevent redundant re-renders
+      // if the active section hasn't actually changed.
+      setActive(prev => (prev !== current ? current : prev));
+
+      // Reset the frame ref so the next scroll event can schedule a new frame
+      frameRef.current = null;
     };
-    window.addEventListener("scroll", update, { passive: true });
+
+    const onScroll = () => {
+      // Only schedule a new frame if one isn't already pending
+      if (frameRef.current === null) {
+        frameRef.current = requestAnimationFrame(update);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    // Initial call to set the active section correctly
     update();
-    return () => window.removeEventListener("scroll", update);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      // Clean up any pending animation frame to prevent memory leaks and state updates on unmounted components
+      if (frameRef.current !== null) {
+        cancelAnimationFrame(frameRef.current);
+      }
+    };
   }, []);
 
   return (
