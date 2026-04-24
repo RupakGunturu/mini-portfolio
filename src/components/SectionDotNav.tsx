@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 const SECTIONS = [
   { id: "section-hero", label: "Home" },
@@ -23,6 +23,7 @@ function scrollToSection(id: string) {
 export default function SectionDotNav() {
   const [active, setActive] = useState(0);
   const [hovered, setHovered] = useState<number | null>(null);
+  const frameRef = useRef<number | null>(null);
 
   useEffect(() => {
     const update = () => {
@@ -32,11 +33,27 @@ export default function SectionDotNav() {
         const el = document.getElementById(id);
         if (el && el.offsetTop <= mid) current = i;
       });
-      setActive(current);
+      // Optimization: use functional state update to prevent redundant re-renders
+      setActive(prev => (prev !== current ? current : prev));
+      frameRef.current = null;
     };
-    window.addEventListener("scroll", update, { passive: true });
+
+    const onScroll = () => {
+      if (frameRef.current === null) {
+        frameRef.current = requestAnimationFrame(update);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    // Run once on mount
     update();
-    return () => window.removeEventListener("scroll", update);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frameRef.current !== null) {
+        cancelAnimationFrame(frameRef.current);
+      }
+    };
   }, []);
 
   return (
