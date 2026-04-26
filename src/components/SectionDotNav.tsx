@@ -25,6 +25,9 @@ export default function SectionDotNav() {
   const [hovered, setHovered] = useState<number | null>(null);
 
   useEffect(() => {
+    let frameId: number;
+    let ticking = false;
+
     const update = () => {
       const mid = window.scrollY + window.innerHeight * 0.5;
       let current = 0;
@@ -32,11 +35,27 @@ export default function SectionDotNav() {
         const el = document.getElementById(id);
         if (el && el.offsetTop <= mid) current = i;
       });
-      setActive(current);
+
+      // Prevent redundant re-renders
+      setActive(prev => (prev !== current ? current : prev));
+      ticking = false;
     };
-    window.addEventListener("scroll", update, { passive: true });
-    update();
-    return () => window.removeEventListener("scroll", update);
+
+    const onScroll = () => {
+      if (!ticking) {
+        // Optimize scroll listener to run once per frame to prevent layout thrashing
+        frameId = window.requestAnimationFrame(update);
+        ticking = true;
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    update(); // Initial update
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frameId) window.cancelAnimationFrame(frameId);
+    };
   }, []);
 
   return (
