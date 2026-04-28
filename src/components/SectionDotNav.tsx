@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 const SECTIONS = [
   { id: "section-hero", label: "Home" },
@@ -24,19 +24,45 @@ export default function SectionDotNav() {
   const [active, setActive] = useState(0);
   const [hovered, setHovered] = useState<number | null>(null);
 
+  // Track animation frame to prevent layout thrashing
+  const frameRef = useRef<number | null>(null);
+
   useEffect(() => {
     const update = () => {
+      // Fast DOM reads
       const mid = window.scrollY + window.innerHeight * 0.5;
       let current = 0;
       SECTIONS.forEach(({ id }, i) => {
         const el = document.getElementById(id);
         if (el && el.offsetTop <= mid) current = i;
       });
-      setActive(current);
+
+      // Functional state update to avoid redundant re-renders
+      setActive(prev => (prev !== current ? current : prev));
+
+      // Reset frame so the next event can schedule an update
+      frameRef.current = null;
     };
-    window.addEventListener("scroll", update, { passive: true });
-    update();
-    return () => window.removeEventListener("scroll", update);
+
+    const handleScroll = () => {
+      // Only schedule a new frame if one isn't already pending
+      if (frameRef.current === null) {
+        frameRef.current = window.requestAnimationFrame(update);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    // Initial update to set active section
+    handleScroll();
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      // Cancel pending frame to prevent memory leaks and updates on unmounted component
+      if (frameRef.current !== null) {
+        window.cancelAnimationFrame(frameRef.current);
+      }
+    };
   }, []);
 
   return (
