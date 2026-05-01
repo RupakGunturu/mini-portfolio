@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 const SECTIONS = [
   { id: "section-hero", label: "Home" },
@@ -23,20 +23,38 @@ function scrollToSection(id: string) {
 export default function SectionDotNav() {
   const [active, setActive] = useState(0);
   const [hovered, setHovered] = useState<number | null>(null);
+  const frameRef = useRef<number | null>(null);
 
   useEffect(() => {
     const update = () => {
-      const mid = window.scrollY + window.innerHeight * 0.5;
-      let current = 0;
-      SECTIONS.forEach(({ id }, i) => {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= mid) current = i;
+      // PERFORMANCE OPTIMIZATION: Throttle scroll event to one execution per animation frame
+      // This prevents layout thrashing caused by multiple DOM queries (getElementById) per frame
+      if (frameRef.current !== null) return;
+
+      frameRef.current = window.requestAnimationFrame(() => {
+        const mid = window.scrollY + window.innerHeight * 0.5;
+        let current = 0;
+        SECTIONS.forEach(({ id }, i) => {
+          const el = document.getElementById(id);
+          if (el && el.offsetTop <= mid) current = i;
+        });
+
+        // Use functional state update to prevent redundant React re-renders
+        // if the newly calculated active index is the same as the previous one.
+        setActive((prev) => (prev !== current ? current : prev));
+        frameRef.current = null;
       });
-      setActive(current);
     };
+
     window.addEventListener("scroll", update, { passive: true });
     update();
-    return () => window.removeEventListener("scroll", update);
+
+    return () => {
+      window.removeEventListener("scroll", update);
+      if (frameRef.current !== null) {
+        cancelAnimationFrame(frameRef.current);
+      }
+    };
   }, []);
 
   return (
