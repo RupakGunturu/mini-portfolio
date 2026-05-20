@@ -25,18 +25,28 @@ export default function SectionDotNav() {
   const [hovered, setHovered] = useState<number | null>(null);
 
   useEffect(() => {
+    let frameId: number | null = null;
     const update = () => {
-      const mid = window.scrollY + window.innerHeight * 0.5;
-      let current = 0;
-      SECTIONS.forEach(({ id }, i) => {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= mid) current = i;
+      if (frameId !== null) return;
+      // Wrap scroll logic in requestAnimationFrame to prevent layout thrashing
+      // Expected impact: smoother scroll performance, less CPU usage on scroll
+      frameId = window.requestAnimationFrame(() => {
+        const mid = window.scrollY + window.innerHeight * 0.5;
+        let current = 0;
+        SECTIONS.forEach(({ id }, i) => {
+          const el = document.getElementById(id);
+          if (el && el.offsetTop <= mid) current = i;
+        });
+        setActive(current);
+        frameId = null;
       });
-      setActive(current);
     };
     window.addEventListener("scroll", update, { passive: true });
     update();
-    return () => window.removeEventListener("scroll", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      if (frameId !== null) cancelAnimationFrame(frameId);
+    };
   }, []);
 
   return (
