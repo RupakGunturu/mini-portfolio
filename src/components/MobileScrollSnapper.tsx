@@ -58,15 +58,21 @@ export default function MobileScrollSnapper() {
     };
 
     // Keep currentIdx in sync with real scroll position
+    let frameId: number | null = null;
     const onScroll = () => {
-      if (isNavigating.current) return;
-      const mid = window.scrollY + window.innerHeight * 0.5;
-      let active = 0;
-      SECTION_IDS.forEach((id, i) => {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= mid) active = i;
+      if (isNavigating.current || frameId !== null) return;
+      // Wrap scroll logic in requestAnimationFrame to prevent layout thrashing
+      // Expected impact: smoother scroll performance on mobile devices
+      frameId = window.requestAnimationFrame(() => {
+        const mid = window.scrollY + window.innerHeight * 0.5;
+        let active = 0;
+        SECTION_IDS.forEach((id, i) => {
+          const el = document.getElementById(id);
+          if (el && el.offsetTop <= mid) active = i;
+        });
+        currentIdx.current = active;
+        frameId = null;
       });
-      currentIdx.current = active;
     };
 
     document.addEventListener("touchstart", onTouchStart, { passive: true });
@@ -79,6 +85,7 @@ export default function MobileScrollSnapper() {
       document.removeEventListener("touchmove", onTouchMove);
       document.removeEventListener("touchend", onTouchEnd);
       window.removeEventListener("scroll", onScroll);
+      if (frameId !== null) cancelAnimationFrame(frameId);
     };
   }, []);
 
