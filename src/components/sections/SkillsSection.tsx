@@ -10,6 +10,10 @@ const allSkills = [
   ...portfolioConfig.skills.tools,
 ];
 
+// PERFORMANCE OPTIMIZATION: Hoisted duplicatedSkills array to module scope to prevent it from being recreated
+// via spread syntax on every render cycle, which saves compute cycles when Framer Motion updates components.
+const duplicatedSkills = [...allSkills, ...allSkills, ...allSkills];
+
 export default function SkillsSection() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
@@ -86,7 +90,7 @@ export default function SkillsSection() {
         {/* Scrolling ticker */}
         <div className="absolute bottom-[8%] left-0 right-0 overflow-hidden h-6 pointer-events-none">
           <div className="ticker-inner flex gap-6 whitespace-nowrap">
-            {[...allSkills, ...allSkills, ...allSkills].map((s, i) => (
+            {duplicatedSkills.map((s, i) => (
               <span
                 key={i}
                 className="font-poppins text-[10px] tracking-[0.25em] text-[hsl(var(--primary-sky))]/30 uppercase px-2"
