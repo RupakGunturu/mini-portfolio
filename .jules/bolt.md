@@ -7,3 +7,4 @@
 - For Client Components using hooks like `useSearchParams()` in the Next.js App Router, always wrap the component (or its parent invocation) in a `<Suspense>` boundary. Failing to do so can cause the entire page to de-opt to client-side or dynamic rendering at build time, significantly impacting TTFB and preventing static generation.
 
 - To optimize high-frequency text scrambling animations (e.g., in `HackerBtn.tsx`), use a `useRef` to directly mutate the DOM's `textContent`, bypassing the React render cycle and preventing layout thrashing, instead of using `useState`.
+\n- Optimized `ScrollProgress.tsx` animation by changing from animating `width` to animating `scaleX`. This prevents layout thrashing by utilizing hardware-accelerated composition for the scroll progress bar.
