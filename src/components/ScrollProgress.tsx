@@ -5,10 +5,9 @@ export default function ScrollProgress() {
   const { scrollYProgress } = useScroll();
 
   return (
+    // Optimization: Animate scaleX instead of width to prevent layout thrashing and use hardware acceleration.
     <motion.div
-      // OPTIMIZATION: Replaced layout-based `width` animation with hardware-accelerated `scaleX`
-      // mapping `scrollYProgress` directly to avoid `useTransform` overhead and layout thrashing.
-      className="fixed top-0 left-0 h-[2px] w-full z-[1000] origin-left"
+      className="fixed top-0 left-0 h-[2px] z-[1000] origin-left w-full"
       style={{ scaleX: scrollYProgress, backgroundColor: "hsl(var(--primary-sky))" }}
     />
   );

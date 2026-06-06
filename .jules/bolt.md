@@ -8,4 +8,4 @@
 
 - To optimize high-frequency text scrambling animations (e.g., in `HackerBtn.tsx`), use a `useRef` to directly mutate the DOM's `textContent`, bypassing the React render cycle and preventing layout thrashing, instead of using `useState`.
 
-- When animating element dimensions with Framer Motion, prefer animating `scaleX` or `scaleY` over `width` or `height` to avoid layout thrashing and costly paint operations, relying instead on hardware-accelerated composition. For progress bars linked to `useScroll`, directly use the 0-1 mapped values in the component `style` via `scaleX: scrollYProgress` alongside a 100% width basis (e.g. `w-full`), which entirely eliminates the overhead of calculating intermediate percentages via `useTransform`.
+- When animating element dimensions with Framer Motion that are tied to scroll progress, prefer animating `scaleX` or `scaleY` over `width` or `height`. This avoids triggering layout thrashing and costly browser paint operations by relying on hardware-accelerated composition. Combine with fixed base dimensions (`w-full`) and CSS transform origins (`origin-left`) for identical visual results but significantly improved performance.
