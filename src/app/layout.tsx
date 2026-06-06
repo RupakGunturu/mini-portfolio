@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Poppins, Rubik } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import "react-toastify/dist/ReactToastify.css";
 import { cn } from "@/lib/utils";
@@ -64,6 +65,22 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
+      <Script
+        strategy="afterInteractive"
+        src="https://www.googletagmanager.com/gtag/js?id=G-RW6NMBKPCD"
+      />
+      <Script
+        id="google-analytics"
+        strategy="afterInteractive"
+        dangerouslySetInnerHTML={{
+          __html: `
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-RW6NMBKPCD');
+          `,
+        }}
+      />
       <body className={`${poppins.variable} ${rubik.variable}`}>
         <ConsoleEasterEgg />
         <main
