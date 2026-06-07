@@ -58,15 +58,29 @@ export default function MobileScrollSnapper() {
     };
 
     // Keep currentIdx in sync with real scroll position
+    // Optimization: Use requestAnimationFrame to throttle scroll event handling,
+    // reducing layout thrashing and unnecessary calculation on mobile devices.
+    let ticking = false;
+    let animationFrameId: number;
+
+    const updateScrollSync = () => {
+      if (!isNavigating.current) {
+        const mid = window.scrollY + window.innerHeight * 0.5;
+        let active = 0;
+        SECTION_IDS.forEach((id, i) => {
+          const el = document.getElementById(id);
+          if (el && el.offsetTop <= mid) active = i;
+        });
+        currentIdx.current = active;
+      }
+      ticking = false;
+    };
+
     const onScroll = () => {
-      if (isNavigating.current) return;
-      const mid = window.scrollY + window.innerHeight * 0.5;
-      let active = 0;
-      SECTION_IDS.forEach((id, i) => {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= mid) active = i;
-      });
-      currentIdx.current = active;
+      if (!ticking) {
+        animationFrameId = window.requestAnimationFrame(updateScrollSync);
+        ticking = true;
+      }
     };
 
     document.addEventListener("touchstart", onTouchStart, { passive: true });
@@ -79,6 +93,9 @@ export default function MobileScrollSnapper() {
       document.removeEventListener("touchmove", onTouchMove);
       document.removeEventListener("touchend", onTouchEnd);
       window.removeEventListener("scroll", onScroll);
+      if (animationFrameId) {
+        window.cancelAnimationFrame(animationFrameId);
+      }
     };
   }, []);
 

@@ -9,3 +9,5 @@
 - To optimize high-frequency text scrambling animations (e.g., in `HackerBtn.tsx`), use a `useRef` to directly mutate the DOM's `textContent`, bypassing the React render cycle and preventing layout thrashing, instead of using `useState`.
 
 - When animating element dimensions with Framer Motion that are tied to scroll progress, prefer animating `scaleX` or `scaleY` over `width` or `height`. This avoids triggering layout thrashing and costly browser paint operations by relying on hardware-accelerated composition. Combine with fixed base dimensions (`w-full`) and CSS transform origins (`origin-left`) for identical visual results but significantly improved performance.
+
+- To optimize frequent scroll event listeners (like scroll-spies in `SectionDotNav` or mobile snapping in `MobileScrollSnapper`), wrap the execution logic in `window.requestAnimationFrame` to prevent layout thrashing and unnecessary recalculations. Always maintain a `ticking` boolean flag to only schedule a new frame when the previous one is complete, and remember to `cancelAnimationFrame` in the `useEffect` cleanup.

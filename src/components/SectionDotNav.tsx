@@ -25,6 +25,11 @@ export default function SectionDotNav() {
   const [hovered, setHovered] = useState<number | null>(null);
 
   useEffect(() => {
+    // Optimization: Use requestAnimationFrame to throttle scroll event handling,
+    // reducing layout thrashing and unnecessary re-renders.
+    let ticking = false;
+    let animationFrameId: number;
+
     const update = () => {
       const mid = window.scrollY + window.innerHeight * 0.5;
       let current = 0;
@@ -33,10 +38,24 @@ export default function SectionDotNav() {
         if (el && el.offsetTop <= mid) current = i;
       });
       setActive(current);
+      ticking = false;
     };
-    window.addEventListener("scroll", update, { passive: true });
+
+    const onScroll = () => {
+      if (!ticking) {
+        animationFrameId = window.requestAnimationFrame(update);
+        ticking = true;
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
     update();
-    return () => window.removeEventListener("scroll", update);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (animationFrameId) {
+        window.cancelAnimationFrame(animationFrameId);
+      }
+    };
   }, []);
 
   return (
