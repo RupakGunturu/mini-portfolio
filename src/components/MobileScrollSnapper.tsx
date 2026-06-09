@@ -16,6 +16,10 @@ export default function MobileScrollSnapper() {
   const touchStartY = useRef(0);
   const touchStartX = useRef(0);
 
+  // Optimization: Throttle scroll updates to one per animation frame to prevent unnecessary layout recalculations and DOM reads on every tick.
+  // Impact: Reduces CPU usage and jank during fast scrolling.
+  const scrollFrameId = useRef<number | null>(null);
+
   useEffect(() => {
     // Only activate on phones / small tablets
     if (window.innerWidth > 768) return;
@@ -58,8 +62,11 @@ export default function MobileScrollSnapper() {
     };
 
     // Keep currentIdx in sync with real scroll position
-    const onScroll = () => {
-      if (isNavigating.current) return;
+    const updateScroll = () => {
+      if (isNavigating.current) {
+        scrollFrameId.current = null;
+        return;
+      }
       const mid = window.scrollY + window.innerHeight * 0.5;
       let active = 0;
       SECTION_IDS.forEach((id, i) => {
@@ -67,6 +74,13 @@ export default function MobileScrollSnapper() {
         if (el && el.offsetTop <= mid) active = i;
       });
       currentIdx.current = active;
+      scrollFrameId.current = null;
+    };
+
+    const onScroll = () => {
+      if (scrollFrameId.current === null) {
+        scrollFrameId.current = requestAnimationFrame(updateScroll);
+      }
     };
 
     document.addEventListener("touchstart", onTouchStart, { passive: true });
@@ -79,6 +93,9 @@ export default function MobileScrollSnapper() {
       document.removeEventListener("touchmove", onTouchMove);
       document.removeEventListener("touchend", onTouchEnd);
       window.removeEventListener("scroll", onScroll);
+      if (scrollFrameId.current !== null) {
+        cancelAnimationFrame(scrollFrameId.current);
+      }
     };
   }, []);
 
