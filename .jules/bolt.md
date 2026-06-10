@@ -9,3 +9,5 @@
 - To optimize high-frequency text scrambling animations (e.g., in `HackerBtn.tsx`), use a `useRef` to directly mutate the DOM's `textContent`, bypassing the React render cycle and preventing layout thrashing, instead of using `useState`.
 
 - When animating element dimensions with Framer Motion that are tied to scroll progress, prefer animating `scaleX` or `scaleY` over `width` or `height`. This avoids triggering layout thrashing and costly browser paint operations by relying on hardware-accelerated composition. Combine with fixed base dimensions (`w-full`) and CSS transform origins (`origin-left`) for identical visual results but significantly improved performance.
+
+- Hoisting static arrays containing configuration data or components to the module scope is preferred over recreating them via spread syntax or using `useMemo` in Next.js Server Components, as this avoids hook overhead and memory allocation on every render.
