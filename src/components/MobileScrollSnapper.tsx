@@ -58,15 +58,28 @@ export default function MobileScrollSnapper() {
     };
 
     // Keep currentIdx in sync with real scroll position
+    let ticking = false;
+    let rafId: number;
+    // Optimization: Wrap scroll listener in requestAnimationFrame to prevent layout thrashing
+    // Impact: Reduces main thread blocking during high-frequency scroll events, improving scroll performance
     const onScroll = () => {
-      if (isNavigating.current) return;
-      const mid = window.scrollY + window.innerHeight * 0.5;
-      let active = 0;
-      SECTION_IDS.forEach((id, i) => {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= mid) active = i;
-      });
-      currentIdx.current = active;
+      if (!ticking) {
+        rafId = window.requestAnimationFrame(() => {
+          if (isNavigating.current) {
+             ticking = false;
+             return;
+          }
+          const mid = window.scrollY + window.innerHeight * 0.5;
+          let active = 0;
+          SECTION_IDS.forEach((id, i) => {
+            const el = document.getElementById(id);
+            if (el && el.offsetTop <= mid) active = i;
+          });
+          currentIdx.current = active;
+          ticking = false;
+        });
+        ticking = true;
+      }
     };
 
     document.addEventListener("touchstart", onTouchStart, { passive: true });
@@ -79,6 +92,7 @@ export default function MobileScrollSnapper() {
       document.removeEventListener("touchmove", onTouchMove);
       document.removeEventListener("touchend", onTouchEnd);
       window.removeEventListener("scroll", onScroll);
+      window.cancelAnimationFrame(rafId);
     };
   }, []);
 
