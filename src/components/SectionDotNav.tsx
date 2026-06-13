@@ -25,6 +25,12 @@ export default function SectionDotNav() {
   const [hovered, setHovered] = useState<number | null>(null);
 
   useEffect(() => {
+    // Optimization: Implement requestAnimationFrame throttling for scroll event listener.
+    // Expected Impact: Prevents layout thrashing by ensuring the active section calculation
+    // runs at most once per frame (~60fps max) instead of every scroll event pixel tick.
+    let ticking = false;
+    let rAF_ID: number;
+
     const update = () => {
       const mid = window.scrollY + window.innerHeight * 0.5;
       let current = 0;
@@ -33,10 +39,23 @@ export default function SectionDotNav() {
         if (el && el.offsetTop <= mid) current = i;
       });
       setActive(current);
+      ticking = false;
     };
-    window.addEventListener("scroll", update, { passive: true });
-    update();
-    return () => window.removeEventListener("scroll", update);
+
+    const onScroll = () => {
+      if (!ticking) {
+        rAF_ID = window.requestAnimationFrame(update);
+        ticking = true;
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    update(); // Initial check
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rAF_ID) window.cancelAnimationFrame(rAF_ID);
+    };
   }, []);
 
   return (
