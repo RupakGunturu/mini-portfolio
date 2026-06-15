@@ -25,36 +25,33 @@ export default function SectionDotNav() {
   const [hovered, setHovered] = useState<number | null>(null);
 
   useEffect(() => {
-    // Optimization: Implement requestAnimationFrame throttling for scroll event listener.
-    // Expected Impact: Prevents layout thrashing by ensuring the active section calculation
-    // runs at most once per frame (~60fps max) instead of every scroll event pixel tick.
     let ticking = false;
-    let rAF_ID: number;
+    let rafId: number | null = null;
 
     const update = () => {
-      const mid = window.scrollY + window.innerHeight * 0.5;
-      let current = 0;
-      SECTIONS.forEach(({ id }, i) => {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= mid) current = i;
-      });
-      setActive(current);
-      ticking = false;
-    };
-
-    const onScroll = () => {
       if (!ticking) {
-        rAF_ID = window.requestAnimationFrame(update);
+        // Optimization: Prevent layout thrashing by throttling scroll event callbacks.
+        // Expected Performance Impact: Reduces main thread blocking during scroll, improving rendering FPS and smoothness.
+        rafId = window.requestAnimationFrame(() => {
+          const mid = window.scrollY + window.innerHeight * 0.5;
+          let current = 0;
+          SECTIONS.forEach(({ id }, i) => {
+            const el = document.getElementById(id);
+            if (el && el.offsetTop <= mid) current = i;
+          });
+          setActive(current);
+          ticking = false;
+        });
         ticking = true;
       }
     };
 
-    window.addEventListener("scroll", onScroll, { passive: true });
-    update(); // Initial check
+    window.addEventListener("scroll", update, { passive: true });
+    update(); // Initial call
 
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (rAF_ID) window.cancelAnimationFrame(rAF_ID);
+      window.removeEventListener("scroll", update);
+      if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, []);
 
