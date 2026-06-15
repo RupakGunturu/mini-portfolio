@@ -25,18 +25,34 @@ export default function SectionDotNav() {
   const [hovered, setHovered] = useState<number | null>(null);
 
   useEffect(() => {
+    let ticking = false;
+    let rafId: number | null = null;
+
     const update = () => {
-      const mid = window.scrollY + window.innerHeight * 0.5;
-      let current = 0;
-      SECTIONS.forEach(({ id }, i) => {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= mid) current = i;
-      });
-      setActive(current);
+      if (!ticking) {
+        // Optimization: Prevent layout thrashing by throttling scroll event callbacks.
+        // Expected Performance Impact: Reduces main thread blocking during scroll, improving rendering FPS and smoothness.
+        rafId = window.requestAnimationFrame(() => {
+          const mid = window.scrollY + window.innerHeight * 0.5;
+          let current = 0;
+          SECTIONS.forEach(({ id }, i) => {
+            const el = document.getElementById(id);
+            if (el && el.offsetTop <= mid) current = i;
+          });
+          setActive(current);
+          ticking = false;
+        });
+        ticking = true;
+      }
     };
+
     window.addEventListener("scroll", update, { passive: true });
-    update();
-    return () => window.removeEventListener("scroll", update);
+    update(); // Initial call
+
+    return () => {
+      window.removeEventListener("scroll", update);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   return (

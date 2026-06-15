@@ -8,6 +8,5 @@
 
 - To optimize high-frequency text scrambling animations (e.g., in `HackerBtn.tsx`), use a `useRef` to directly mutate the DOM's `textContent`, bypassing the React render cycle and preventing layout thrashing, instead of using `useState`.
 
-- When animating element dimensions with Framer Motion, prefer animating `scaleX` or `scaleY` over `width` or `height` to avoid layout thrashing and costly paint operations, relying instead on hardware-accelerated composition.
-
-- In Framer Motion, when a progress value (like `scrollYProgress` from `useScroll`) maps directly from 0-1 to a property that also accepts 0-1 (like `scaleX`), apply it directly to the style prop and remove redundant `useTransform` hooks to reduce calculation overhead.
+- When animating element dimensions with Framer Motion that are tied to scroll progress, prefer animating `scaleX` or `scaleY` over `width` or `height`. This avoids triggering layout thrashing and costly browser paint operations by relying on hardware-accelerated composition. Combine with fixed base dimensions (`w-full`) and CSS transform origins (`origin-left`) for identical visual results but significantly improved performance.
+\n- To optimize frequent scroll event listeners (like scroll-spies), wrap the execution logic in `window.requestAnimationFrame` to prevent layout thrashing. Implement a scroll-throttling pattern using a `ticking` boolean flag to prevent queuing multiple callbacks in a single frame, and store the rAF ID to clear it on unmount. Avoid caching DOM queries (e.g., `document.getElementById`) outside the event handler, as it saves only microscopic amounts of performance but can be fragile if DOM nodes change; instead, perform fast reads directly inside the `requestAnimationFrame` block.
