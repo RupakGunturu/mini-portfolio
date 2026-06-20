@@ -10,6 +10,13 @@ const allSkills = [
   ...portfolioConfig.skills.tools,
 ];
 
+// Optimization: Hoisted the tripled array outside the React component to prevent it from being recreated
+// on every render cycle.
+// Expected Performance Impact: Reduces GC (Garbage Collection) pressure and improves rendering
+// performance by allocating the 75-element array (25 items * 3) exactly once during module evaluation,
+// rather than re-evaluating the spread syntax on every scroll-triggered re-render.
+const tripledSkills = [...allSkills, ...allSkills, ...allSkills];
+
 export default function SkillsSection() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
@@ -86,7 +93,7 @@ export default function SkillsSection() {
         {/* Scrolling ticker */}
         <div className="absolute bottom-[8%] left-0 right-0 overflow-hidden h-6 pointer-events-none">
           <div className="ticker-inner flex gap-6 whitespace-nowrap">
-            {[...allSkills, ...allSkills, ...allSkills].map((s, i) => (
+            {tripledSkills.map((s, i) => (
               <span
                 key={i}
                 className="font-poppins text-[10px] tracking-[0.25em] text-[hsl(var(--primary-sky))]/30 uppercase px-2"
