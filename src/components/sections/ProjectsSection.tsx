@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState, useEffect } from "react";
+import { useRef } from "react";
 import { useScroll, useTransform, motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -18,7 +18,6 @@ const TAG_STYLES: Record<string, string> = {
 export default function ProjectsSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const [counter, setCounter] = useState("01");
 
   const projects = portfolioConfig.projects;
   const totalStr = String(projects.length).padStart(2, "0");
@@ -29,16 +28,15 @@ export default function ProjectsSection() {
     offset: ["start start", "end start"],
   });
 
-  useEffect(() => {
-    const unsubscribe = scrollYProgress.on("change", (p) => {
-      const idx = Math.min(
-        projects.length - 1,
-        Math.floor(p * (projects.length + 0.5))
-      );
-      setCounter(String(idx + 1).padStart(2, "0"));
-    });
-    return unsubscribe;
-  }, [scrollYProgress, projects.length]);
+  // Optimization: Derive counter string directly from scrollYProgress as a MotionValue
+  // Expected Performance Impact: Prevents the entire ProjectsSection from re-rendering on scroll, vastly improving smoothness.
+  const counter = useTransform(scrollYProgress, (p) => {
+    const idx = Math.min(
+      projects.length - 1,
+      Math.floor(p * (projects.length + 0.5))
+    );
+    return String(idx + 1).padStart(2, "0");
+  });
 
   const trackX = useTransform(scrollYProgress, (p) => {
     if (!trackRef.current) return 0;
@@ -72,7 +70,7 @@ export default function ProjectsSection() {
           style={{ opacity }}
           className="absolute right-11 top-1/2 -translate-y-1/2 font-poppins text-[11px] text-muted-foreground z-10"
         >
-          <span className="text-foreground font-medium">{counter}</span>
+          <motion.span className="text-foreground font-medium">{counter}</motion.span>
           {" / "}
           {totalStr}
         </motion.div>
