@@ -1,6 +1,7 @@
 "use client";
 import { useRef } from "react";
 import { useScroll, useTransform, motion } from "framer-motion";
+import { useScrollContainer } from "@/lib/scroll-context";
 import HeroTexts from "@/components/HeroTexts";
 import HeroImage from "@/components/HeroImage";
 import SocialLinks from "@/components/SocialLinks";
@@ -9,7 +10,9 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 export default function HeroSection() {
   const ref = useRef<HTMLElement>(null);
+  const containerRef = useScrollContainer();
   const { scrollYProgress } = useScroll({
+    container: containerRef ?? undefined,
     target: ref,
     offset: ["start start", "end start"],
   });
@@ -22,7 +25,7 @@ export default function HeroSection() {
   const cueOpacity = useTransform(scrollYProgress, [0, 0.12], [1, 0]);
 
   return (
-    <section ref={ref} id="section-hero" className="relative" style={{ height: "300vh" }}>
+    <section ref={ref} id="section-hero" className="relative" style={{ height: "150vh" }}>
       {/* Scroll-fade wrapper — opacity fades on scroll */}
       <motion.div
         style={{ opacity }}

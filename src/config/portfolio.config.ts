@@ -240,6 +240,22 @@ export const portfolioConfig = {
       link: "https://mailcraft-unleashed.vercel.app/",
     },
 
+    {
+      title: "GKM Inventory – Drink storage management system.",
+      description:
+        "A full-stack inventory management app for tracking and managing drink storage. Add, update, and monitor stock levels with real-time updates and a clean dashboard.",
+      tags: ["React", "Mongodb", "Tailwind CSS"],
+      link: "https://gkm-inventory.vercel.app/",
+    },
+
+    {
+      title: "Inkwell Chronicles – Blog platform with folder management.",
+      description:
+        "A modern blog app with folder-based organization, public/private folder pins, and export to PDF and Word formats. Write, organize, and share your stories.",
+      tags: ["React", "Next.js", "Mongodb", "Tailwind CSS"],
+      link: "https://inkwell-chronicles-42.vercel.app/",
+    },
+
     // {
     //   title: "itZmyLink- One Page many Links",
     //   description:

@@ -20,6 +20,7 @@ import Link from "next/link";
 import { useEffect, useState, useRef, useMemo } from "react";
 import FramerWrapper from "./animation/FramerWrapper";
 import { usePathname } from "next/navigation";
+import { useScrollContainer } from "@/lib/scroll-context";
 
 const data = [
   {
@@ -65,13 +66,13 @@ const data = [
     ),
     href: '/contact',
   },
-  // {
-  //   title: 'More',
-  //   icon: (
-  //     <MoreHorizontal className='h-full w-full ' />
-  //   ),
-  //   href: '/more',
-  // },
+  {
+    title: 'More',
+    icon: (
+      <MoreHorizontal className='h-full w-full ' />
+    ),
+    href: '/more',
+  },
 ];
 
 const Navbar = () => {
@@ -79,14 +80,18 @@ const Navbar = () => {
   const [show, setShow] = useState(true);
   const lastScrollY = useRef(0);
   const pathname = usePathname()
+  const containerRef = useScrollContainer();
 
   useEffect(() => {
+    const container = containerRef?.current;
+    if (!container) return;
+
     let ticking = false;
 
     const handleScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          const currentScrollY = window.scrollY;
+          const currentScrollY = container.scrollTop;
 
           if (currentScrollY > lastScrollY.current && currentScrollY > 50) {
             // Scrolling down
@@ -104,12 +109,12 @@ const Navbar = () => {
       }
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    container.addEventListener('scroll', handleScroll, { passive: true });
 
     return () => {
-      window.removeEventListener('scroll', handleScroll);
+      container.removeEventListener('scroll', handleScroll);
     };
-  }, []);
+  }, [containerRef]);
 
 
   // Memoizing the Dock component prevents unnecessary re-renders when the parent Navbar's visibility state changes (e.g., on scroll).
@@ -129,8 +134,10 @@ const Navbar = () => {
     </Dock>
   ), [pathname]);
 
-  return (
+  const validRoutes = ['/', '/about', '/skills', '/education', '/projects', '/contact', '/more'];
 
+  return (
+    !validRoutes.includes(pathname) ? null :
     <div className={cn(
       "fixed top-2 sm:top-5 left-1/2 -translate-x-1/2 px-0 sm:px-5 w-fit bg-transparent z-[999] transition-all duration-500 ease-in-out",
       show ? "translate-y-0 opacity-100" : "-translate-y-20 opacity-0 pointer-events-none"

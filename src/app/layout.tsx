@@ -3,11 +3,11 @@ import { Poppins, Rubik } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import "react-toastify/dist/ReactToastify.css";
-import { cn } from "@/lib/utils";
 import Navbar from "@/components/Navbar";
 import { portfolioConfig } from "@/config/portfolio.config";
 import Background from "@/components/Background";
 import ScrollProgress from "@/components/ScrollProgress";
+import MainScrollContainer from "@/components/MainScrollContainer";
 import { ToastContainer } from "react-toastify";
 import ConsoleEasterEgg from "@/components/easter-egg/ConsoleEasterEgg";
 
@@ -113,11 +113,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
           }}
         />
         <ConsoleEasterEgg />
-        <main
-          className={cn(
-            "relative min-h-screen bg-transparent"
-          )}
-        >
+        <MainScrollContainer>
           {/* SCROLL PROGRESS */}
           <ScrollProgress />
           {/* NAVBAR ->  */}
@@ -126,7 +122,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
           <div className="relative z-10 w-full">
             {children}
           </div>
-        </main>
+        </MainScrollContainer>
         <ToastContainer
           position="top-center"
           autoClose={3000}

@@ -7,7 +7,7 @@ import FramerWrapper from "@/components/animation/FramerWrapper";
 import ToastHandler from "@/components/ToastHandler";
 import { Suspense } from "react";
 import SectionDotNav from "@/components/SectionDotNav";
-import ScrollSnapper from "@/components/MobileScrollSnapper";
+import ScrollToTop from "@/components/ScrollToTop";
 import HeroSection from "@/components/sections/HeroSection";
 import AboutSection from "@/components/sections/AboutSection";
 import SkillsSection from "@/components/sections/SkillsSection";
@@ -28,8 +28,8 @@ export default function Home() {
       {/* Fixed right-side section dot navigation */}
       <SectionDotNav />
 
-      {/* Scroll snapper: wheel on desktop, touch on mobile */}
-      <ScrollSnapper />
+      {/* Scroll-to-top button (bottom-right) */}
+      <ScrollToTop />
 
       {/* Parallax scroll sections */}
       <HeroSection />

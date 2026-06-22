@@ -1,12 +1,15 @@
 "use client";
 import { useRef } from "react";
 import { useScroll, useTransform, motion } from "framer-motion";
+import { useScrollContainer } from "@/lib/scroll-context";
 import Link from "next/link";
 import { portfolioConfig } from "@/config/portfolio.config";
 
 export default function ContactSection() {
   const ref = useRef<HTMLElement>(null);
+  const containerRef = useScrollContainer();
   const { scrollYProgress } = useScroll({
+    container: containerRef ?? undefined,
     target: ref,
     offset: ["start start", "end start"],
   });
@@ -21,7 +24,7 @@ export default function ContactSection() {
   );
 
   return (
-    <section ref={ref} id="section-contact" className="relative" style={{ height: "280vh" }}>
+    <section ref={ref} id="section-contact" className="relative" style={{ height: "150vh" }}>
       <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
         {/* Ghost bg text */}
         <motion.div

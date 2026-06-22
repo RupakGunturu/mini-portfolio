@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState, useEffect } from "react";
 import { useScroll, useTransform, motion } from "framer-motion";
+import { useScrollContainer } from "@/lib/scroll-context";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { portfolioConfig } from "@/config/portfolio.config";
@@ -19,12 +20,14 @@ export default function ProjectsSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [counter, setCounter] = useState("01");
+  const containerRef = useScrollContainer();
 
   const projects = portfolioConfig.projects;
   const totalStr = String(projects.length).padStart(2, "0");
-  const sectionHeight = `${(projects.length + 1.5) * 100}vh`;
+  const sectionHeight = `${(projects.length + 2.5) * 100}vh`;
 
   const { scrollYProgress } = useScroll({
+    container: containerRef ?? undefined,
     target: sectionRef,
     offset: ["start start", "end start"],
   });
@@ -42,13 +45,14 @@ export default function ProjectsSection() {
 
   const trackX = useTransform(scrollYProgress, (p) => {
     if (!trackRef.current) return 0;
-    return -p * (trackRef.current.scrollWidth - window.innerWidth);
+    const maxScroll = -(trackRef.current.scrollWidth - window.innerWidth);
+    return Math.min(1, p / 0.85) * maxScroll;
   });
 
   const labelY = useTransform(scrollYProgress, [0, 1], [0, -25]);
   const opacity = useTransform(
     scrollYProgress,
-    [0, 0.1, 0.9, 1],
+    [0, 0.1, 0.95, 1],
     [0, 1, 1, 0]
   );
 
@@ -84,9 +88,13 @@ export default function ProjectsSection() {
           className="absolute top-0 left-0 h-full flex items-center will-change-transform"
         >
           {projects.map((proj, i) => (
-            <div
+            <Link
+              href={proj.link}
+              target="_blank"
+              rel="noopener noreferrer"
               key={proj.title}
-              className={`flex-shrink-0 w-[68vw] h-[78vh] relative overflow-hidden border border-border rounded-xl bg-card group max-md:w-[88vw] max-md:h-[70vh] ${
+              aria-label={`Visit ${proj.title}`}
+              className={`flex-shrink-0 w-[68vw] h-[78vh] relative overflow-hidden border border-border rounded-xl bg-card group max-md:w-[88vw] max-md:h-[80vh] block cursor-pointer ${
                 i === 0 ? "ml-[14vw] mr-[2.5vw]" : "mx-[2.5vw]"
               }`}
             >
@@ -106,16 +114,10 @@ export default function ProjectsSection() {
               {/* Top accent line */}
               <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-              {/* Corner link */}
-              <Link
-                href={proj.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Visit ${proj.title}`}
-                className="absolute top-9 right-9 w-11 h-11 border border-border/60 rounded-full flex items-center justify-center text-muted-foreground/60 hover:border-[hsl(var(--primary-sky))] hover:text-[hsl(var(--primary-sky))] hover:rotate-45 transition-all duration-300 z-10"
-              >
+              {/* Corner arrow (decorative) */}
+              <span className="absolute top-9 right-9 w-11 h-11 border border-border/60 rounded-full flex items-center justify-center text-muted-foreground/60 group-hover:border-[hsl(var(--primary-sky))] group-hover:text-[hsl(var(--primary-sky))] group-hover:rotate-45 transition-all duration-300 z-10">
                 <ArrowUpRight className="w-4 h-4" />
-              </Link>
+              </span>
 
               {/* Card content */}
               <div className="absolute bottom-11 left-11 right-11 z-10">
@@ -144,8 +146,9 @@ export default function ProjectsSection() {
                   })}
                 </div>
               </div>
-            </div>
+            </Link>
           ))}
+          <div className="flex-shrink-0 w-[14vw]" />
         </motion.div>
       </div>
     </section>

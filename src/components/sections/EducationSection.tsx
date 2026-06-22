@@ -1,11 +1,14 @@
 "use client";
 import { useRef } from "react";
 import { useScroll, useTransform, motion } from "framer-motion";
+import { useScrollContainer } from "@/lib/scroll-context";
 import { portfolioConfig } from "@/config/portfolio.config";
 
 export default function EducationSection() {
   const ref = useRef<HTMLElement>(null);
+  const containerRef = useScrollContainer();
   const { scrollYProgress } = useScroll({
+    container: containerRef ?? undefined,
     target: ref,
     offset: ["start start", "end start"],
   });
@@ -19,7 +22,7 @@ export default function EducationSection() {
   );
 
   return (
-    <section ref={ref} id="section-education" className="relative" style={{ height: "250vh" }}>
+    <section ref={ref} id="section-education" className="relative" style={{ height: "150vh" }}>
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         {/* Ghost text */}
         <motion.div

@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import { useScrollContainer } from "@/lib/scroll-context";
 
 const SECTIONS = [
   { id: "section-hero", label: "Home" },
@@ -10,21 +11,26 @@ const SECTIONS = [
   { id: "section-contact", label: "Contact" },
 ];
 
-function scrollToSection(id: string) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  const top = el.getBoundingClientRect().top + window.scrollY;
-  // Non-hero sections fade in after scrollYProgress > 0.15.
-  // Sections are ~280-300vh; adding 0.5*innerHeight ≈ scrollYProgress 0.17 → content visible.
-  const offset = id === "section-hero" ? 0 : Math.round(window.innerHeight * 0.5);
-  window.scrollTo({ top: top + offset, behavior: "smooth" });
-}
-
 export default function SectionDotNav() {
   const [active, setActive] = useState(0);
   const [hovered, setHovered] = useState<number | null>(null);
+  const containerRef = useScrollContainer();
+
+  const scrollToSection = (id: string) => {
+    const container = containerRef?.current;
+    const el = document.getElementById(id);
+    if (!el || !container) return;
+    const top = el.getBoundingClientRect().top + container.scrollTop;
+    // Non-hero sections fade in after scrollYProgress > 0.15.
+    // Sections are ~280-300vh; adding 0.5*innerHeight ≈ scrollYProgress 0.17 → content visible.
+    const offset = id === "section-hero" ? 0 : Math.round(container.clientHeight * 0.5);
+    container.scrollTo({ top: top + offset, behavior: "smooth" });
+  };
 
   useEffect(() => {
+    const container = containerRef?.current;
+    if (!container) return;
+
     let ticking = false;
     let rafId: number | null = null;
 
@@ -33,7 +39,7 @@ export default function SectionDotNav() {
         // Optimization: Prevent layout thrashing by throttling scroll event callbacks.
         // Expected Performance Impact: Reduces main thread blocking during scroll, improving rendering FPS and smoothness.
         rafId = window.requestAnimationFrame(() => {
-          const mid = window.scrollY + window.innerHeight * 0.5;
+          const mid = container.scrollTop + container.clientHeight * 0.5;
           let current = 0;
           SECTIONS.forEach(({ id }, i) => {
             const el = document.getElementById(id);
@@ -46,14 +52,14 @@ export default function SectionDotNav() {
       }
     };
 
-    window.addEventListener("scroll", update, { passive: true });
+    container.addEventListener("scroll", update, { passive: true });
     update(); // Initial call
 
     return () => {
-      window.removeEventListener("scroll", update);
+      container.removeEventListener("scroll", update);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
-  }, []);
+  }, [containerRef]);
 
   return (
     <div className="fixed right-6 top-1/2 -translate-y-1/2 z-[500] flex flex-col items-center gap-0 max-md:hidden">

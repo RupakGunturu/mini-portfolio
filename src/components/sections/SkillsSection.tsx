@@ -1,6 +1,7 @@
 "use client";
 import { useRef } from "react";
 import { useScroll, useTransform, motion } from "framer-motion";
+import { useScrollContainer } from "@/lib/scroll-context";
 import Image from "next/image";
 import { portfolioConfig } from "@/config/portfolio.config";
 
@@ -12,7 +13,9 @@ const allSkills = [
 
 export default function SkillsSection() {
   const ref = useRef<HTMLElement>(null);
+  const containerRef = useScrollContainer();
   const { scrollYProgress } = useScroll({
+    container: containerRef ?? undefined,
     target: ref,
     offset: ["start start", "end start"],
   });
@@ -29,7 +32,7 @@ export default function SkillsSection() {
   );
 
   return (
-    <section ref={ref} id="section-skills" className="relative" style={{ height: "300vh" }}>
+    <section ref={ref} id="section-skills" className="relative" style={{ height: "150vh" }}>
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         {/* Ghost words */}
         <motion.div
