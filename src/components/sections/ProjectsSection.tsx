@@ -53,7 +53,7 @@ export default function ProjectsSection() {
   );
 
   return (
-    <section ref={sectionRef} id="section-projects" style={{ height: sectionHeight }}>
+    <section ref={sectionRef} id="section-projects" className="relative" style={{ height: sectionHeight }}>
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         {/* Vertical label */}
         <motion.div

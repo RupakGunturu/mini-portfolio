@@ -21,7 +21,7 @@ export default function ContactSection() {
   );
 
   return (
-    <section ref={ref} id="section-contact" style={{ height: "280vh" }}>
+    <section ref={ref} id="section-contact" className="relative" style={{ height: "280vh" }}>
       <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
         {/* Ghost bg text */}
         <motion.div

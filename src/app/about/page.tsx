@@ -94,6 +94,7 @@ export default function About() {
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               aria-selected={isActive}
+              className="tab-btn"
               style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -127,6 +128,9 @@ export default function About() {
           <div>
             <style>{`
               @keyframes tabFadeIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+              @media (max-width: 640px) {
+                .tab-btn { padding: 6px 12px !important; font-size: 0.8rem !important; }
+              }
               .story-grid {
                 display: grid;
                 grid-template-columns: 42% 1fr;
@@ -259,6 +263,9 @@ export default function About() {
           <div>
             <style>{`
               @keyframes tabFadeIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+              @media (max-width: 640px) {
+                .tab-btn { padding: 6px 12px !important; font-size: 0.8rem !important; }
+              }
               .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; }
               .reveal.visible { opacity: 1; transform: translateY(0); }
               .tldr-grid {
@@ -329,6 +336,9 @@ export default function About() {
           <div>
             <style>{`
               @keyframes tabFadeIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+              @media (max-width: 640px) {
+                .tab-btn { padding: 6px 12px !important; font-size: 0.8rem !important; }
+              }
               .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; }
               .reveal.visible { opacity: 1; transform: translateY(0); }
               .tl-wrapper { position: relative; padding-left: 32px; }

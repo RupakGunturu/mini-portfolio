@@ -10,15 +10,14 @@ const SECTION_IDS = [
   "section-contact",
 ];
 
-export default function MobileScrollSnapper() {
+export default function ScrollSnapper() {
   const currentIdx = useRef(0);
   const isNavigating = useRef(false);
   const touchStartY = useRef(0);
   const touchStartX = useRef(0);
 
   useEffect(() => {
-    // Only activate on phones / small tablets
-    if (window.innerWidth > 768) return;
+    const isDesktop = window.innerWidth > 768;
 
     const navigateTo = (idx: number) => {
       if (idx < 0 || idx >= SECTION_IDS.length || isNavigating.current) return;
@@ -34,27 +33,9 @@ export default function MobileScrollSnapper() {
       const offset = idx === 0 ? 0 : el.offsetHeight * 0.25;
       window.scrollTo({ top: el.offsetTop + offset, behavior: "smooth" });
 
-      setTimeout(() => { isNavigating.current = false; }, 900);
-    };
-
-    const onTouchStart = (e: TouchEvent) => {
-      touchStartY.current = e.touches[0].clientY;
-      touchStartX.current = e.touches[0].clientX;
-    };
-
-    const onTouchMove = (e: TouchEvent) => {
-      const dy = Math.abs(touchStartY.current - e.touches[0].clientY);
-      const dx = Math.abs(touchStartX.current - e.touches[0].clientX);
-      // Prevent native scroll only for clearly vertical swipes
-      if (dy > dx && dy > 10) e.preventDefault();
-    };
-
-    const onTouchEnd = (e: TouchEvent) => {
-      const dy = touchStartY.current - e.changedTouches[0].clientY;
-      const dx = Math.abs(touchStartX.current - e.changedTouches[0].clientX);
-      // Ignore tiny or mostly-horizontal swipes
-      if (Math.abs(dy) < 45 || dx > Math.abs(dy)) return;
-      navigateTo(currentIdx.current + (dy > 0 ? 1 : -1));
+      // Lock navigation long enough for smooth scroll to finish and
+      // outlast all momentum wheel events from a single gesture.
+      setTimeout(() => { isNavigating.current = false; }, 1200);
     };
 
     // Keep currentIdx in sync with real scroll position
@@ -79,15 +60,50 @@ export default function MobileScrollSnapper() {
       });
     };
 
-    document.addEventListener("touchstart", onTouchStart, { passive: true });
-    document.addEventListener("touchmove", onTouchMove, { passive: false });
-    document.addEventListener("touchend", onTouchEnd, { passive: true });
+    // ── Wheel snapper (all viewports) ───────────────────────
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      if (isNavigating.current) return;
+      navigateTo(currentIdx.current + (e.deltaY > 0 ? 1 : -1));
+    };
+    window.addEventListener("wheel", onWheel, { passive: false });
     window.addEventListener("scroll", onScroll, { passive: true });
 
+    // ── Touch snapper (mobile only) ─────────────────────────
+    if (!isDesktop) {
+      const onTouchStart = (e: TouchEvent) => {
+        touchStartY.current = e.touches[0].clientY;
+        touchStartX.current = e.touches[0].clientX;
+      };
+
+      const onTouchMove = (e: TouchEvent) => {
+        const dy = Math.abs(touchStartY.current - e.touches[0].clientY);
+        const dx = Math.abs(touchStartX.current - e.touches[0].clientX);
+        if (dy > dx && dy > 10) e.preventDefault();
+      };
+
+      const onTouchEnd = (e: TouchEvent) => {
+        const dy = touchStartY.current - e.changedTouches[0].clientY;
+        const dx = Math.abs(touchStartX.current - e.changedTouches[0].clientX);
+        if (Math.abs(dy) < 45 || dx > Math.abs(dy)) return;
+        navigateTo(currentIdx.current + (dy > 0 ? 1 : -1));
+      };
+
+      document.addEventListener("touchstart", onTouchStart, { passive: true });
+      document.addEventListener("touchmove", onTouchMove, { passive: false });
+      document.addEventListener("touchend", onTouchEnd, { passive: true });
+
+      return () => {
+        window.removeEventListener("wheel", onWheel);
+        window.removeEventListener("scroll", onScroll);
+        document.removeEventListener("touchstart", onTouchStart);
+        document.removeEventListener("touchmove", onTouchMove);
+        document.removeEventListener("touchend", onTouchEnd);
+      };
+    }
+
     return () => {
-      document.removeEventListener("touchstart", onTouchStart);
-      document.removeEventListener("touchmove", onTouchMove);
-      document.removeEventListener("touchend", onTouchEnd);
+      window.removeEventListener("wheel", onWheel);
       window.removeEventListener("scroll", onScroll);
       if (rafId) window.cancelAnimationFrame(rafId);
     };

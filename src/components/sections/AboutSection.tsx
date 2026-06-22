@@ -30,7 +30,7 @@ export default function AboutSection() {
   );
 
   return (
-    <section ref={ref} id="section-about" style={{ height: "300vh" }}>
+    <section ref={ref} id="section-about" className="relative" style={{ height: "300vh" }}>
       <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center">
         {/* Ghost text */}
         <motion.div

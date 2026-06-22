@@ -19,7 +19,7 @@ export default function EducationSection() {
   );
 
   return (
-    <section ref={ref} id="section-education" style={{ height: "250vh" }}>
+    <section ref={ref} id="section-education" className="relative" style={{ height: "250vh" }}>
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         {/* Ghost text */}
         <motion.div

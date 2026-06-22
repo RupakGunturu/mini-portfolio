@@ -2,7 +2,7 @@ export const portfolioConfig = {
   // Basic Information
   name: "RUPAK GUNTURU",
   title: "Developer",
-  description: "I am a Passionate Web Developer",
+  description: "I am a Passionate Full Stack Developer",
   location: "Gudivada, Andhra Pradesh, India",
 
   // Contact Information
@@ -12,7 +12,7 @@ export const portfolioConfig = {
   socialLinks: {
     //facebook: "https://www.facebook.com/shahina.khatun.1044",
     //twitter: "https://twitter.com/Taquiimam14",
-    linkedin: "https://www.linkedin.com/in/rupak-gunturu-52568a2b9",
+    linkedin: "https://www.linkedin.com/in/rupakgunturu18",
     //external: "https://tinyurl.com/MdTaquiImam",
     github: "https://github.com/RupakGunturu", // Assuming this is the GitHub link
   },
@@ -354,7 +354,7 @@ export const portfolioConfig = {
 
 
   moreLinks: [] as Array<{ title: string; description: string; link: string }>,
-
+  
 
   // API Keys (should be in .env but referenced here)
   apiKeys: {

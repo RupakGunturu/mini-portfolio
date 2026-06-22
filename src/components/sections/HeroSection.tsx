@@ -22,7 +22,7 @@ export default function HeroSection() {
   const cueOpacity = useTransform(scrollYProgress, [0, 0.12], [1, 0]);
 
   return (
-    <section ref={ref} id="section-hero" style={{ height: "300vh" }}>
+    <section ref={ref} id="section-hero" className="relative" style={{ height: "300vh" }}>
       {/* Scroll-fade wrapper — opacity fades on scroll */}
       <motion.div
         style={{ opacity }}

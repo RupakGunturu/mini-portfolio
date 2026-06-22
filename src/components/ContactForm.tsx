@@ -25,7 +25,7 @@ const ContactForm = () => {
               name="name"
               id="name"
               required
-              placeholder="John Smith"
+              placeholder="  Naruto Uzumaki  "
               className="contact-field-1 rounded-none border-0 border-b border-[hsl(var(--primary-sky))]/30 bg-transparent px-0 py-3 font-poppins text-sm placeholder:text-[hsl(var(--primary-sky))]/50 placeholder:font-light focus-visible:ring-0 focus-visible:border-[hsl(var(--primary-sky))] transition-colors"
             />
           </div>
@@ -41,7 +41,7 @@ const ContactForm = () => {
               name="SenderEmail"
               id="email"
               required
-              placeholder="john@example.com"
+              placeholder="  Naruto@gmail.com  "
               className="contact-field-2 rounded-none border-0 border-b border-[hsl(var(--primary-sky))]/30 bg-transparent px-0 py-3 font-poppins text-sm placeholder:text-[hsl(var(--primary-sky))]/50 placeholder:font-light focus-visible:ring-0 focus-visible:border-[hsl(var(--primary-sky))] transition-colors"
             />
           </div>
@@ -60,7 +60,7 @@ const ContactForm = () => {
             id="message"
             required
             rows={5}
-            placeholder="Tell me about your project, goals, and timeline…"
+            placeholder="  Tell me about your project, goals ...  "
             className="contact-field-3 resize-none border-0 border-b border-[hsl(var(--primary-sky))]/30 bg-transparent px-0 py-3 font-poppins text-sm placeholder:text-[hsl(var(--primary-sky))]/50 placeholder:font-light focus:outline-none focus:border-[hsl(var(--primary-sky))] transition-colors"
           />
         </div>

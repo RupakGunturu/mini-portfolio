@@ -132,7 +132,7 @@ const Navbar = () => {
   return (
 
     <div className={cn(
-      "fixed top-2 sm:top-5 right-0 left-0 px-0 sm:px-5 m-auto w-full sm:w-fit bg-transparent z-[999] transition-all duration-500 ease-in-out",
+      "fixed top-2 sm:top-5 left-1/2 -translate-x-1/2 px-0 sm:px-5 w-fit bg-transparent z-[999] transition-all duration-500 ease-in-out",
       show ? "translate-y-0 opacity-100" : "-translate-y-20 opacity-0 pointer-events-none"
     )}>
       {dockContent}
