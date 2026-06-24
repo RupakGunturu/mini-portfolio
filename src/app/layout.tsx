@@ -10,6 +10,8 @@ import ScrollProgress from "@/components/ScrollProgress";
 import MainScrollContainer from "@/components/MainScrollContainer";
 import { ToastContainer } from "react-toastify";
 import ConsoleEasterEgg from "@/components/easter-egg/ConsoleEasterEgg";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -113,6 +115,8 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
           }}
         />
         <ConsoleEasterEgg />
+        <Analytics />
+        <SpeedInsights />
         <MainScrollContainer>
           {/* SCROLL PROGRESS */}
           <ScrollProgress />
