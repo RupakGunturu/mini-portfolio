@@ -34,6 +34,9 @@ export default function RecentlyUsed() {
 
   if (tools.length === 0) return null;
 
+  const visible = tools.slice(0, 4);
+  const remaining = tools.length - visible.length;
+
   return (
     <div className="w-full">
       <div className="flex items-center gap-2 mb-3">
@@ -41,7 +44,7 @@ export default function RecentlyUsed() {
         <span className="text-xs font-poppins font-medium text-muted-foreground uppercase tracking-wider">Recently Used</span>
       </div>
       <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide" style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}>
-        {tools.map(({ tool, id }) => {
+        {visible.map(({ tool, id }) => {
           if (!tool) return null;
           const colorClass = CATEGORY_COLORS[tool.category] || "bg-[hsl(var(--primary-sky))]/10 text-[hsl(var(--primary-sky))]";
           return (
@@ -57,6 +60,11 @@ export default function RecentlyUsed() {
             </Link>
           );
         })}
+        {remaining > 0 && (
+          <span className="shrink-0 flex items-center px-3 py-2 rounded-lg border border-border bg-secondary text-xs font-poppins font-medium text-muted-foreground">
+            +{remaining}
+          </span>
+        )}
       </div>
     </div>
   );

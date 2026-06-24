@@ -162,9 +162,6 @@ const ToolsPage = () => {
           </div>
         </FramerWrapper>
 
-        {/* Recently Used */}
-        {viewMode === "all" && <RecentlyUsed />}
-
         {/* Search + Filter Bar */}
         <FramerWrapper y={0} delay={0.05} className="w-full">
           <div className="flex gap-3 items-center">
@@ -294,6 +291,9 @@ const ToolsPage = () => {
             <p className="text-muted-foreground font-poppins">No tools found matching your search.</p>
           </div>
         )}
+
+        {/* Recently Used */}
+        {viewMode === "all" && <RecentlyUsed />}
 
         {/* Pagination */}
         {totalPages > 1 && (

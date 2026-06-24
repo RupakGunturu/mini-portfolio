@@ -1,8 +1,6 @@
 import Link from "next/link";
 import FramerWrapper from "./animation/FramerWrapper";
 import { ArrowUpRight, Flame } from "lucide-react";
-import FavoriteButton from "./features/FavoriteButton";
-import ShareButton from "./features/ShareButton";
 
 const CATEGORY_LABELS: Record<string, string> = {
   css: "CSS", color: "Color", "dev-utilities": "Dev Utilities", "text-content": "Text & Content",
@@ -56,11 +54,7 @@ const ToolCard: React.FC<ToolCardProps> = ({ tool, num }) => {
         <div className="relative w-full h-full overflow-hidden border border-border rounded-xl bg-card transition-all duration-300 hover:border-[hsl(var(--primary-sky))]/30 hover:shadow-lg hover:shadow-[hsl(var(--primary-sky))]/5">
           <div className="absolute inset-0 bg-gradient-to-br from-card to-secondary/30 transition-transform duration-700 group-hover:scale-[1.01]" />
           <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-[hsl(var(--primary-sky))] via-emerald-400 to-teal-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-          <div className="absolute top-4 right-4 flex items-center gap-1 z-10">
-            <FavoriteButton id={tool.id} type="tool" />
-            <ShareButton url={tool.link} title={tool.title} />
-          </div>
-          <span className="absolute top-14 right-4 w-9 h-9 border border-border/60 rounded-full flex items-center justify-center text-muted-foreground/60 group-hover:border-[hsl(var(--primary-sky))] group-hover:text-[hsl(var(--primary-sky))] group-hover:rotate-45 transition-all duration-300 z-10">
+          <span className="absolute top-4 right-4 w-9 h-9 border border-border/60 rounded-full flex items-center justify-center text-muted-foreground/60 group-hover:border-[hsl(var(--primary-sky))] group-hover:text-[hsl(var(--primary-sky))] group-hover:rotate-45 transition-all duration-300 z-10">
             <ArrowUpRight className="w-4 h-4" />
           </span>
           <div className="relative z-10 h-full flex flex-col p-6">

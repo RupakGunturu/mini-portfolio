@@ -21,7 +21,6 @@ import { useEffect, useState, useRef, useMemo } from "react";
 import FramerWrapper from "./animation/FramerWrapper";
 import { usePathname } from "next/navigation";
 import { useScrollContainer } from "@/lib/scroll-context";
-import ThemeToggle from "./layout/ThemeToggle";
 
 const data = [
   {
@@ -145,12 +144,6 @@ const Navbar = () => {
       show ? "translate-y-0 opacity-100" : "-translate-y-20 opacity-0 pointer-events-none"
     )}>
       {dockContent}
-    </div>
-    <div className={cn(
-      "fixed top-2 sm:top-5 right-4 sm:right-8 z-[999] transition-all duration-500 ease-in-out",
-      show ? "translate-y-0 opacity-100" : "-translate-y-20 opacity-0 pointer-events-none"
-    )}>
-      <ThemeToggle />
     </div>
     </>
   );
