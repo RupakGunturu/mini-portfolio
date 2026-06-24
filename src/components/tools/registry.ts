@@ -268,6 +268,23 @@ const toolComponents: Record<string, React.ComponentType> = {
   "http-cat-reference": dynamic(() => import("@/components/tools/fun/http-cat-reference"), { ssr: false }),
   "naming-convention-guide": dynamic(() => import("@/components/tools/fun/naming-convention-guide"), { ssr: false }),
   "lorem-picsum-gallery": dynamic(() => import("@/components/tools/fun/lorem-picsum-gallery"), { ssr: false }),
+
+  // New Developer Tools (Phase 2)
+  "git-command-explainer": dynamic(() => import("@/components/tools/dev-utilities/git-command-explainer"), { ssr: false }),
+  "json-visualizer": dynamic(() => import("@/components/tools/dev-utilities/json-visualizer"), { ssr: false }),
+  "sql-formatter-explainer": dynamic(() => import("@/components/tools/dev-utilities/sql-formatter-explainer"), { ssr: false }),
+  "docker-command-builder": dynamic(() => import("@/components/tools/dev-utilities/docker-command-builder"), { ssr: false }),
+  "unicode-symbol-finder": dynamic(() => import("@/components/tools/dev-utilities/unicode-symbol-finder"), { ssr: false }),
+  "tailwind-class-generator": dynamic(() => import("@/components/tools/dev-utilities/tailwind-class-generator"), { ssr: false }),
+  "base64-image-converter": dynamic(() => import("@/components/tools/dev-utilities/base64-image-converter"), { ssr: false }),
+  "timestamp-converter": dynamic(() => import("@/components/tools/dev-utilities/timestamp-converter"), { ssr: false }),
+  "env-var-generator": dynamic(() => import("@/components/tools/dev-utilities/env-var-generator"), { ssr: false }),
+  "browser-storage-inspector": dynamic(() => import("@/components/tools/dev-utilities/browser-storage-inspector"), { ssr: false }),
+  "api-rate-limit-estimator": dynamic(() => import("@/components/tools/dev-utilities/api-rate-limit-estimator"), { ssr: false }),
+  "css-animation-builder": dynamic(() => import("@/components/tools/css/css-animation-builder"), { ssr: false }),
+  "svg-path-visualizer": dynamic(() => import("@/components/tools/css/svg-path-visualizer"), { ssr: false }),
+  "live-css-playground": dynamic(() => import("@/components/tools/css/live-css-playground"), { ssr: false }),
+  "regex-tester-explainer": dynamic(() => import("@/components/tools/dev-utilities/regex-tester-explainer"), { ssr: false }),
 };
 
 export function getToolComponent(id: string): React.ComponentType | null {

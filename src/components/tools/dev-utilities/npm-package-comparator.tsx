@@ -6,33 +6,49 @@ import ToolOutput from "@/components/tools/ToolOutput";
 import ToolButton from "@/components/tools/ToolButton";
 
 export default function NpmPackageComparator() {
-  const [pkg1, setPkg1] = useState("moment");
-  const [pkg2, setPkg2] = useState("dayjs");
+  const [pkg1, setPkg1] = useState("");
+  const [pkg2, setPkg2] = useState("");
   const [output, setOutput] = useState("");
 
-  const packages: Record<string, { size: string; downloads: string; bundlephobia: string }> = {
-    "moment": { size: "72.4 KB", downloads: "20M/week", bundlephobia: "https://bundlephobia.com/package/moment" },
-    "dayjs": { size: "7 KB", downloads: "15M/week", bundlephobia: "https://bundlephobia.com/package/dayjs" },
-    "lodash": { size: "69.8 KB", downloads: "50M/week", bundlephobia: "https://bundlephobia.com/package/lodash" },
-    "underscore": { size: "28.1 KB", downloads: "5M/week", bundlephobia: "https://bundlephobia.com/package/underscore" },
-    "axios": { size: "5.3 KB", downloads: "30M/week", bundlephobia: "https://bundlephobia.com/package/axios" },
-    "node-fetch": { size: "3.5 KB", downloads: "25M/week", bundlephobia: "https://bundlephobia.com/package/node-fetch" },
-  };
-
-  const compare = () => {
-    const a = packages[pkg1] || { size: "Unknown", downloads: "Unknown", bundlephobia: "" };
-    const b = packages[pkg2] || { size: "Unknown", downloads: "Unknown", bundlephobia: "" };
-    setOutput(`| Metric | ${pkg1} | ${pkg2} |\n|--------|--------|--------|\n| Size | ${a.size} | ${b.size} |\n| Downloads | ${a.downloads} | ${b.downloads} |`);
+  const compare = async () => {
+    if (!pkg1.trim() || !pkg2.trim()) { setOutput("Please enter two package names"); return; }
+    setOutput("Loading package data...");
+    try {
+      const [data1, data2] = await Promise.all([
+        fetch(`https://registry.npmjs.org/${pkg1.trim()}`).then((r) => r.json()),
+        fetch(`https://registry.npmjs.org/${pkg2.trim()}`).then((r) => r.json()),
+      ]);
+      const latest1 = data1["dist-tags"]?.latest;
+      const latest2 = data2["dist-tags"]?.latest;
+      const v1 = data1.versions?.[latest1];
+      const v2 = data2.versions?.[latest2];
+      const lines = [
+        `📦 ${pkg1.trim()} v${latest1}`,
+        `   License: ${v1?.license || "N/A"}`,
+        `   Description: ${data1.description || "N/A"}`,
+        ``,
+        `📦 ${pkg2.trim()} v${latest2}`,
+        `   License: ${v2?.license || "N/A"}`,
+        `   Description: ${data2.description || "N/A"}`,
+        ``,
+        `📊 Dependencies:`,
+        `   ${pkg1.trim()}: ${Object.keys(v1?.dependencies || {}).length} deps`,
+        `   ${pkg2.trim()}: ${Object.keys(v2?.dependencies || {}).length} deps`,
+      ];
+      setOutput(lines.join("\n"));
+    } catch {
+      setOutput("Error fetching package data. Check package names.");
+    }
   };
 
   return (
     <ToolLayout id="npm-package-comparator">
-      <div className="grid grid-cols-2 gap-4">
-        <ToolInput value={pkg1} onChange={setPkg1} placeholder="moment" label="Package 1" rows={1} />
-        <ToolInput value={pkg2} onChange={setPkg2} placeholder="dayjs" label="Package 2" rows={1} />
+      <div className="grid grid-cols-2 gap-3">
+        <ToolInput value={pkg1} onChange={setPkg1} placeholder="e.g. lodash" label="Package 1" rows={1} />
+        <ToolInput value={pkg2} onChange={setPkg2} placeholder="e.g. ramda" label="Package 2" rows={1} />
       </div>
-      <ToolButton onClick={compare}>Compare</ToolButton>
-      <ToolOutput value={output} />
+      <ToolButton onClick={compare}>Compare Packages</ToolButton>
+      <ToolOutput value={output} label="Comparison" />
     </ToolLayout>
   );
 }
