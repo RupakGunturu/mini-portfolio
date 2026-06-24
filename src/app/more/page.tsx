@@ -1,7 +1,7 @@
 "use client";
 import Heading from "@/components/Heading";
 import { Badge } from "@/components/ui/badge";
-import { PackagePlus, BookOpen, Lightbulb, Wrench, ArrowUpRight, Bug, Terminal } from "lucide-react";
+import { PackagePlus, BookOpen, Lightbulb, Wrench, ArrowUpRight, Bug, Terminal, ScrollText } from "lucide-react";
 import Link from "next/link";
 import FramerWrapper from "@/components/animation/FramerWrapper";
 
@@ -29,6 +29,14 @@ const sections = [
     href: "/tools",
     gradient: "from-green-400 via-emerald-400 to-teal-400",
     delay: 0.2,
+  },
+  {
+    title: "Cheat Sheets",
+    description: "Quick references and cheat sheets for developers.",
+    icon: ScrollText,
+    href: "/cheat-sheets",
+    gradient: "from-violet-400 via-purple-400 to-fuchsia-400",
+    delay: 0.25,
   },
 ];
 

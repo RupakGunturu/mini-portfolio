@@ -1,16 +1,18 @@
 "use client";
 import Heading from "@/components/Heading";
 import { Badge } from "@/components/ui/badge";
-import { Lightbulb, ArrowLeft } from "lucide-react";
+import { Lightbulb, ArrowLeft, Sun, Moon } from "lucide-react";
 import Link from "next/link";
 import FramerWrapper from "@/components/animation/FramerWrapper";
 import TipCard from "@/components/TipCard";
 import { portfolioConfig } from "@/config/portfolio.config";
 import { useState } from "react";
+import { useTheme } from "@/lib/theme";
 
 const TipsPage = () => {
   const tips = portfolioConfig.tips;
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
+  const { theme, toggleTheme } = useTheme();
 
   const categories = Array.from(new Set(tips.map((t) => t.category)));
   const filtered = activeCategory ? tips.filter((t) => t.category === activeCategory) : tips;
@@ -34,6 +36,35 @@ const TipsPage = () => {
             </p>
           </FramerWrapper>
         </div>
+
+        {/* Theme Toggle Block */}
+        <FramerWrapper y={0} delay={0.05} className="w-full">
+          <button
+            onClick={toggleTheme}
+            className="w-full flex items-center justify-between p-4 rounded-xl border border-border bg-card hover:border-[hsl(var(--primary-sky))]/30 transition-all group"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-lg bg-[hsl(var(--primary-sky))]/10 flex items-center justify-center">
+                {theme === "dark" ? (
+                  <Moon className="w-5 h-5 text-[hsl(var(--primary-sky))]" />
+                ) : (
+                  <Sun className="w-5 h-5 text-[hsl(var(--primary-sky))]" />
+                )}
+              </div>
+              <div className="text-left">
+                <p className="font-poppins text-sm font-medium text-foreground">
+                  {theme === "dark" ? "Dark Mode" : "Light Mode"}
+                </p>
+                <p className="font-poppins text-xs text-muted-foreground">
+                  Click to switch to {theme === "dark" ? "light" : "dark"} theme
+                </p>
+              </div>
+            </div>
+            <div className={`w-12 h-6 rounded-full transition-all relative ${theme === "dark" ? "bg-[hsl(var(--primary-sky))]" : "bg-secondary border border-border"}`}>
+              <div className={`absolute top-1 w-4 h-4 rounded-full transition-all ${theme === "dark" ? "left-7 bg-white" : "left-1 bg-muted-foreground"}`} />
+            </div>
+          </button>
+        </FramerWrapper>
 
         <FramerWrapper y={0} delay={0.1}>
           <div className="flex gap-2 flex-wrap">
