@@ -2,8 +2,12 @@
 import { useEffect } from "react";
 import { portfolioConfig } from "@/config/portfolio.config";
 
+let logged = false;
+
 export default function ConsoleEasterEgg() {
   useEffect(() => {
+    if (logged) return;
+    logged = true;
     const isDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
 
     const c = {

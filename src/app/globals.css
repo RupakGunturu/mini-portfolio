@@ -193,3 +193,7 @@ html, body {
 .more-flip-card:hover .more-flip-back {
   transform: rotateY(0deg);
 }
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}

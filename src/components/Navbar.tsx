@@ -134,7 +134,7 @@ const Navbar = () => {
     </Dock>
   ), [pathname]);
 
-  const validRoutes = ['/', '/about', '/skills', '/education', '/projects', '/contact', '/more'];
+  const validRoutes = ['/', '/about', '/skills', '/education', '/projects', '/contact', '/more', '/blogs', '/tips', '/tools'];
 
   return (
     !validRoutes.includes(pathname) ? null :
