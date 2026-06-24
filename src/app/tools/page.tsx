@@ -7,6 +7,9 @@ import FramerWrapper from "@/components/animation/FramerWrapper";
 import ToolCard from "@/components/ToolCard";
 import { portfolioConfig } from "@/config/portfolio.config";
 import { useState, useMemo, useRef, useEffect } from "react";
+import RecentlyUsed from "@/components/features/RecentlyUsed";
+import { useFavorites } from "@/hooks/useFavorites";
+import { Heart, Clock, LayoutGrid } from "lucide-react";
 
 const TOOLS_PER_PAGE = 18;
 
@@ -50,7 +53,9 @@ const ToolsPage = () => {
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [page, setPage] = useState(1);
   const [filterOpen, setFilterOpen] = useState(false);
+  const [viewMode, setViewMode] = useState<"all" | "favorites" | "recent">("all");
   const filterRef = useRef<HTMLDivElement>(null);
+  const { favorites, loaded: favLoaded } = useFavorites();
 
   const categories = useMemo(() => {
     const cats = Array.from(new Set(tools.map((t) => t.category)));
@@ -59,6 +64,10 @@ const ToolsPage = () => {
 
   const filtered = useMemo(() => {
     let result = tools;
+    if (viewMode === "favorites" && favLoaded) {
+      const favIds = favorites.filter((f) => f.type === "tool").map((f) => f.id);
+      result = result.filter((t) => favIds.includes(t.id));
+    }
     if (activeCategory) result = result.filter((t) => t.category === activeCategory);
     if (search.trim()) {
       const q = search.toLowerCase();
@@ -75,7 +84,7 @@ const ToolsPage = () => {
       return 0;
     });
     return result;
-  }, [tools, activeCategory, search]);
+  }, [tools, activeCategory, search, viewMode, favorites, favLoaded]);
 
   const totalPages = Math.ceil(filtered.length / TOOLS_PER_PAGE);
   const paginated = filtered.slice((page - 1) * TOOLS_PER_PAGE, page * TOOLS_PER_PAGE);
@@ -128,6 +137,33 @@ const ToolsPage = () => {
             </p>
           </FramerWrapper>
         </div>
+
+        {/* View Mode Tabs */}
+        <FramerWrapper y={0} delay={0.03} className="w-full">
+          <div className="flex gap-2">
+            {[
+              { mode: "all" as const, label: "All Tools", icon: LayoutGrid, count: tools.length },
+              { mode: "favorites" as const, label: "Favorites", icon: Heart, count: favorites.filter((f) => f.type === "tool").length },
+            ].map(({ mode, label, icon: Icon, count }) => (
+              <button
+                key={mode}
+                onClick={() => setViewMode(mode)}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-poppins font-medium transition-all border ${
+                  viewMode === mode
+                    ? "bg-[hsl(var(--primary-sky))]/10 text-[hsl(var(--primary-sky))] border-[hsl(var(--primary-sky))]/30"
+                    : "border-border text-muted-foreground hover:text-foreground hover:border-[hsl(var(--primary-sky))]/20"
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5" />
+                {label}
+                <span className="text-[10px] opacity-60">({count})</span>
+              </button>
+            ))}
+          </div>
+        </FramerWrapper>
+
+        {/* Recently Used */}
+        {viewMode === "all" && <RecentlyUsed />}
 
         {/* Search + Filter Bar */}
         <FramerWrapper y={0} delay={0.05} className="w-full">

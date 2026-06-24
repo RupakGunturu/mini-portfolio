@@ -4,7 +4,11 @@ import Link from "next/link";
 import { portfolioConfig } from "@/config/portfolio.config";
 import { notFound } from "next/navigation";
 import { getToolComponent } from "@/components/tools/registry";
-import { Suspense } from "react";
+import { Suspense, useEffect } from "react";
+import FavoriteButton from "@/components/features/FavoriteButton";
+import ShareButton from "@/components/features/ShareButton";
+import ToolRecommendations from "@/components/features/ToolRecommendations";
+import { useRecentlyUsed } from "@/hooks/useRecentlyUsed";
 
 function ToolFallback() {
   return (
@@ -16,6 +20,12 @@ function ToolFallback() {
 
 export default function ToolPageClient({ id }: { id: string }) {
   const tool = portfolioConfig.devTools.find((t) => t.id === id);
+  const { track } = useRecentlyUsed();
+
+  useEffect(() => {
+    if (tool) track(tool.id, "tool");
+  }, [tool, track]);
+
   if (!tool) notFound();
 
   const ToolComponent = getToolComponent(id);
@@ -26,12 +36,17 @@ export default function ToolPageClient({ id }: { id: string }) {
         <ArrowLeft className="w-3.5 h-3.5" />
         Back
       </Link>
+      <div className="fixed top-4 right-4 z-50 flex items-center gap-1">
+        <FavoriteButton id={tool.id} type="tool" size="md" />
+        <ShareButton url={tool.link} title={tool.title} size="md" />
+      </div>
       <div className="flex-1 flex items-center justify-center p-4 md:p-8">
         {ToolComponent ? (
           <div className="w-full max-w-5xl">
             <Suspense fallback={<ToolFallback />}>
               <ToolComponent />
             </Suspense>
+            <ToolRecommendations currentId={tool.id} currentCategory={tool.category} />
           </div>
         ) : (
           <div className="w-full max-w-2xl text-center py-20">
