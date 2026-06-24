@@ -10,6 +10,7 @@ import ScrollProgress from "@/components/ScrollProgress";
 import MainScrollContainer from "@/components/MainScrollContainer";
 import { ToastContainer } from "react-toastify";
 import ConsoleEasterEgg from "@/components/easter-egg/ConsoleEasterEgg";
+import EasterEggsManager from "@/components/easter-eggs/EasterEggsManager";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeProvider } from "@/lib/theme";
@@ -116,6 +117,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
           }}
         />
         <ConsoleEasterEgg />
+        <EasterEggsManager />
         <Analytics />
         <SpeedInsights />
         <ThemeProvider>

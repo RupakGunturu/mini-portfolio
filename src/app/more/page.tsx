@@ -1,7 +1,7 @@
 "use client";
 import Heading from "@/components/Heading";
 import { Badge } from "@/components/ui/badge";
-import { PackagePlus, BookOpen, Lightbulb, Wrench, ArrowUpRight, Bug, Terminal, ScrollText, Sun, Moon } from "lucide-react";
+import { PackagePlus, BookOpen, Lightbulb, Wrench, ArrowUpRight, Bug, ScrollText, Egg, Sun, Moon } from "lucide-react";
 import Link from "next/link";
 import FramerWrapper from "@/components/animation/FramerWrapper";
 import { useTheme } from "@/lib/theme";
@@ -59,8 +59,9 @@ const morePage = () => {
           </FramerWrapper>
         </div>
 
+        {/* Main Sections */}
         <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-4 mt-2">
-          {sections.map((section) => (
+          {sections.slice(0, 3).map((section) => (
             <FramerWrapper key={section.href} y={20} delay={section.delay}>
               <Link href={section.href} className="block group">
                 <div className="relative w-full min-h-[180px] overflow-hidden border border-border rounded-xl bg-card transition-all duration-300 hover:border-[hsl(var(--primary-sky))]/30 hover:shadow-lg hover:shadow-[hsl(var(--primary-sky))]/5">
@@ -83,11 +84,33 @@ const morePage = () => {
             </FramerWrapper>
           ))}
 
-          {/* Theme Toggle Card */}
-          <FramerWrapper y={20} delay={0.3}>
-            <button onClick={toggleTheme} className="block group w-full text-left">
+          {/* Cheat Sheets */}
+          <FramerWrapper y={20} delay={0.25}>
+            <Link href="/cheat-sheets" className="block group">
               <div className="relative w-full min-h-[180px] overflow-hidden border border-border rounded-xl bg-card transition-all duration-300 hover:border-[hsl(var(--primary-sky))]/30 hover:shadow-lg hover:shadow-[hsl(var(--primary-sky))]/5">
                 <div className="absolute inset-0 bg-gradient-to-br from-card to-secondary/30 transition-transform duration-700 group-hover:scale-[1.01]" />
+                <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-violet-400 via-purple-400 to-fuchsia-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <span className="absolute top-6 right-6 w-9 h-9 border border-border/60 rounded-full flex items-center justify-center text-muted-foreground/60 group-hover:border-[hsl(var(--primary-sky))] group-hover:text-[hsl(var(--primary-sky))] group-hover:rotate-45 transition-all duration-300 z-10">
+                  <ArrowUpRight className="w-4 h-4" />
+                </span>
+                <div className="relative z-10 h-full flex flex-col justify-end p-6">
+                  <div className="mb-3 w-8 h-8 rounded-lg bg-gradient-to-br from-violet-400 via-purple-400 to-fuchsia-400 flex items-center justify-center">
+                    <ScrollText className="w-4 h-4 text-white" />
+                  </div>
+                  <h3 className="font-rubik font-bold text-lg leading-tight text-foreground mb-1 group-hover:text-[hsl(var(--primary-sky))] transition-colors">
+                    Cheat Sheets
+                  </h3>
+                  <p className="text-sm text-muted-foreground">Quick references and cheat sheets for developers.</p>
+                </div>
+              </div>
+            </Link>
+          </FramerWrapper>
+
+          {/* Light / Dark Theme Toggle */}
+          <FramerWrapper y={20} delay={0.35}>
+            <button onClick={toggleTheme} className="block group w-full text-left">
+              <div className="relative w-full min-h-[180px] overflow-hidden border border-border rounded-xl bg-card transition-all duration-300 hover:border-[hsl(var(--primary-sky))]/30 hover:shadow-lg hover:shadow-[hsl(var(--primary-sky))]/5">
+                <div className="absolute inset-0 bg-gradient-to-br from-card to-secondary/30" />
                 <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-yellow-400 via-amber-400 to-orange-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 <div className="relative z-10 h-full flex flex-col justify-end p-6">
                   <div className="mb-3 w-8 h-8 rounded-lg bg-gradient-to-br from-yellow-400 to-orange-400 flex items-center justify-center">
@@ -103,6 +126,7 @@ const morePage = () => {
           </FramerWrapper>
         </div>
 
+        {/* Bug Hunt, Easter Eggs */}
         <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
           <FramerWrapper y={20} delay={0.25}>
             <Link href="/not-found" className="block group">
@@ -114,10 +138,10 @@ const morePage = () => {
                   <ArrowUpRight className="w-4 h-4" />
                 </span>
                 <div className="relative z-10 h-full flex flex-col justify-end p-6">
-                  <div className="mb-3 text-[hsl(var(--primary-sky))] opacity-80 group-hover:opacity-100 transition-opacity">
-                    <Bug className="w-6 h-6" />
+                  <div className="mb-3 w-8 h-8 rounded-lg bg-gradient-to-br from-blue-400 to-purple-400 flex items-center justify-center">
+                    <Bug className="w-4 h-4 text-white" />
                   </div>
-                  <h3 className="font-rubik font-bold text-lg leading-tight text-foreground mb-1">
+                  <h3 className="font-rubik font-bold text-lg leading-tight text-foreground mb-1 group-hover:text-[hsl(var(--primary-sky))] transition-colors">
                     Bug Hunt
                   </h3>
                   <p className="text-sm text-muted-foreground">
@@ -129,23 +153,22 @@ const morePage = () => {
           </FramerWrapper>
 
           <FramerWrapper y={20} delay={0.3}>
-            <Link href="/" className="block group">
+            <Link href="/easter-eggs" className="block group">
               <div className="relative w-full min-h-[180px] overflow-hidden border border-border rounded-xl bg-card transition-all duration-300 hover:border-[hsl(var(--primary-sky))]/30 hover:shadow-lg hover:shadow-[hsl(var(--primary-sky))]/5">
                 <div className="absolute inset-0 bg-gradient-to-br from-card to-secondary/30" />
-                <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: "linear-gradient(rgba(0,0,0,.4) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.4) 1px,transparent 1px)", backgroundSize: "40px 40px" }} />
-                <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-green-400 via-cyan-400 to-blue-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 <span className="absolute top-6 right-6 w-9 h-9 border border-border/60 rounded-full flex items-center justify-center text-muted-foreground/60 group-hover:border-[hsl(var(--primary-sky))] group-hover:text-[hsl(var(--primary-sky))] group-hover:rotate-45 transition-all duration-300 z-10">
                   <ArrowUpRight className="w-4 h-4" />
                 </span>
                 <div className="relative z-10 h-full flex flex-col justify-end p-6">
-                  <div className="mb-3 text-[hsl(var(--primary-sky))] opacity-80 group-hover:opacity-100 transition-opacity">
-                    <Terminal className="w-6 h-6" />
+                  <div className="mb-3 w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-400 to-teal-400 flex items-center justify-center">
+                    <Egg className="w-4 h-4 text-white" />
                   </div>
-                  <h3 className="font-rubik font-bold text-lg leading-tight text-foreground mb-1">
-                    Easter Egg
+                  <h3 className="font-rubik font-bold text-lg leading-tight text-foreground mb-1 group-hover:text-[hsl(var(--primary-sky))] transition-colors">
+                    Easter Eggs
                   </h3>
                   <p className="text-sm text-muted-foreground">
-                    A hidden surprise for curious devs. Press F12!
+                    21 hidden secrets. Can you find them all?
                   </p>
                 </div>
               </div>
