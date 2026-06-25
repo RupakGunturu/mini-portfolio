@@ -11,6 +11,7 @@ export default function EducationSection() {
     container: containerRef ?? undefined,
     target: ref,
     offset: ["start start", "end start"],
+    layoutEffect: false,
   });
 
   const ghostY = useTransform(scrollYProgress, [0, 1], [0, -60]);

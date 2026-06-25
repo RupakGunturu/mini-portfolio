@@ -18,6 +18,7 @@ export default function SkillsSection() {
     container: containerRef ?? undefined,
     target: ref,
     offset: ["start start", "end start"],
+    layoutEffect: false,
   });
 
   const bg1X = useTransform(scrollYProgress, [0, 1], [0, -60]);
@@ -53,7 +54,7 @@ export default function SkillsSection() {
         {/* Skills grid */}
         <motion.div
           style={{ y: gridY, opacity }}
-          className="absolute inset-0 flex flex-col justify-center px-[8vw] z-10 max-md:px-6"
+          className="absolute inset-0 flex flex-col justify-center px-[8vw] z-10 max-md:px-6 max-md:overflow-y-auto max-md:py-4"
         >
           <span className="font-poppins text-[10px] tracking-[0.4em] text-[hsl(var(--primary-sky))] uppercase mb-5">
             Technical Skills

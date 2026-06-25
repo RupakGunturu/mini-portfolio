@@ -15,6 +15,7 @@ export default function HeroSection() {
     container: containerRef ?? undefined,
     target: ref,
     offset: ["start start", "end start"],
+    layoutEffect: false,
   });
 
   // Scroll-exit: everything rises + fades together — clean, professional
@@ -25,7 +26,7 @@ export default function HeroSection() {
   const cueOpacity = useTransform(scrollYProgress, [0, 0.12], [1, 0]);
 
   return (
-    <section ref={ref} id="section-hero" className="relative" style={{ height: "150vh" }}>
+    <section ref={ref} id="section-hero" className="relative" style={{ height: "120vh" }}>
       {/* Scroll-fade wrapper — opacity fades on scroll */}
       <motion.div
         style={{ opacity }}

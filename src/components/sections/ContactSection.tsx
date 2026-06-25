@@ -12,6 +12,7 @@ export default function ContactSection() {
     container: containerRef ?? undefined,
     target: ref,
     offset: ["start start", "end start"],
+    layoutEffect: false,
   });
 
   const bgText1X = useTransform(scrollYProgress, [0, 1], [0, -100]);

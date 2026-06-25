@@ -4,7 +4,7 @@ import { useScrollContainer } from "@/lib/scroll-context";
 
 export default function ScrollProgress() {
   const containerRef = useScrollContainer();
-  const { scrollYProgress } = useScroll({ container: containerRef ?? undefined });
+  const { scrollYProgress } = useScroll({ container: containerRef ?? undefined, layoutEffect: false });
 
   return (
     // Optimization: Animate scaleX instead of width to prevent layout thrashing and use hardware acceleration.

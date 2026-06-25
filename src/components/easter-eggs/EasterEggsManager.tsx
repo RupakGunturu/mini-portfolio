@@ -5,6 +5,16 @@ import { X, Terminal, Sparkles } from "lucide-react";
 
 const VISITOR_KEY = "portfolio-visitor";
 const SEEN_KEY = "portfolio-eggs-seen";
+const DISABLED_KEY = "portfolio-eggs-disabled";
+
+function getDisabled() {
+  if (typeof window === "undefined") return false;
+  try { return localStorage.getItem(DISABLED_KEY) === "true"; } catch { return false; }
+}
+
+function setDisabled(val: boolean) {
+  try { localStorage.setItem(DISABLED_KEY, val ? "true" : "false"); } catch {}
+}
 
 function getVisitorData() {
   if (typeof window === "undefined") return null;
@@ -36,6 +46,13 @@ export default function EasterEggsManager() {
     "~ $ _",
   ]);
   const [toast, setToast] = useState<{ message: string; type?: string } | null>(null);
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = setTimeout(() => setToast(null), 5000);
+    return () => clearTimeout(timer);
+  }, [toast]);
+
   const [batteryBanner, setBatteryBanner] = useState(false);
   const [commandPalette, setCommandPalette] = useState(false);
   const [commandPaletteInput, setCommandPaletteInput] = useState("");
@@ -51,6 +68,21 @@ export default function EasterEggsManager() {
   const scrollSpeedTimer = useRef<NodeJS.Timeout | null>(null);
   const mouseIdleTimer = useRef<NodeJS.Timeout | null>(null);
   const terminalRef = useRef<HTMLDivElement>(null);
+  const [disabled, setDisabledState] = useState(getDisabled);
+
+  // Toggle: Ctrl+Shift+E to enable/disable all easter eggs
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "e") {
+        e.preventDefault();
+        const next = !disabled;
+        setDisabledState(next);
+        setDisabled(next);
+      }
+    };
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
+  }, [disabled]);
 
   // 1. Konami Code
   useEffect(() => {
@@ -72,19 +104,11 @@ export default function EasterEggsManager() {
     return () => window.removeEventListener("keydown", handler);
   }, []);
 
-  // 2. DevTools Love Letter
+  // 2. DevTools Love Letter (one-time, no debugger)
   useEffect(() => {
-    const check = () => {
-      const start = performance.now();
-      debugger;
-      if (performance.now() - start > 100) {
-        console.log("%c💌 Hey there, curious developer! You found the DevTools easter egg.", "color: #00ff88; font-size: 14px; font-weight: bold;");
-        console.log("%cThis portfolio was built with Next.js, React, and lots of ☕", "color: #00d4ff; font-size: 12px;");
-        markEggSeen("devtools-letter");
-      }
-    };
-    const interval = setInterval(check, 5000);
-    return () => clearInterval(interval);
+    console.log("%c💌 Hey there, curious developer! You found the DevTools easter egg.", "color: #00ff88; font-size: 14px; font-weight: bold;");
+    console.log("%cThis portfolio was built with Next.js, React, and lots of ☕", "color: #00d4ff; font-size: 12px;");
+    markEggSeen("devtools-letter");
   }, []);
 
   // 5. Idle Tab Title
@@ -354,8 +378,37 @@ export default function EasterEggsManager() {
     c.label.toLowerCase().includes(commandPaletteInput.toLowerCase())
   );
 
+  if (disabled) {
+    return (
+      <>
+        <button
+          onClick={() => {
+            setDisabledState(false);
+            setDisabled(false);
+          }}
+          className="fixed bottom-20 right-6 z-[9999] w-6 h-6 rounded-full bg-card border border-border flex items-center justify-center text-[9px] text-muted-foreground/40 hover:text-foreground hover:opacity-100 opacity-30 transition-all"
+          title="Enable Easter Eggs"
+        >
+          +
+        </button>
+      </>
+    );
+  }
+
   return (
     <>
+      {/* Easter Eggs Toggle */}
+      <button
+        onClick={() => {
+          setDisabledState(true);
+          setDisabled(true);
+        }}
+        className="fixed bottom-20 right-6 z-[9999] w-6 h-6 rounded-full bg-card border border-border flex items-center justify-center text-[9px] text-muted-foreground/40 hover:text-foreground hover:opacity-100 opacity-30 transition-all"
+        title="Disable Easter Eggs (Ctrl+Shift+E)"
+      >
+        🥚
+      </button>
+
       {/* Toast notifications */}
       {toast && (
         <div className="fixed bottom-4 right-4 z-[9999] max-w-sm animate-in slide-in-from-bottom-5">

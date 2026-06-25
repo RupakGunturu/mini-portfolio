@@ -12,6 +12,7 @@ export default function AboutSection() {
     container: containerRef ?? undefined,
     target: ref,
     offset: ["start start", "end start"],
+    layoutEffect: false,
   });
 
   const leftX = useTransform(
