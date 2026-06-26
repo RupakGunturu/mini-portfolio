@@ -39,6 +39,7 @@ function markEggSeen(id: string) {
 }
 
 export default function EasterEggsManager() {
+  const [isMobile] = useState(() => typeof window !== "undefined" && window.innerWidth < 768);
   const { toggleTheme } = useTheme();
   const [terminal, setTerminal] = useState(false);
   const [terminalInput, setTerminalInput] = useState("");
@@ -57,16 +58,12 @@ export default function EasterEggsManager() {
   const [commandPalette, setCommandPalette] = useState(false);
   const [commandPaletteInput, setCommandPaletteInput] = useState("");
   const [hirePopup, setHirePopup] = useState(false);
-  const [scrollMessage, setScrollMessage] = useState("");
-  const [cursorSleep, setCursorSleep] = useState(false);
-  const [clapCount, setClapCount] = useState(0);
-  const [clapTimer, setClapTimer] = useState<NodeJS.Timeout | null>(null);
+
   const lastClickTime = useRef(0);
   const logoClickCount = useRef(0);
   const logoTimer = useRef<NodeJS.Timeout | null>(null);
   const idleTimer = useRef<NodeJS.Timeout | null>(null);
-  const scrollSpeedTimer = useRef<NodeJS.Timeout | null>(null);
-  const mouseIdleTimer = useRef<NodeJS.Timeout | null>(null);
+
   const terminalRef = useRef<HTMLDivElement>(null);
   const [disabled, setDisabledState] = useState(getDisabled);
 
@@ -83,33 +80,6 @@ export default function EasterEggsManager() {
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
   }, [disabled]);
-
-  // 1. Konami Code
-  useEffect(() => {
-    const code = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
-    let index = 0;
-    const handler = (e: KeyboardEvent) => {
-      if (e.key === code[index]) {
-        index++;
-        if (index === code.length) {
-          setTerminal(true);
-          markEggSeen("konami-code");
-          index = 0;
-        }
-      } else {
-        index = 0;
-      }
-    };
-    window.addEventListener("keydown", handler);
-    return () => window.removeEventListener("keydown", handler);
-  }, []);
-
-  // 2. DevTools Love Letter (one-time, no debugger)
-  useEffect(() => {
-    console.log("%c💌 Hey there, curious developer! You found the DevTools easter egg.", "color: #00ff88; font-size: 14px; font-weight: bold;");
-    console.log("%cThis portfolio was built with Next.js, React, and lots of ☕", "color: #00d4ff; font-size: 12px;");
-    markEggSeen("devtools-letter");
-  }, []);
 
   // 5. Idle Tab Title
   useEffect(() => {
@@ -154,42 +124,6 @@ export default function EasterEggsManager() {
     }
   }, []);
 
-  // 9. Timezone Greeting
-  useEffect(() => {
-    const hour = new Date().getHours();
-    let greeting = "";
-    if (hour >= 5 && hour < 12) greeting = "☀️ Good morning!";
-    else if (hour >= 12 && hour < 17) greeting = "🌤️ Good afternoon!";
-    else if (hour >= 17 && hour < 21) greeting = "🌅 Good evening!";
-    else greeting = "🌙 Good night!";
-    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-    setToast({ message: `${greeting} ( Timezone: ${zone} )` });
-    markEggSeen("timezone-greeting");
-  }, []);
-
-  // 10. Scroll Speed Personality
-  useEffect(() => {
-    let lastScroll = 0;
-    let lastTime = Date.now();
-    const handler = () => {
-      const now = Date.now();
-      const dt = now - lastTime;
-      if (dt > 0) {
-        const speed = Math.abs(window.scrollY - lastScroll) / dt;
-        if (speed > 5) {
-          setScrollMessage(speed > 10 ? "🏎️ Speed demon!" : "🏃 Fast scroller!");
-          if (scrollSpeedTimer.current) clearTimeout(scrollSpeedTimer.current);
-          scrollSpeedTimer.current = setTimeout(() => setScrollMessage(""), 2000);
-          markEggSeen("scroll-speed");
-        }
-      }
-      lastScroll = window.scrollY;
-      lastTime = now;
-    };
-    window.addEventListener("scroll", handler, { passive: true });
-    return () => window.removeEventListener("scroll", handler);
-  }, []);
-
   // 13. Battery Low
   useEffect(() => {
     const checkBattery = async () => {
@@ -212,32 +146,6 @@ export default function EasterEggsManager() {
     checkBattery();
   }, []);
 
-  // 14. Cursor Sleep
-  useEffect(() => {
-    const reset = () => {
-      setCursorSleep(false);
-      if (mouseIdleTimer.current) clearTimeout(mouseIdleTimer.current);
-      mouseIdleTimer.current = setTimeout(() => {
-        setCursorSleep(true);
-        markEggSeen("cursor-sleep");
-      }, 60000);
-    };
-    reset();
-    window.addEventListener("mousemove", reset);
-    return () => {
-      window.removeEventListener("mousemove", reset);
-      if (mouseIdleTimer.current) clearTimeout(mouseIdleTimer.current);
-    };
-  }, []);
-
-  // 15. New Year Countdown
-  useEffect(() => {
-    const now = new Date();
-    if (now.getMonth() === 11 && now.getDate() === 31) {
-      markEggSeen("new-year");
-    }
-  }, []);
-
   // 16. Visitor Anniversary
   useEffect(() => {
     const data = getVisitorData();
@@ -251,17 +159,6 @@ export default function EasterEggsManager() {
     } else {
       saveVisitorData({ firstVisit: now });
     }
-  }, []);
-
-  // 18. Dark Mode OS Switch
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const handler = (e: MediaQueryListEvent) => {
-      setToast({ message: e.matches ? "🌙 System switched to dark mode" : "☀️ System switched to light mode" });
-      markEggSeen("dark-mode-toast");
-    };
-    mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
   }, []);
 
   // 11. Alt+H Hire Me
@@ -288,56 +185,6 @@ export default function EasterEggsManager() {
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
   }, []);
-
-  // 20. Clap Theme Toggle
-  useEffect(() => {
-    let audioCtx: AudioContext | null = null;
-    let analyser: AnalyserNode | null = null;
-    let detecting = false;
-
-    const startClapDetection = async () => {
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        audioCtx = new AudioContext();
-        const source = audioCtx.createMediaStreamSource(stream);
-        analyser = audioCtx.createAnalyser();
-        analyser.fftSize = 512;
-        source.connect(analyser);
-
-        const data = new Uint8Array(analyser.frequencyBinCount);
-        let lastClap = 0;
-        let clapCountLocal = 0;
-
-        const detect = () => {
-          if (!analyser) return;
-          analyser.getByteFrequencyData(data);
-          const volume = data.reduce((a, b) => a + b, 0) / data.length;
-          const now = Date.now();
-          if (volume > 80 && now - lastClap > 300 && now - lastClap < 1000) {
-            clapCountLocal++;
-            if (clapCountLocal >= 2) {
-              toggleTheme();
-              setToast({ message: "👏 Theme toggled by clapping!" });
-              markEggSeen("clap-theme");
-              clapCountLocal = 0;
-            }
-          } else if (volume > 80 && now - lastClap > 1000) {
-            clapCountLocal = 1;
-          }
-          lastClap = now;
-          requestAnimationFrame(detect);
-        };
-        detect();
-        detecting = true;
-      } catch {}
-    };
-
-    const timer = setTimeout(startClapDetection, 3000);
-    return () => {
-      clearTimeout(timer);
-      if (audioCtx) audioCtx.close();
-    };
-  }, [toggleTheme]);
 
   // Terminal commands
   const handleTerminalCommand = (cmd: string) => {
@@ -378,37 +225,10 @@ export default function EasterEggsManager() {
     c.label.toLowerCase().includes(commandPaletteInput.toLowerCase())
   );
 
-  if (disabled) {
-    return (
-      <>
-        <button
-          onClick={() => {
-            setDisabledState(false);
-            setDisabled(false);
-          }}
-          className="fixed bottom-20 right-6 z-[9999] w-6 h-6 rounded-full bg-card border border-border flex items-center justify-center text-[9px] text-muted-foreground/40 hover:text-foreground hover:opacity-100 opacity-30 transition-all"
-          title="Enable Easter Eggs"
-        >
-          +
-        </button>
-      </>
-    );
-  }
+  if (isMobile) return null;
 
   return (
     <>
-      {/* Easter Eggs Toggle */}
-      <button
-        onClick={() => {
-          setDisabledState(true);
-          setDisabled(true);
-        }}
-        className="fixed bottom-20 right-6 z-[9999] w-6 h-6 rounded-full bg-card border border-border flex items-center justify-center text-[9px] text-muted-foreground/40 hover:text-foreground hover:opacity-100 opacity-30 transition-all"
-        title="Disable Easter Eggs (Ctrl+Shift+E)"
-      >
-        🥚
-      </button>
-
       {/* Toast notifications */}
       {toast && (
         <div className="fixed bottom-4 right-4 z-[9999] max-w-sm animate-in slide-in-from-bottom-5">
@@ -425,20 +245,6 @@ export default function EasterEggsManager() {
         <div className="fixed top-0 left-0 right-0 z-[9999] bg-amber-500/10 border-b border-amber-500/30 p-2 text-center">
           <span className="text-xs font-poppins text-amber-600">🔋 Battery low! Consider saving your work.</span>
           <button onClick={() => setBatteryBanner(false)} className="ml-2 text-amber-600 hover:text-amber-800"><X className="w-3 h-3 inline" /></button>
-        </div>
-      )}
-
-      {/* Cursor Sleep */}
-      {cursorSleep && (
-        <div className="fixed bottom-4 left-4 z-[9999] bg-card border border-border rounded-full px-3 py-1.5 shadow-lg animate-bounce">
-          <span className="text-xs font-poppins text-muted-foreground">💤 zzz...</span>
-        </div>
-      )}
-
-      {/* Scroll Speed Message */}
-      {scrollMessage && (
-        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-[9999] bg-card border border-border rounded-full px-4 py-2 shadow-lg">
-          <span className="text-sm font-poppins font-medium">{scrollMessage}</span>
         </div>
       )}
 

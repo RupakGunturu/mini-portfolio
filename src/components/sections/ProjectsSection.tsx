@@ -21,6 +21,8 @@ export default function ProjectsSection() {
   const trackRef = useRef<HTMLDivElement>(null);
   const trackContainerRef = useRef<HTMLDivElement>(null);
   const [counter, setCounter] = useState("01");
+  const [maxScroll, setMaxScroll] = useState(0);
+  const counterRafRef = useRef<number | null>(null);
   const containerRef = useScrollContainer();
 
   const projects = portfolioConfig.projects;
@@ -36,19 +38,31 @@ export default function ProjectsSection() {
 
   useEffect(() => {
     const unsubscribe = scrollYProgress.on("change", (p) => {
-      const idx = Math.min(
-        projects.length - 1,
-        Math.floor(p * (projects.length + 0.5))
-      );
-      setCounter(String(idx + 1).padStart(2, "0"));
+      if (counterRafRef.current) cancelAnimationFrame(counterRafRef.current);
+      counterRafRef.current = requestAnimationFrame(() => {
+        const idx = Math.min(
+          projects.length - 1,
+          Math.floor(p * (projects.length + 0.5))
+        );
+        setCounter(String(idx + 1).padStart(2, "0"));
+      });
     });
     return unsubscribe;
   }, [scrollYProgress, projects.length]);
 
+  useEffect(() => {
+    const updateMaxScroll = () => {
+      if (!trackRef.current || !trackContainerRef.current) return;
+      const containerWidth = trackContainerRef.current.clientWidth;
+      setMaxScroll(-(trackRef.current.scrollWidth - containerWidth));
+    };
+    updateMaxScroll();
+    const observer = new ResizeObserver(updateMaxScroll);
+    if (trackContainerRef.current) observer.observe(trackContainerRef.current);
+    return () => observer.disconnect();
+  }, [projects]);
+
   const trackX = useTransform(scrollYProgress, (p) => {
-    if (!trackRef.current) return 0;
-    const containerWidth = trackContainerRef.current?.clientWidth ?? window.innerWidth;
-    const maxScroll = -(trackRef.current.scrollWidth - containerWidth);
     return Math.min(1, p / 0.85) * maxScroll;
   });
 
@@ -84,7 +98,7 @@ export default function ProjectsSection() {
             <motion.div
               ref={trackRef}
               style={{ x: trackX }}
-              className="flex items-center h-full will-change-transform"
+              className="flex items-center h-full"
             >
               {projects.map((proj, i) => (
                 <Link

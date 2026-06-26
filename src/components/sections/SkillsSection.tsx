@@ -65,9 +65,13 @@ export default function SkillsSection() {
             With
           </h2>
           <div className="grid grid-cols-6 max-lg:grid-cols-5 max-md:grid-cols-4 max-sm:grid-cols-4 gap-5">
-            {allSkills.map((skill) => (
-              <div
+            {allSkills.map((skill, i) => (
+              <motion.div
                 key={skill.name}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ delay: i * 0.04, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                 className="flex flex-col items-center gap-2.5 group"
               >
                 <div className="w-16 h-16 max-sm:w-12 max-sm:h-12 flex items-center justify-center rounded-xl border border-border bg-card p-2.5 transition-all group-hover:border-[hsl(var(--primary-sky))] group-hover:scale-110 group-hover:shadow-[0_0_14px_hsl(var(--primary-sky)/0.2)] duration-200">
@@ -82,7 +86,7 @@ export default function SkillsSection() {
                 <span className="font-poppins text-[9px] tracking-wider text-muted-foreground uppercase text-center leading-tight">
                   {skill.name}
                 </span>
-              </div>
+              </motion.div>
             ))}
           </div>
         </motion.div>
