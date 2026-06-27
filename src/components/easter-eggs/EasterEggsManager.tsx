@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState, useCallback, useRef } from "react";
 import { useTheme } from "@/lib/theme";
-import { X, Terminal, Sparkles } from "lucide-react";
+import { X, Sparkles } from "lucide-react";
 
 const VISITOR_KEY = "portfolio-visitor";
 const SEEN_KEY = "portfolio-eggs-seen";
@@ -41,11 +41,6 @@ function markEggSeen(id: string) {
 export default function EasterEggsManager() {
   const [isMobile] = useState(() => typeof window !== "undefined" && window.innerWidth < 768);
   const { toggleTheme } = useTheme();
-  const [terminal, setTerminal] = useState(false);
-  const [terminalInput, setTerminalInput] = useState("");
-  const [terminalOutput, setTerminalOutput] = useState<string[]>([
-    "~ $ _",
-  ]);
   const [toast, setToast] = useState<{ message: string; type?: string } | null>(null);
 
   useEffect(() => {
@@ -64,7 +59,6 @@ export default function EasterEggsManager() {
   const logoTimer = useRef<NodeJS.Timeout | null>(null);
   const idleTimer = useRef<NodeJS.Timeout | null>(null);
 
-  const terminalRef = useRef<HTMLDivElement>(null);
   const [disabled, setDisabledState] = useState(getDisabled);
 
   // Toggle: Ctrl+Shift+E to enable/disable all easter eggs
@@ -186,29 +180,6 @@ export default function EasterEggsManager() {
     return () => window.removeEventListener("keydown", handler);
   }, []);
 
-  // Terminal commands
-  const handleTerminalCommand = (cmd: string) => {
-    const trimmed = cmd.trim().toLowerCase();
-    const responses: Record<string, string> = {
-      help: "Available: help, whoami, skills, projects, clear, exit",
-      whoami: "A curious developer exploring this portfolio 👋",
-      skills: "React, Next.js, TypeScript, Node.js, MongoDB, Tailwind CSS",
-      projects: "200+ developer tools, cheat sheets, and easter eggs!",
-      clear: "__CLEAR__",
-      exit: "__EXIT__",
-      ":wq": "Nice try, Vim user! 😄 That's an easter egg trigger.",
-    };
-    const response = responses[trimmed] || `Command not found: ${cmd}. Type "help" for options.`;
-    if (response === "__CLEAR__") {
-      setTerminalOutput(["~ $ _"]);
-    } else if (response === "__EXIT__") {
-      setTerminal(false);
-    } else {
-      setTerminalOutput((prev) => [...prev.slice(0, -1), `~ $ ${cmd}`, response, "~ $ _"]);
-    }
-    markEggSeen("vim-easter-egg");
-  };
-
   // Command palette navigation
   const commands = [
     { label: "Home", action: () => window.location.href = "/" },
@@ -301,48 +272,6 @@ export default function EasterEggsManager() {
         </div>
       )}
 
-      {/* Terminal Overlay */}
-      {terminal && (
-        <div className="fixed inset-0 z-[9999] bg-black/90 flex items-center justify-center p-4" onClick={() => setTerminal(false)}>
-          <div
-            ref={terminalRef}
-            className="w-full max-w-2xl h-[70vh] bg-[#1a1a2e] rounded-xl border border-[#333] overflow-hidden shadow-2xl font-mono text-sm"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center gap-2 px-4 py-2.5 bg-[#16213e] border-b border-[#333]">
-              <span className="w-3 h-3 rounded-full bg-red-500" />
-              <span className="w-3 h-3 rounded-full bg-yellow-500" />
-              <span className="w-3 h-3 rounded-full bg-green-500" />
-              <span className="ml-2 text-xs text-gray-400">terminal — easter egg</span>
-              <button onClick={() => setTerminal(false)} className="ml-auto text-gray-400 hover:text-white"><X className="w-4 h-4" /></button>
-            </div>
-            <div className="p-4 h-full overflow-y-auto text-green-400">
-              <div className="text-cyan-400 mb-2">Welcome to the hidden terminal! 🎉</div>
-              <div className="text-gray-500 mb-4">Type "help" for available commands.</div>
-              {terminalOutput.map((line, i) => (
-                <div key={i} className={line.startsWith("~ $") ? "text-green-400" : "text-gray-300"}>
-                  {line}
-                </div>
-              ))}
-              <div className="flex items-center text-green-400">
-                <span>~ $ </span>
-                <input
-                  autoFocus
-                  value={terminalInput}
-                  onChange={(e) => setTerminalInput(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" && terminalInput.trim()) {
-                      handleTerminalCommand(terminalInput);
-                      setTerminalInput("");
-                    }
-                  }}
-                  className="flex-1 bg-transparent outline-none text-green-400 caret-green-400"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </>
   );
 }

@@ -197,3 +197,16 @@ html, body {
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
+
+.more-grid {
+  display: flex;
+  margin-left: -16px;
+  width: auto;
+}
+.more-grid_column {
+  padding-left: 16px;
+  background-clip: padding-box;
+}
+.more-grid_column > * {
+  margin-bottom: 16px;
+}
