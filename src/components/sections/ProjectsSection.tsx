@@ -20,9 +20,7 @@ export default function ProjectsSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const trackContainerRef = useRef<HTMLDivElement>(null);
-  const [counter, setCounter] = useState("01");
   const [maxScroll, setMaxScroll] = useState(0);
-  const counterRafRef = useRef<number | null>(null);
   const containerRef = useScrollContainer();
 
   const projects = portfolioConfig.projects;
@@ -36,19 +34,17 @@ export default function ProjectsSection() {
     layoutEffect: false,
   });
 
-  useEffect(() => {
-    const unsubscribe = scrollYProgress.on("change", (p) => {
-      if (counterRafRef.current) cancelAnimationFrame(counterRafRef.current);
-      counterRafRef.current = requestAnimationFrame(() => {
-        const idx = Math.min(
-          projects.length - 1,
-          Math.floor(p * (projects.length + 0.5))
-        );
-        setCounter(String(idx + 1).padStart(2, "0"));
-      });
-    });
-    return unsubscribe;
-  }, [scrollYProgress, projects.length]);
+  // Optimization: Use Framer Motion's useTransform to map scroll progress directly to the counter value.
+  // Passing this MotionValue to a <motion.span> directly updates the DOM text content,
+  // bypassing costly React render cycles and preventing layout thrashing.
+  // Expected Performance Impact: Eliminates component re-renders during scroll, significantly improving rendering FPS and CPU usage.
+  const counter = useTransform(scrollYProgress, (p) => {
+    const idx = Math.min(
+      projects.length - 1,
+      Math.floor(p * (projects.length + 0.5))
+    );
+    return String(idx + 1).padStart(2, "0");
+  });
 
   useEffect(() => {
     const updateMaxScroll = () => {
@@ -171,7 +167,7 @@ export default function ProjectsSection() {
           style={{ opacity }}
           className="absolute right-11 top-1/2 -translate-y-1/2 font-poppins text-[11px] text-muted-foreground z-10"
         >
-          <span className="text-foreground font-medium">{counter}</span>
+          <motion.span className="text-foreground font-medium">{counter}</motion.span>
           {" / "}
           {totalStr}
         </motion.div>
