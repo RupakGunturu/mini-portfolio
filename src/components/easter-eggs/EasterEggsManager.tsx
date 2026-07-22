@@ -140,20 +140,7 @@ export default function EasterEggsManager() {
     checkBattery();
   }, []);
 
-  // 16. Visitor Anniversary
-  useEffect(() => {
-    const data = getVisitorData();
-    const now = Date.now();
-    if (data && data.firstVisit) {
-      const days = Math.floor((now - data.firstVisit) / (1000 * 60 * 60 * 24));
-      if (days >= 1) {
-        setToast({ message: `🎉 Welcome back! You've visited ${days} day${days > 1 ? "s" : ""} ago.` });
-        markEggSeen("visitor-anniversary");
-      }
-    } else {
-      saveVisitorData({ firstVisit: now });
-    }
-  }, []);
+
 
   // 11. Alt+H Hire Me
   useEffect(() => {
