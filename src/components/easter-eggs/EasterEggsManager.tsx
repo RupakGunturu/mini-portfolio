@@ -80,8 +80,21 @@ export default function EasterEggsManager() {
     const original = document.title;
     const titles = ["💤 Come back...", "👋 Still here?", "😴 Don't forget about me!", "🪐 Lost in space?"];
     let titleIndex = 0;
+    let lastResetTime = 0;
+
     const reset = () => {
-      document.title = original;
+      // Optimization: Throttle high-frequency event listeners (mousemove, keydown) to at most once per second.
+      // Expected Performance Impact: Significantly reduces main thread blocking and unnecessary garbage collection overhead
+      // during active user interaction, improving UI responsiveness and overall frame rate.
+      const now = Date.now();
+      if (now - lastResetTime < 1000) return;
+      lastResetTime = now;
+
+      // Optimization: Prevent redundant DOM writes by checking if the value has actually changed.
+      if (document.title !== original) {
+        document.title = original;
+      }
+
       if (idleTimer.current) clearTimeout(idleTimer.current);
       idleTimer.current = setTimeout(() => {
         document.title = titles[titleIndex % titles.length];
@@ -90,12 +103,14 @@ export default function EasterEggsManager() {
       }, 30000);
     };
     reset();
-    window.addEventListener("mousemove", reset);
-    window.addEventListener("keydown", reset);
+    window.addEventListener("mousemove", reset, { passive: true });
+    window.addEventListener("keydown", reset, { passive: true });
     return () => {
       window.removeEventListener("mousemove", reset);
       window.removeEventListener("keydown", reset);
-      document.title = original;
+      if (document.title !== original) {
+        document.title = original;
+      }
       if (idleTimer.current) clearTimeout(idleTimer.current);
     };
   }, []);
