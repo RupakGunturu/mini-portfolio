@@ -1,19 +1,17 @@
-🌐 Personal Portfolio Website – Built with Next.js
+# Mini Portfolio
 
-This is my personal developer portfolio built using Next.js, showcasing my projects, skills, experience, and certifications in a modern, high-performance web application.
+A personal developer portfolio and interactive learning hub combining a project showcase, technical resources and browser-based developer tools.
 
-The website is optimized for:
+[Visit portfolio](https://rupakgunturu.online)
 
-⚡ Fast loading with server-side rendering & static generation
+## Key features
 
-📱 Fully responsive design across all devices
+- Personal introduction, skills, projects, education and resume.
+- Searchable developer toolkit with formatters, regex tools and CSS playgrounds.
+- Cheat sheets, coding challenges, technical guides and interactive games.
+- Theme customization, favorites and recent-tool history.
+- Responsive layout, lazy-loaded utilities and animated navigation.
 
-🎨 Clean, modern UI with smooth animations
+## Tech stack
 
-🔐 Secure and scalable deployment
-
-I’ve also connected a custom personal domain to give the portfolio a professional identity and easy accessibility:
-
-👉 https://rupakgunturu.online
-
-This portfolio serves as a central hub to highlight my full-stack development journey and continuously evolving technical skills.
+Next.js · React · TypeScript · Tailwind CSS · Radix UI · Framer Motion · Vercel
