@@ -137,6 +137,8 @@ function DockItem({ children, className }: DockItemProps) {
   const itemCenterX = useMotionValue(Infinity);
 
   useEffect(() => {
+    let animationFrameId: number;
+
     const updateBounds = () => {
       if (ref.current) {
         const rect = ref.current.getBoundingClientRect();
@@ -144,9 +146,17 @@ function DockItem({ children, className }: DockItemProps) {
       }
     };
 
+    const handleResize = () => {
+      cancelAnimationFrame(animationFrameId);
+      animationFrameId = requestAnimationFrame(updateBounds);
+    };
+
     updateBounds();
-    window.addEventListener('resize', updateBounds);
-    return () => window.removeEventListener('resize', updateBounds);
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      cancelAnimationFrame(animationFrameId);
+    };
   }, [itemCenterX]);
 
   const mouseDistance = useTransform(
