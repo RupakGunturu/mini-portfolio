@@ -33,12 +33,14 @@ const HeroTexts = () => {
         {firstName} {middleName} <br /> {lastName}
       </motion.h1>
 
+      {/* Optimization: Animate scaleX instead of width to prevent layout thrashing and use hardware acceleration. */}
+      {/* Expected Performance Impact: Eliminates layout reflows during the initial load animation, improving rendering performance and TTI. */}
       {/* Blue accent bar — draws in from left */}
       <motion.div
-        initial={{ width: 0 }}
-        animate={{ width: "6rem" }}
+        initial={{ scaleX: 0 }}
+        animate={{ scaleX: 1 }}
         transition={{ duration: 0.55, delay: 0.38, ease: EASE }}
-        className="h-[0.6rem] bg-[hsl(var(--primary-sky))] mt-3 mb-2 max-lg:mx-auto"
+        className="h-[0.6rem] w-[6rem] origin-left max-lg:origin-center bg-[hsl(var(--primary-sky))] mt-3 mb-2 max-lg:mx-auto"
       />
 
       {/* Role rotator */}
