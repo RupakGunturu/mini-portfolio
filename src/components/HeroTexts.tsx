@@ -34,11 +34,12 @@ const HeroTexts = () => {
       </motion.h1>
 
       {/* Blue accent bar — draws in from left */}
+      {/* PERFORMANCE: Animating scaleX instead of width prevents layout thrashing and costly browser paint operations, improving animation smoothness while keeping identical visual results. */}
       <motion.div
-        initial={{ width: 0 }}
-        animate={{ width: "6rem" }}
+        initial={{ scaleX: 0 }}
+        animate={{ scaleX: 1 }}
         transition={{ duration: 0.55, delay: 0.38, ease: EASE }}
-        className="h-[0.6rem] bg-[hsl(var(--primary-sky))] mt-3 mb-2 max-lg:mx-auto"
+        className="h-[0.6rem] bg-[hsl(var(--primary-sky))] mt-3 mb-2 w-[6rem] origin-left max-lg:mx-auto max-lg:origin-center"
       />
 
       {/* Role rotator */}
