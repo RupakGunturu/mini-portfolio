@@ -80,8 +80,20 @@ export default function EasterEggsManager() {
     const original = document.title;
     const titles = ["💤 Come back...", "👋 Still here?", "😴 Don't forget about me!", "🪐 Lost in space?"];
     let titleIndex = 0;
+    let lastExecution = 0;
+
     const reset = () => {
-      document.title = original;
+      const now = Date.now();
+      // Optimization: Throttle high-frequency event listeners (mousemove, keydown) to at most once per second.
+      // Expected Performance Impact: Reduces main-thread CPU usage and garbage collection churn by eliminating thousands of redundant timeout clear/set operations.
+      if (now - lastExecution < 1000) return;
+      lastExecution = now;
+
+      // Optimization: Avoid redundant DOM writes to prevent layout thrashing and CPU overhead.
+      if (document.title !== original) {
+        document.title = original;
+      }
+
       if (idleTimer.current) clearTimeout(idleTimer.current);
       idleTimer.current = setTimeout(() => {
         document.title = titles[titleIndex % titles.length];
@@ -89,9 +101,13 @@ export default function EasterEggsManager() {
         markEggSeen("idle-title");
       }, 30000);
     };
+
     reset();
-    window.addEventListener("mousemove", reset);
-    window.addEventListener("keydown", reset);
+
+    // Optimization: Use { passive: true } for high-frequency events to prevent main-thread scrolling/input blocks.
+    window.addEventListener("mousemove", reset, { passive: true });
+    window.addEventListener("keydown", reset, { passive: true });
+
     return () => {
       window.removeEventListener("mousemove", reset);
       window.removeEventListener("keydown", reset);
