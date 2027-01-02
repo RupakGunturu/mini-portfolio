@@ -8,20 +8,23 @@ import Link from "next/link";
 import FramerWrapper from "./animation/FramerWrapper";
 import { portfolioConfig } from "@/config/portfolio.config";
 
+// Optimization: Hoisted static array outside the component to prevent
+// unnecessary allocations and garbage collection overhead on every render.
+const socialLinks = portfolioConfig.socialLinks as any;
+const links = [
+  {
+    name: "Linkedin",
+    link: socialLinks.linkedin,
+    icon: <Linkedin />,
+  },
+  {
+    name: "Github",
+    link: socialLinks.github,
+    icon: <Github />,
+  },
+];
+
 const SocialLinks = () => {
-  const socialLinks = portfolioConfig.socialLinks as any;
-  const links = [
-    {
-      name: "Linkedin",
-      link: socialLinks.linkedin,
-      icon: <Linkedin />,
-    },
-    {
-      name: "Github",
-      link: socialLinks.github,
-      icon: <Github />,
-    },
-  ];
   return (
     <>
       {links
