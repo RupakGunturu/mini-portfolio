@@ -6,11 +6,11 @@ import { Button } from '../ui/button';
 const charset = "abcdefghijklmnopqrstuvwxyz";
 
 const createRandomPool = (size: number) => {
-  let pool = "";
+  const pool = new Array(size);
   for (let i = 0; i < size; i++) {
-    pool += charset[Math.floor(Math.random() * charset.length)];
+    pool[i] = charset[Math.floor(Math.random() * charset.length)];
   }
-  return pool;
+  return pool.join('');
 };
 
 const RANDOM_POOL = createRandomPool(1024);
@@ -18,11 +18,11 @@ const RANDOM_POOL = createRandomPool(1024);
 const randomChars = (length: number) => {
   if (length <= 0) return "";
   if (length > RANDOM_POOL.length) {
-    let result = "";
+    const result = new Array(length);
     for (let i = 0; i < length; i++) {
-      result += charset[Math.floor(Math.random() * charset.length)];
+      result[i] = charset[Math.floor(Math.random() * charset.length)];
     }
-    return result;
+    return result.join('');
   }
   const start = Math.floor(Math.random() * (RANDOM_POOL.length - length));
   return RANDOM_POOL.substring(start, start + length);
